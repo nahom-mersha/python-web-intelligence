@@ -6,10 +6,9 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-import crawler
-from models import Article, normalize_title, normalize_url
-from parser import parse_spiegel, parse_yahoo_finance
-import storage
+from web_intelligence import crawler, storage
+from web_intelligence.models import Article, normalize_title, normalize_url
+from web_intelligence.parsers import parse_spiegel, parse_yahoo_finance
 
 
 FIXTURES = Path(__file__).with_name("fixtures")
@@ -102,7 +101,7 @@ class CrawlerTests(unittest.TestCase):
             def raise_for_status(self) -> None:
                 raise AssertionError("429 must be handled before raise_for_status")
 
-        with patch("crawler.requests.get", return_value=Response()) as get:
+        with patch("web_intelligence.crawler.requests.get", return_value=Response()) as get:
             with self.assertRaises(crawler.RateLimitError) as context:
                 crawler.crawl("yahoo", "https://finance.yahoo.com", now=NOW)
 
@@ -128,7 +127,7 @@ class CrawlerTests(unittest.TestCase):
                 raise crawler.requests.ConnectionError("offline")
             return Response()
 
-        with patch("crawler.requests.get", side_effect=fake_get):
+        with patch("web_intelligence.crawler.requests.get", side_effect=fake_get):
             batch = crawler.get_data()
         self.assertEqual([article.title for article in batch.articles["yahoo"]], ["Yahoo title"])
         self.assertIn("spiegel", batch.failures)

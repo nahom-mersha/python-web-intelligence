@@ -1,0 +1,43 @@
+# Python Web Intelligence
+
+This project demonstrates a focused Python web-crawling and article-ingestion workflow for market-intelligence automation. It fetches configured news sources concurrently, parses source-specific article links, stores structured history, and reports newly seen headlines.
+
+## Installation
+
+Create a virtual environment and install the package in editable mode:
+
+```bash
+python -m venv .venv
+python -m pip install -e .
+```
+
+## Running
+
+Run one crawl cycle with either:
+
+```bash
+python -m web_intelligence
+web-intelligence
+```
+
+The default state path remains the legacy repository-root `ourfile.json`, so existing local state remains accessible. Override it without changing that file with:
+
+```bash
+WEB_INTELLIGENCE_STATE_PATH=/path/to/state.json python -m web_intelligence
+```
+
+Local JSON state and backups are intentionally ignored by Git. Legacy headline-only JSON is migrated in memory and preserved in the versioned schema's `legacy_headlines` section when saved.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Tests use saved HTML fixtures and mocked HTTP responses; they do not depend on live websites.
+
+## Rate limits and limitations
+
+HTTP 429 responses are recorded as a cooldown. `Retry-After` is respected when present, with a conservative minimum cooldown, and no aggressive retries or bypass attempts are made. Existing records for a rate-limited source are preserved.
+
+The current source filtering is deliberately small and is not comprehensive. Website markup can change, and Yahoo Finance may remain unavailable during a cooldown. No classification, relevance scoring, AI summaries, database, or dashboard is included yet.

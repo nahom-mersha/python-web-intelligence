@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+
+# Local configuration and logs
+.env
+*.log
+
+# Local crawler state and backups
+ourfile.json
+ourfile.backup-*.json
+
+# Unfinished local exercise
+ignore_me.py

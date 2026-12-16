@@ -51,6 +51,8 @@ Main package modules:
 | `analytics.py`, `quality.py`, `export.py` | Read-only reports, validation checks and CSV output |
 | `notifier.py` | Console notifications for newly discovered relevant headlines |
 
+**Compatibility note:** The root-level Python files (`main.py`, `crawler.py`, `parser.py`, `models.py`, `storage.py`, and `notifier.py`) are thin compatibility wrappers that forward to the implementation in `src/web_intelligence/`. They are retained to support the original project entry points and imports.
+
 ## Technology stack
 
 - Python 3.10 or later

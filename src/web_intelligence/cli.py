@@ -5,6 +5,7 @@ from . import crawler, storage
 from .config import SOURCE_URLS, get_state_path
 from .filtering import filter_articles
 from .classification import classify_articles
+from .scoring import score_articles
 from .notifier import notify_user
 def configure_logging() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -32,10 +33,10 @@ def run() -> int:
     }
     for source, records in new_records.items():
         relevant_records = [result.article for result in filter_articles(records) if result.relevant]
-        for result in classify_articles(relevant_records):
+        for result in score_articles(classify_articles(relevant_records)):
             logging.getLogger(__name__).info(
-                "source=%s article=%s categories=%s matched_keywords=%s",
-                source, result.article.url, result.categories, result.matched_keywords,
+                "source=%s article=%s score=%s explanation=%s",
+                source, result.article.url, result.score, result.explanation,
             )
     notify_user(filtered)
     if batch.failures:

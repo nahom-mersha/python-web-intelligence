@@ -59,3 +59,15 @@ print(result.matched_keywords)
 ```
 
 Classification is local and keyword-based; it uses no NLP model or AI API and does not change stored article records.
+
+## Explainable relevance scoring
+
+Relevant new articles receive a deterministic score from 0 to 100. Category weights prioritize industrial automation, robotics, and manufacturing; title keyword matches add evidence points, and an industrial-priority bonus is applied when appropriate. The score and explanation are logged without changing stored records:
+
+```python
+from web_intelligence.classification import classify_article
+from web_intelligence.scoring import score_article
+
+score = score_article(classify_article(article_record))
+print(score.score, score.explanation)
+```

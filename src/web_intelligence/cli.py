@@ -1,53 +1,57 @@
 """Command-line orchestration for one crawl and ingestion cycle."""
 from __future__ import annotations
+import argparse
 import logging
+from collections.abc import Iterable
 from . import crawler, storage
+from .classification import classify_articles
 from .config import SOURCE_URLS, get_state_path
 from .filtering import filter_articles
-from .classification import classify_articles
-from .scoring import score_articles
-from .summarization import summarize_scored_articles
 from .notifier import notify_user
+from .scoring import ScoringResult, score_articles
+from .summarization import SummaryResult, summarize_scored_articles
+LOGGER = logging.getLogger(__name__)
 def configure_logging() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
-def run() -> int:
+def process_records(records: Iterable[object], summary_limit: int | None = None) -> tuple[dict[str, list[str]], list[ScoringResult], list[SummaryResult]]:
+    records_by_source: dict[str, list[object]] = {}
+    for record in records: records_by_source.setdefault(getattr(record, "source", "unknown"), []).append(record)
+    filtered: dict[str, list[str]] = {}
+    scored: list[ScoringResult] = []
+    for source, source_records in records_by_source.items():
+        relevant = [result.article for result in filter_articles(source_records) if result.relevant]
+        filtered[source] = [article.title for article in relevant]
+        scored.extend(score_articles(classify_articles(relevant)))
+    scored.sort(key=lambda result: result.score, reverse=True)
+    for result in scored: LOGGER.info("article=%s score=%s explanation=%s", result.article.url, result.score, result.explanation)
+    selected = scored if summary_limit is None else scored[:max(0, summary_limit)]
+    summaries = summarize_scored_articles(selected)
+    for summary in summaries:
+        if summary.success: LOGGER.info("article=%s summary_model=%s summary=%s", summary.article_url, summary.model, summary.summary)
+    return filtered, scored, summaries
+def run(reprocess_existing: bool = False, summary_limit: int = 5) -> int:
     state_path = get_state_path()
-    try:
-        state = storage.load_storage(state_path, SOURCE_URLS.keys())
+    try: state = storage.load_storage(state_path, SOURCE_URLS.keys())
     except storage.StorageError as exc:
-        logging.getLogger(__name__).error("storage_load_failed error=%s", exc)
-        return 1
+        LOGGER.error("storage_load_failed error=%s", exc); return 1
     batch = crawler.get_data(storage.ready_sources(state, SOURCE_URLS))
-    if not batch.articles and not batch.rate_limits:
-        logging.getLogger(__name__).warning("no_sources_crawled failures=%s", batch.failures)
-        return 1 if batch.failures else 0
-    new_records = storage.update_history(state, batch.articles)
+    if not batch.articles and not batch.rate_limits and not reprocess_existing:
+        LOGGER.warning("no_sources_crawled failures=%s", batch.failures); return 1 if batch.failures else 0
+    new_records: dict[str, list[object]] = {}
+    if batch.articles: new_records = storage.update_history(state, batch.articles)
     storage.apply_rate_limits(state, batch.rate_limits, batch.articles)
-    try:
-        storage.save_storage(state_path, state)
-    except storage.StorageError as exc:
-        logging.getLogger(__name__).error("storage_write_failed error=%s", exc)
-        return 1
-    filtered = {
-        source: [result.article.title for result in filter_articles(records) if result.relevant]
-        for source, records in new_records.items()
-    }
-    for source, records in new_records.items():
-        relevant_records = [result.article for result in filter_articles(records) if result.relevant]
-        scored = score_articles(classify_articles(relevant_records))
-        for result in scored:
-            logging.getLogger(__name__).info(
-                "source=%s article=%s score=%s explanation=%s",
-                source, result.article.url, result.score, result.explanation,
-            )
-        for summary in summarize_scored_articles(scored):
-            if summary.success:
-                logging.getLogger(__name__).info("article=%s summary_model=%s summary=%s", summary.article_url, summary.model, summary.summary)
-    notify_user(filtered)
-    if batch.failures:
-        logging.getLogger(__name__).warning("partial_crawl_failure failures=%s", batch.failures)
-        return 1
+    if batch.articles or batch.rate_limits:
+        try: storage.save_storage(state_path, state)
+        except storage.StorageError as exc: LOGGER.error("storage_write_failed error=%s", exc); return 1
+    records_to_process = ([record for records in state.articles.values() for record in records] if reprocess_existing else [record for records in new_records.values() for record in records])
+    filtered, _, _ = process_records(records_to_process, summary_limit if reprocess_existing else None)
+    if not reprocess_existing: notify_user(filtered)
+    if batch.failures: LOGGER.warning("partial_crawl_failure failures=%s", batch.failures); return 1
     return 0
-def main() -> int:
-    configure_logging()
-    return run()
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Crawl and analyze news articles.")
+    parser.add_argument("--reprocess-existing", action="store_true", help="Analyze stored articles even when they are not new.")
+    parser.add_argument("--summary-limit", type=int, default=5, help="Maximum summaries in reprocessing mode (default: 5).")
+    args = parser.parse_args(argv)
+    if args.summary_limit < 0: parser.error("--summary-limit must be zero or greater")
+    configure_logging(); return run(args.reprocess_existing, args.summary_limit)

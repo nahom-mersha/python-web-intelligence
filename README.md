@@ -60,6 +60,16 @@ print(result.matched_keywords)
 
 Classification is local and keyword-based; it uses no NLP model or AI API and does not change stored article records.
 
+## Reprocessing existing articles
+
+Normal execution analyzes only newly discovered articles. To process historical records, use:
+
+```bash
+python -m web_intelligence --reprocess-existing --summary-limit 5
+```
+
+Reprocessing sorts relevant articles by score and summarizes at most five by default. Use `--summary-limit 0` to disable summaries. Reprocessing does not write historical records merely because they were analyzed.
+
 ## Optional Groq summarization
 
 Copy `.env.example` to `.env` and set `GROQ_API_KEY`. The default model is `openai/gpt-oss-20b`; override it with `GROQ_MODEL`. Relevant new articles are scored, processed highest-score first, fetched for visible paragraph text, and summarized in 2–4 sentences. Summaries are not persisted. Missing keys, empty bodies, API failures, and rate limits fail safely without logging credentials.

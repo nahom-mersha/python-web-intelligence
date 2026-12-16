@@ -41,3 +41,7 @@ Tests use saved HTML fixtures and mocked HTTP responses; they do not depend on l
 HTTP 429 responses are recorded as a cooldown. `Retry-After` is respected when present, with a conservative minimum cooldown, and no aggressive retries or bypass attempts are made. Existing records for a rate-limited source are preserved.
 
 The current source filtering is deliberately small and is not comprehensive. Website markup can change, and Yahoo Finance may remain unavailable during a cooldown. No classification, relevance scoring, AI summaries, database, or dashboard is included yet.
+
+## Content filtering
+
+Newly crawled records are evaluated using configurable keyword topics and exclusion terms/URL patterns. The rules inspect only article titles and URLs, and return explainable matches such as `robotics` or `excluded term: recipe`. Filtering affects notifications only: every crawled article is still retained in storage and history.

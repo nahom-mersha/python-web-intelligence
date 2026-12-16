@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 from . import crawler, storage
 from .config import SOURCE_URLS, get_state_path
+from .filtering import filter_articles
 from .notifier import notify_user
 def configure_logging() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -24,7 +25,11 @@ def run() -> int:
     except storage.StorageError as exc:
         logging.getLogger(__name__).error("storage_write_failed error=%s", exc)
         return 1
-    notify_user({source: [record.title for record in records] for source, records in new_records.items()})
+    filtered = {
+        source: [result.article.title for result in filter_articles(records) if result.relevant]
+        for source, records in new_records.items()
+    }
+    notify_user(filtered)
     if batch.failures:
         logging.getLogger(__name__).warning("partial_crawl_failure failures=%s", batch.failures)
         return 1

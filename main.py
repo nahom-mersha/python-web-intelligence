@@ -1,52 +1,51 @@
-import storage
+"""Application entry point for one reliable crawl and ingestion cycle."""
+
+from __future__ import annotations
+
+import logging
+from pathlib import Path
+
 import crawler
-import threading
-import time
-from New_question import notify_user
-
-sites = ["spiegel", "yahoo"]
-file_name = "ourfile.json"
-
-counter = 0
-condition = threading.Condition()
-lock = threading.Lock()
-old_headlines = None
-current_data = None
-def mark_done():
-    global counter
-
-    with condition:   
-        counter += 1
-
-        if counter == 2:
-            condition.notify()   
-
-def get_old_headlines():
-    global old_headlines
-    old_headlines = storage.load_previous_storage(file_name, sites)
-    mark_done()
-def get_current_data():
-    global current_data
-    current_data = crawler.get_data()
-    mark_done()
-
-def compare_and_update_data():
-    with condition:
-        condition.wait()
-        new_data = storage.compare_data(old_headlines, current_data)
-        if new_data:
-            storage.update_storage(file_name, current_data)
-    notify_user(new_data)
+from notifier import notify_user
+import storage
 
 
-t1 = threading.Thread(target=get_old_headlines)
-t2 = threading.Thread(target=get_current_data)
-t3 = threading.Thread(target=compare_and_update_data)
+DATA_PATH = Path(__file__).resolve().with_name("ourfile.json")
 
-t3.start()
-t1.start()
-t2.start()
 
-t1.join()
-t2.join()
-t3.join()
+def configure_logging() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+
+
+def run() -> int:
+    try:
+        state = storage.load_storage(DATA_PATH, crawler.URLS.keys())
+    except storage.StorageError as exc:
+        logging.getLogger(__name__).error("storage_load_failed error=%s", exc)
+        return 1
+    batch = crawler.get_data(storage.ready_sources(state, crawler.URLS))
+    if not batch.articles and not batch.rate_limits:
+        logging.getLogger(__name__).warning("no_sources_crawled failures=%s", batch.failures)
+        return 1 if batch.failures else 0
+
+    new_records = storage.update_history(state, batch.articles)
+    storage.apply_rate_limits(state, batch.rate_limits, batch.articles)
+    try:
+        storage.save_storage(DATA_PATH, state)
+    except storage.StorageError as exc:
+        logging.getLogger(__name__).error("storage_write_failed error=%s", exc)
+        return 1
+    notify_user({source: [record.title for record in records] for source, records in new_records.items()})
+    if batch.failures:
+        logging.getLogger(__name__).warning("partial_crawl_failure failures=%s", batch.failures)
+        return 1
+    return 0
+
+
+def main() -> int:
+    configure_logging()
+    return run()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

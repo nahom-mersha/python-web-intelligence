@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 import logging
+import sqlite3
 from collections.abc import Iterable
 from . import crawler, storage
 from .classification import classify_articles
@@ -37,27 +38,33 @@ def process_records(records: Iterable[object], summary_limit: int | None = None)
     summaries = summarize_scored_articles(selected)
     for summary in summaries:
         if summary.success: LOGGER.info("article=%s summary_model=%s summary=%s", summary.article_url, summary.model, summary.summary)
-    persist_intelligence(classifications, scored, summaries)
+    persist_intelligence(classifications, scored, summaries, articles=list(records))
     return filtered, scored, summaries
 def run(reprocess_existing: bool = False, summary_limit: int = 5, analytics: bool = False, quality: bool = False, export: bool = False) -> int:
     if analytics:
         import pprint
-        pprint.pprint(reports())
-        return 0
+        try:
+            pprint.pprint(reports())
+            return 0
+        except sqlite3.Error as exc:
+            LOGGER.error("analytics_failed error=%s", exc)
+            return 1
     if quality:
         try:
             report = run_quality_checks()
             print(f"Data quality: {report.status}")
             for check in report.checks:
                 print(f"- {check.name}: {check.affected_records} ({check.explanation})")
-        except Exception as exc:
-            print(f"Data quality unavailable: {exc}")
+        except sqlite3.Error as exc:
+            LOGGER.error("quality_failed error=%s", exc)
+            return 1
         return 0
     if export:
         try:
             for name, (path, count) in export_all().items(): print(f"{name}: {path} ({count} rows)")
-        except Exception as exc:
-            print(f"Export unavailable: {exc}")
+        except sqlite3.Error as exc:
+            LOGGER.error("export_failed error=%s", exc)
+            return 1
         return 0
     state_path = get_state_path()
     try: state = storage.load_storage(state_path, SOURCE_URLS.keys())
@@ -73,7 +80,11 @@ def run(reprocess_existing: bool = False, summary_limit: int = 5, analytics: boo
         try: storage.save_storage(state_path, state)
         except storage.StorageError as exc: LOGGER.error("storage_write_failed error=%s", exc); return 1
     records_to_process = ([record for records in state.articles.values() for record in records] if reprocess_existing else [record for records in new_records.values() for record in records])
-    filtered, _, _ = process_records(records_to_process, summary_limit if reprocess_existing else None)
+    try:
+        filtered, _, _ = process_records(records_to_process, summary_limit if reprocess_existing else None)
+    except sqlite3.Error as exc:
+        LOGGER.error("sqlite_persistence_failed records=%d error=%s", len(records_to_process), exc)
+        return 1
     if not reprocess_existing: notify_user(filtered)
     if batch.failures: LOGGER.warning("partial_crawl_failure failures=%s", batch.failures); return 1
     return 0

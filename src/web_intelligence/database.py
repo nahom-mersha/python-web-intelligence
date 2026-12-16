@@ -86,12 +86,13 @@ def integrity_ok(connection: sqlite3.Connection) -> bool:
 def json_text(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
-def persist_intelligence(classifications, scores, summaries, path: str | Path | None = None) -> None:
+def persist_intelligence(classifications, scores, summaries, path: str | Path | None = None, articles=None) -> None:
     now = datetime.now(timezone.utc).isoformat()
     with connect(path) as db:
         initialize(db); ids = {}
-        for result in classifications:
-            article = result.article
+        all_articles = list(articles or [])
+        all_articles.extend(result.article for result in classifications)
+        for article in all_articles:
             row = db.execute("SELECT article_id FROM articles WHERE source=? AND url=?", (article.source, article.url)).fetchone()
             if row:
                 article_id = row["article_id"]
@@ -99,6 +100,9 @@ def persist_intelligence(classifications, scores, summaries, path: str | Path | 
             else:
                 article_id = db.execute("INSERT INTO articles(source,url,title,first_seen_at,last_seen_at) VALUES(?,?,?,?,?)", (article.source, article.url, article.title, article.first_seen_at, article.last_seen_at)).lastrowid
             ids[article.url] = article_id
+        for result in classifications:
+            article = result.article
+            article_id = ids[article.url]
             for category in result.categories:
                 db.execute("INSERT INTO article_classifications(article_id,category,matched_keywords,classified_at) VALUES(?,?,?,?) ON CONFLICT(article_id,category) DO UPDATE SET matched_keywords=excluded.matched_keywords, classified_at=excluded.classified_at", (article_id, category, json_text((result.matched_keywords or {}).get(category, ())), now))
         for result in scores:

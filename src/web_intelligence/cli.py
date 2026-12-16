@@ -12,6 +12,7 @@ from .scoring import ScoringResult, score_articles
 from .summarization import SummaryResult, summarize_scored_articles
 from .database import persist_intelligence
 from .analytics import reports
+from .quality import run_quality_checks
 LOGGER = logging.getLogger(__name__)
 def configure_logging() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -37,10 +38,19 @@ def process_records(records: Iterable[object], summary_limit: int | None = None)
         if summary.success: LOGGER.info("article=%s summary_model=%s summary=%s", summary.article_url, summary.model, summary.summary)
     persist_intelligence(classifications, scored, summaries)
     return filtered, scored, summaries
-def run(reprocess_existing: bool = False, summary_limit: int = 5, analytics: bool = False) -> int:
+def run(reprocess_existing: bool = False, summary_limit: int = 5, analytics: bool = False, quality: bool = False) -> int:
     if analytics:
         import pprint
         pprint.pprint(reports())
+        return 0
+    if quality:
+        try:
+            report = run_quality_checks()
+            print(f"Data quality: {report.status}")
+            for check in report.checks:
+                print(f"- {check.name}: {check.affected_records} ({check.explanation})")
+        except Exception as exc:
+            print(f"Data quality unavailable: {exc}")
         return 0
     state_path = get_state_path()
     try: state = storage.load_storage(state_path, SOURCE_URLS.keys())
@@ -65,6 +75,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--reprocess-existing", action="store_true", help="Analyze stored articles even when they are not new.")
     parser.add_argument("--summary-limit", type=int, default=5, help="Maximum summaries in reprocessing mode (default: 5).")
     parser.add_argument("--analytics", action="store_true", help="Display SQLite analytics reports without crawling.")
+    parser.add_argument("--quality", action="store_true", help="Run SQLite data quality checks without crawling.")
     args = parser.parse_args(argv)
     if args.summary_limit < 0: parser.error("--summary-limit must be zero or greater")
-    configure_logging(); return run(args.reprocess_existing, args.summary_limit, args.analytics)
+    configure_logging(); return run(args.reprocess_existing, args.summary_limit, args.analytics, args.quality)

@@ -42,3 +42,7 @@ dist/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Local SQLite databases
+data/*.db
+data/*.db-*

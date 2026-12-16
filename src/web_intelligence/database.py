@@ -4,10 +4,17 @@ from __future__ import annotations
 import json
 import os
 import sqlite3
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 DEFAULT_DB_PATH = Path("data") / "web_intelligence.db"
+
+class _Connection(sqlite3.Connection):
+    def __exit__(self, exc_type, exc_value, traceback):
+        result = super().__exit__(exc_type, exc_value, traceback)
+        self.close()
+        return result
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS articles (
@@ -64,7 +71,7 @@ def database_path(path: str | Path | None = None) -> Path:
 def connect(path: str | Path | None = None) -> sqlite3.Connection:
     db_path = database_path(path)
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    connection = sqlite3.connect(db_path)
+    connection = sqlite3.connect(db_path, factory=_Connection)
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
     return connection
@@ -78,3 +85,31 @@ def integrity_ok(connection: sqlite3.Connection) -> bool:
 
 def json_text(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+def persist_intelligence(classifications, scores, summaries, path: str | Path | None = None) -> None:
+    now = datetime.now(timezone.utc).isoformat()
+    with connect(path) as db:
+        initialize(db); ids = {}
+        for result in classifications:
+            article = result.article
+            row = db.execute("SELECT article_id FROM articles WHERE source=? AND url=?", (article.source, article.url)).fetchone()
+            if row:
+                article_id = row["article_id"]
+                db.execute("UPDATE articles SET title=?, last_seen_at=? WHERE article_id=?", (article.title, article.last_seen_at, article_id))
+            else:
+                article_id = db.execute("INSERT INTO articles(source,url,title,first_seen_at,last_seen_at) VALUES(?,?,?,?,?)", (article.source, article.url, article.title, article.first_seen_at, article.last_seen_at)).lastrowid
+            ids[article.url] = article_id
+            for category in result.categories:
+                db.execute("INSERT INTO article_classifications(article_id,category,matched_keywords,classified_at) VALUES(?,?,?,?) ON CONFLICT(article_id,category) DO UPDATE SET matched_keywords=excluded.matched_keywords, classified_at=excluded.classified_at", (article_id, category, json_text((result.matched_keywords or {}).get(category, ())), now))
+        for result in scores:
+            article_id = ids.get(result.article.url)
+            if article_id is not None and not db.execute("SELECT 1 FROM article_scores WHERE article_id=? AND score=? AND explanation=?", (article_id, result.score, result.explanation)).fetchone():
+                db.execute("INSERT INTO article_scores(article_id,score,explanation,scored_at) VALUES(?,?,?,?)", (article_id, result.score, result.explanation, now))
+        for result in summaries:
+            article_id = ids.get(result.article_url)
+            if article_id is None: continue
+            status = "success" if result.success else "failed"
+            summary = result.summary if result.success else None
+            model = result.model or "unknown"
+            if not db.execute("SELECT 1 FROM article_summaries WHERE article_id=? AND status=? AND summary IS ? AND model=?", (article_id, status, summary, model)).fetchone():
+                db.execute("INSERT INTO article_summaries(article_id,summary,model,processed_at,status,error) VALUES(?,?,?,?,?,?)", (article_id, summary, model, now, status, None if result.success else (result.error or "summarization failed")[:500]))

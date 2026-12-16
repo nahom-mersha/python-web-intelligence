@@ -16,8 +16,14 @@ dependencies = [
     "python-dotenv>=1.0",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
 [project.scripts]
 web-intelligence = "web_intelligence.cli:main"
+web-intelligence-migrate = "web_intelligence.db_migration:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

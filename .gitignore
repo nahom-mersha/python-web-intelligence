@@ -1,14 +1,24 @@
+
 # Python
 __pycache__/
 *.py[cod]
 *.pyo
 
+# Pytest cache
+.pytest_cache/
+
 # Virtual environments
 .venv/
 venv/
+ENV/
+env/
 
-# Local configuration and logs
+# Local configuration and secrets
 .env
+.env.*
+!.env.example
+
+# Logs
 *.log
 
 # Local crawler state and backups
@@ -17,3 +27,18 @@ ourfile.backup-*.json
 
 # Unfinished local exercise
 ignore_me.py
+
+# Python package build metadata
+*.egg-info/
+
+# Build and distribution artifacts
+build/
+dist/
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

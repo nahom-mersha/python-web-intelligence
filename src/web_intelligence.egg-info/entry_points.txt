@@ -1,2 +1,0 @@
-[console_scripts]
-web-intelligence = web_intelligence.cli:main

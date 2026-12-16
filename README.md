@@ -11,6 +11,12 @@ python -m venv .venv
 python -m pip install -e .
 ```
 
+For development and testing, install the optional test dependencies:
+
+```bash
+python -m pip install -e ".[dev]"
+```
+
 ## Running
 
 Run one crawl cycle with either:
@@ -32,6 +38,12 @@ Local JSON state and backups are intentionally ignored by Git. Legacy headline-o
 
 ```bash
 python -m unittest discover -s tests -v
+```
+
+When the development extras are installed, the suite can also be run with:
+
+```bash
+python -m pytest
 ```
 
 Tests use saved HTML fixtures and mocked HTTP responses; they do not depend on live websites.

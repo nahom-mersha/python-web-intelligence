@@ -6,6 +6,7 @@ from .config import SOURCE_URLS, get_state_path
 from .filtering import filter_articles
 from .classification import classify_articles
 from .scoring import score_articles
+from .summarization import summarize_scored_articles
 from .notifier import notify_user
 def configure_logging() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -33,11 +34,15 @@ def run() -> int:
     }
     for source, records in new_records.items():
         relevant_records = [result.article for result in filter_articles(records) if result.relevant]
-        for result in score_articles(classify_articles(relevant_records)):
+        scored = score_articles(classify_articles(relevant_records))
+        for result in scored:
             logging.getLogger(__name__).info(
                 "source=%s article=%s score=%s explanation=%s",
                 source, result.article.url, result.score, result.explanation,
             )
+        for summary in summarize_scored_articles(scored):
+            if summary.success:
+                logging.getLogger(__name__).info("article=%s summary_model=%s summary=%s", summary.article_url, summary.model, summary.summary)
     notify_user(filtered)
     if batch.failures:
         logging.getLogger(__name__).warning("partial_crawl_failure failures=%s", batch.failures)

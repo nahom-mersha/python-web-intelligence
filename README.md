@@ -60,6 +60,10 @@ print(result.matched_keywords)
 
 Classification is local and keyword-based; it uses no NLP model or AI API and does not change stored article records.
 
+## Optional Groq summarization
+
+Copy `.env.example` to `.env` and set `GROQ_API_KEY`. The default model is `openai/gpt-oss-20b`; override it with `GROQ_MODEL`. Relevant new articles are scored, processed highest-score first, fetched for visible paragraph text, and summarized in 2–4 sentences. Summaries are not persisted. Missing keys, empty bodies, API failures, and rate limits fail safely without logging credentials.
+
 ## Explainable relevance scoring
 
 Relevant new articles receive a deterministic score from 0 to 100. Category weights prioritize industrial automation, robotics, and manufacturing; title keyword matches add evidence points, and an industrial-priority bonus is applied when appropriate. The score and explanation are logged without changing stored records:

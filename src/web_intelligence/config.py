@@ -5,6 +5,13 @@ from __future__ import annotations
 from datetime import timedelta
 import os
 from pathlib import Path
+try:
+    from dotenv import load_dotenv
+except ImportError:  # Keep basic operation usable before optional setup is installed.
+    def load_dotenv() -> bool:
+        return False
+
+load_dotenv()
 
 
 SOURCE_URLS = {
@@ -23,3 +30,11 @@ def get_state_path() -> Path:
     """Return the configurable state path, preserving the legacy default."""
     configured_path = os.environ.get("WEB_INTELLIGENCE_STATE_PATH")
     return Path(configured_path).expanduser() if configured_path else LEGACY_STATE_PATH
+
+
+def get_groq_api_key() -> str | None:
+    return os.environ.get("GROQ_API_KEY") or None
+
+
+def get_groq_model() -> str:
+    return os.environ.get("GROQ_MODEL", "openai/gpt-oss-20b")

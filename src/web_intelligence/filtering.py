@@ -10,12 +10,12 @@ from .models import ArticleRecord
 
 
 DEFAULT_TOPIC_KEYWORDS: dict[str, tuple[str, ...]] = {
-    "artificial_intelligence": ("artificial intelligence", " ai ", "machine learning", "deep learning", "generative ai", "llm"),
-    "industrial_automation": ("industrial automation", "automation", "control system", "plc", "scada", "digital twin"),
-    "robotics": ("robot", "robotics", "cobot", "autonomous system"),
-    "manufacturing": ("manufacturing", "factory", "production line", "industrial plant", "smart factory"),
-    "energy_technology": ("energy storage", "battery technology", "hydrogen", "renewable energy", "power grid", "wind turbine", "solar power"),
-    "engineering_and_industrial_software": ("engineering software", "industrial software", "simulation", "cad", "digital engineering", "industrial internet"),
+    "artificial_intelligence": ("artificial intelligence", "künstliche intelligenz", " ai ", "ki", "machine learning", "maschinelles lernen", "deep learning", "generative ai", "generative ki", "llm", "chatbot"),
+    "industrial_automation": ("industrial automation", "automation", "automatisierung", "automatisiert", "industrie 4.0", "control system", "steuerungstechnik", "leittechnik", "plc", "speicherprogrammierbare steuerung", "scada", "digital twin", "digitaler zwilling"),
+    "robotics": ("robot", "robotics", "robotik", "roboter", "cobot", "kollaborativer roboter", "autonomous system", "autonomes system"),
+    "manufacturing": ("manufacturing", "fertigung", "produktion", "factory", "fabrik", "produktionslinie", "production line", "industrial plant", "industrieanlage", "smart factory", "industrielle produktion"),
+    "energy_technology": ("energy storage", "energiespeicher", "battery technology", "batterietechnik", "hydrogen", "wasserstoff", "renewable energy", "erneuerbare energie", "power grid", "stromnetz", "wind turbine", "windkraftanlage", "solar power", "solarenergie", "elektrifizierung", "elektrotechnik"),
+    "engineering_and_industrial_software": ("engineering software", "industrielle software", "industrial software", "software", "simulation", "cad", "digital engineering", "digitalisierung", "digitalisation", "industrial internet", "industrie-software"),
 }
 
 DEFAULT_EXCLUSION_TERMS: tuple[str, ...] = (
@@ -33,6 +33,7 @@ class FilterResult:
     article: ArticleRecord
     relevant: bool
     matched_topics: tuple[str, ...] = ()
+    matched_terms: tuple[str, ...] = ()
     exclusion_reason: str | None = None
 
 
@@ -63,12 +64,14 @@ def evaluate_article(
         if normalized_term and _contains_term(title_url, normalized_term):
             return FilterResult(article, False, exclusion_reason=f"excluded term: {normalized_term}")
 
-    matched = tuple(
-        topic for topic, keywords in topic_keywords.items()
-        if any(_contains_term(title_url, str(keyword).casefold().strip()) for keyword in keywords)
-    )
+    matched_by_topic = {
+        topic: tuple(str(keyword).strip() for keyword in keywords if _contains_term(title_url, str(keyword).casefold().strip()))
+        for topic, keywords in topic_keywords.items()
+    }
+    matched = tuple(topic for topic, terms in matched_by_topic.items() if terms)
+    matched_terms = tuple(term for terms in matched_by_topic.values() for term in terms)
     if matched:
-        return FilterResult(article, True, matched_topics=matched)
+        return FilterResult(article, True, matched_topics=matched, matched_terms=matched_terms)
     return FilterResult(article, False, exclusion_reason="no configured topic match")
 
 

@@ -20,6 +20,20 @@ class FilteringTests(unittest.TestCase):
         self.assertTrue(result.relevant)
         self.assertIn("robotics", result.matched_topics)
         self.assertIsNone(result.exclusion_reason)
+        self.assertIn("robotics", result.matched_terms)
+
+    def test_german_industrial_terms_are_relevant(self) -> None:
+        result = evaluate_article(record("Neue Roboter für die industrielle Fertigung", "https://example.test/industrie/automatisierung"))
+        self.assertTrue(result.relevant)
+        self.assertIn("robotics", result.matched_topics)
+        self.assertIn("manufacturing", result.matched_topics)
+        self.assertIn("automatisierung", result.matched_terms)
+
+    def test_ai_and_energy_variants_are_relevant(self) -> None:
+        result = evaluate_article(record("KI und Wasserstoff: Digitalisierung der Energieversorgung", "https://example.test/technologie"))
+        self.assertTrue(result.relevant)
+        self.assertIn("artificial_intelligence", result.matched_topics)
+        self.assertIn("energy_technology", result.matched_topics)
 
     def test_irrelevant_article_reports_exclusion(self) -> None:
         result = evaluate_article(record("Easy pasta recipe", "https://example.test/recipes/pasta"))
@@ -31,6 +45,7 @@ class FilteringTests(unittest.TestCase):
         result = evaluate_article(record("Company announces leadership changes", "https://example.test/business"))
         self.assertFalse(result.relevant)
         self.assertEqual(result.exclusion_reason, "no configured topic match")
+        self.assertEqual(result.matched_terms, ())
 
     def test_missing_or_malformed_fields_are_safe(self) -> None:
         missing = evaluate_article(record("", "https://example.test/article"))

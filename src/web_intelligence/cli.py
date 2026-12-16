@@ -19,9 +19,11 @@ def process_records(records: Iterable[object], summary_limit: int | None = None)
     filtered: dict[str, list[str]] = {}
     scored: list[ScoringResult] = []
     for source, source_records in records_by_source.items():
-        relevant = [result.article for result in filter_articles(source_records) if result.relevant]
+        filter_results = filter_articles(source_records)
+        relevant = [result.article for result in filter_results if result.relevant]
         filtered[source] = [article.title for article in relevant]
         scored.extend(score_articles(classify_articles(relevant)))
+        LOGGER.info("content_filter source=%s total=%d accepted=%d rejected=%d", source, len(filter_results), len(relevant), len(filter_results) - len(relevant))
     scored.sort(key=lambda result: result.score, reverse=True)
     for result in scored: LOGGER.info("article=%s score=%s explanation=%s", result.article.url, result.score, result.explanation)
     selected = scored if summary_limit is None else scored[:max(0, summary_limit)]

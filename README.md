@@ -85,3 +85,7 @@ from web_intelligence.scoring import score_article
 score = score_article(classify_article(article_record))
 print(score.score, score.explanation)
 ```
+
+## Article extraction limitations
+
+Before a Groq request, extraction prefers article-body containers and validates paragraph length and meaningful text. Subscription walls, access-denied responses, bot challenges, expired pages, cookie notices, and generic boilerplate are rejected locally, so they do not consume API requests. This is a best-effort HTML extractor; paywalled or JavaScript-only content is not bypassed.

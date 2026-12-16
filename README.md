@@ -45,3 +45,17 @@ The current source filtering is deliberately small and is not comprehensive. Web
 ## Content filtering
 
 Newly crawled records are evaluated using configurable keyword topics and exclusion terms/URL patterns. The rules inspect only article titles and URLs, and return explainable matches such as `robotics` or `excluded term: recipe`. Filtering affects notifications only: every crawled article is still retained in storage and history.
+
+## Multi-label classification
+
+Relevant notification candidates are classified with the same deterministic keyword rules. An article can receive multiple labels, with matched keywords retained as evidence:
+
+```python
+from web_intelligence.classification import classify_article
+
+result = classify_article(article_record)
+print(result.categories)
+print(result.matched_keywords)
+```
+
+Classification is local and keyword-based; it uses no NLP model or AI API and does not change stored article records.

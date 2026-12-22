@@ -18,6 +18,14 @@ DEFAULT_TOPIC_KEYWORDS: dict[str, tuple[str, ...]] = {
     "engineering_and_industrial_software": ("engineering software", "industrielle software", "industrial software", "software", "simulation", "cad", "digital engineering", "digitalisierung", "digitalisation", "industrial internet", "industrie-software"),
 }
 
+# Additional German industry terminology kept in the shared filtering/classification dictionary.
+DEFAULT_TOPIC_KEYWORDS["artificial_intelligence"] += ("künstliche intelligenz", "neuronales netz", "neuronale netze")
+DEFAULT_TOPIC_KEYWORDS["industrial_automation"] += ("industrielle automatisierung", "prozessautomatisierung", "fertigungsautomatisierung", "sps")
+DEFAULT_TOPIC_KEYWORDS["robotics"] += ("industrieroboter", "serviceroboter", "autonome roboter", "kollaborative roboter")
+DEFAULT_TOPIC_KEYWORDS["manufacturing"] += ("industrielle fertigung", "produktionsanlage", "fertigungsanlage")
+DEFAULT_TOPIC_KEYWORDS["energy_technology"] += ("batterietechnologie", "wasserstofftechnologie", "erneuerbare energien", "windenergie", "brennstoffzelle")
+DEFAULT_TOPIC_KEYWORDS["engineering_and_industrial_software"] += ("ingenieursoftware", "konstruktionssoftware", "digitale konstruktion")
+
 DEFAULT_EXCLUSION_TERMS: tuple[str, ...] = (
     "recipe", "recipes", "horoscope", "astrology", "crossword", "sudoku", "wordle",
     "games", "game", "shopping", "deal", "discount", "coupon", "celebrity", "reality tv",

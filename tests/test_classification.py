@@ -24,6 +24,19 @@ class ClassificationTests(unittest.TestCase):
         self.assertEqual(result.categories, ("Artificial Intelligence", "Industrial Automation", "Robotics", "Manufacturing"))
         self.assertIn("smart factory", result.matched_keywords["Manufacturing"])
 
+    def test_german_keywords_classify_all_categories(self) -> None:
+        cases = {
+            "Künstliche Intelligenz und neuronale Netze": "Artificial Intelligence",
+            "Industrielle Automatisierung mit Prozessautomatisierung": "Industrial Automation",
+            "Serviceroboter und autonome Roboter": "Robotics",
+            "Industrielle Fertigung in der Produktionsanlage": "Manufacturing",
+            "Erneuerbare Energien und Wasserstofftechnologie": "Energy Technology",
+            "Ingenieursoftware für digitale Konstruktion": "Engineering Software",
+        }
+        for title, category in cases.items():
+            with self.subTest(title=title):
+                self.assertIn(category, classify_article(article(title, "https://example.test/technologie")).categories)
+
     def test_no_match_is_not_an_error(self) -> None:
         result = classify_article(article("Quarterly company results", "https://example.test/business"))
         self.assertEqual(result.categories, ())

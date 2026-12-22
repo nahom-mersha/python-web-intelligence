@@ -35,6 +35,26 @@ class FilteringTests(unittest.TestCase):
         self.assertIn("artificial_intelligence", result.matched_topics)
         self.assertIn("energy_technology", result.matched_topics)
 
+    def test_representative_german_terms_cover_every_category(self) -> None:
+        cases = {
+            "KI-gestützte neuronale Netze": "artificial_intelligence",
+            "Prozessautomatisierung mit SPS in der Industrie": "industrial_automation",
+            "Industrieroboter für die Montage": "robotics",
+            "Neue Produktionsanlage für industrielle Fertigung": "manufacturing",
+            "Batterietechnologie und Brennstoffzelle": "energy_technology",
+            "Neue Konstruktionssoftware für die digitale Konstruktion": "engineering_and_industrial_software",
+        }
+        for title, category in cases.items():
+            with self.subTest(title=title):
+                result = evaluate_article(record(title, "https://example.test/technologie"))
+                self.assertTrue(result.relevant)
+                self.assertIn(category, result.matched_topics)
+
+    def test_unrelated_german_title_is_not_accepted(self) -> None:
+        result = evaluate_article(record("Unternehmen meldet gute Quartalszahlen", "https://example.test/wirtschaft"))
+        self.assertFalse(result.relevant)
+        self.assertEqual(result.exclusion_reason, "no configured topic match")
+
     def test_irrelevant_article_reports_exclusion(self) -> None:
         result = evaluate_article(record("Easy pasta recipe", "https://example.test/recipes/pasta"))
         self.assertFalse(result.relevant)

@@ -1,29 +1,32 @@
 # Python News Intelligence Pipeline
 
-A Python pipeline for collecting news from configured sources and turning it into structured, explainable market-intelligence data. It addresses the manual work of tracking headlines across sources by combining concurrent crawling, deduplication, topic filtering, classification and scoring, with optional article summarization.
+## 1. Project Overview
 
-## Key capabilities
+This project collects news from configured sources and turns it into structured, explainable market-intelligence data. It combines concurrent crawling, deduplication, topic filtering, classification, relevance scoring, optional article summarisation, SQLite persistence, and daily report generation.
 
-- Concurrent requests to the configured SPIEGEL and Yahoo Finance sources, with source-specific HTML parsers.
-- URL and title normalization, deduplication, and historical JSON records.
-- Explainable keyword-based content filtering, multi-label classification and relevance scores from 0 to 100.
-- Optional Groq summaries based on extracted article text.
-- SQLite persistence for articles and available classification, score and summary results.
-- JSON-to-SQLite migration, SQL analytics, data-quality checks and CSV exports.
-- Conservative HTTP 429 handling that records and respects cooldowns.
+Filtering, classification, and scoring are deterministic local Python rules. Only article summarisation uses the Groq API.
 
-Filtering, classification and scoring are deterministic local Python rules. Only summarization uses the Groq API.
+## 2. Key Features
 
-## Processing workflow
+- Concurrent crawling of SPIEGEL and Yahoo Finance with source-specific parsers.
+- URL and title normalisation, deduplication, and historical JSON records.
+- Explainable keyword filtering, multi-label classification, and 0–100 relevance scores.
+- Optional English AI summaries based only on extracted article content.
+- SQLite persistence for articles, classifications, scores, and summary results.
+- Standalone daily plain-text reports from existing SQLite data.
+- SQLite analytics, data-quality checks, CSV exports, and JSON-to-SQLite migration.
+- Conservative HTTP 429 handling with saved cooldowns.
+
+## 3. Processing Workflow
 
 ```text
 Crawl → Normalize and deduplicate → JSON history → Filter → Classify → Score
-      → Summarize (optional Groq) → SQLite → Analytics / Quality / CSV export
+      → Summarize (optional Groq) → SQLite → Analytics / Reports / Quality / CSV export
 ```
 
-The crawler history remains in JSON. SQLite receives processed articles and the intelligence results available for them. Filtering affects analysis and notification candidates; crawled articles are retained in history and stored in SQLite.
+The crawler history remains in JSON. SQLite stores processed articles and available intelligence results. Filtering affects analysis and notification candidates; crawled articles remain in history and SQLite.
 
-## Architecture
+## 4. Architecture
 
 ```text
 CLI
@@ -32,36 +35,36 @@ CLI
  └─ filter → classify → score → summarize
                   └─ SQLite database
                        ├─ analytics
+                       ├─ daily reporting
                        ├─ quality checks
                        └─ CSV export
-Migration: schema-v2 JSON → temporary SQLite database → validated promotion
 ```
-
-Main package modules:
 
 | Module | Responsibility |
 | --- | --- |
 | `cli.py`, `__main__.py` | Command-line options and application entry point |
-| `config.py` | Source URLs, request settings, local paths and Groq configuration |
+| `config.py` | Source URLs, request settings, local paths, and Groq configuration |
 | `crawler.py`, `parsers/` | Concurrent HTTP crawling and source-specific extraction |
-| `models.py`, `storage.py` | Article records, normalization and versioned JSON history |
+| `models.py`, `storage.py` | Article records, normalisation, and versioned JSON history |
 | `filtering.py`, `classification.py`, `scoring.py` | Explainable deterministic analysis |
-| `summarization.py` | Article-body extraction and optional Groq summarization |
-| `database.py`, `db_migration.py` | SQLite schema, intelligence persistence and JSON migration |
-| `analytics.py`, `quality.py`, `export.py` | Read-only reports, validation checks and CSV output |
+| `summarization.py` | Article-body extraction and optional Groq summarisation |
+| `database.py`, `db_migration.py` | SQLite schema, persistence, and JSON migration |
+| `analytics.py`, `quality.py`, `export.py` | Reports, validation checks, and CSV output |
+| `reporting.py` | Date-filtered plain-text daily reports |
 | `notifier.py` | Console notifications for newly discovered relevant headlines |
 
-**Compatibility note:** The root-level Python files (`main.py`, `crawler.py`, `parser.py`, `models.py`, `storage.py`, and `notifier.py`) are thin compatibility wrappers that forward to the implementation in `src/web_intelligence/`. They are retained to support the original project entry points and imports.
+The root-level Python files are thin compatibility wrappers forwarding to `src/web_intelligence/`.
 
-## Technology stack
+## 5. Technology Stack
 
 - Python 3.10 or later
-- `requests` and `beautifulsoup4`
-- Groq Python SDK and `python-dotenv`
-- Python standard library: `sqlite3`, `csv`, `concurrent.futures`, `unittest`
+- `requests`, `beautifulsoup4`, `groq`, `python-dotenv`, and `tzdata`
+- Python standard library: `sqlite3`, `csv`, `concurrent.futures`, `zoneinfo`, and `unittest`
 - Optional development dependency: `pytest`
 
-## Installation
+`tzdata` supplies IANA timezone data on Windows so the standard-library `zoneinfo` implementation can use `Europe/Berlin`.
+
+## 6. Installation
 
 ### Windows PowerShell
 
@@ -72,8 +75,6 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
-If Python 3.10 is not installed, use another Python version supported by the project (`>=3.10`).
-
 ### macOS, Linux, or general Python setup
 
 ```bash
@@ -83,11 +84,11 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
-Editable installation makes the `web_intelligence` package importable and installs the `web-intelligence` and `web-intelligence-migrate` console commands. The `[dev]` extra installs pytest; runtime use does not require pytest.
+The editable installation makes the package importable and installs the `web-intelligence` and `web-intelligence-migrate` commands. It also installs runtime dependencies, including `tzdata`.
 
-## Configuration
+## 7. Configuration
 
-Configuration can be supplied through environment variables. `python-dotenv` loads a local `.env` file when present. Keep `.env` private and untracked.
+Configuration is read from environment variables. `python-dotenv` loads a local `.env` file when present. Keep `.env` private and untracked.
 
 ```dotenv
 WEB_INTELLIGENCE_STATE_PATH=./ourfile.json
@@ -98,108 +99,105 @@ GROQ_MODEL=openai/gpt-oss-20b
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `WEB_INTELLIGENCE_STATE_PATH` | Repository-root `ourfile.json` | JSON crawler history and cooldown state |
+| `WEB_INTELLIGENCE_STATE_PATH` | Repository-root `ourfile.json` | JSON history, snapshots, and cooldown state |
 | `WEB_INTELLIGENCE_DB_PATH` | `data/web_intelligence.db` | SQLite database path |
-| `GROQ_API_KEY` | Unset | Enables Groq summarization |
+| `GROQ_API_KEY` | Unset | Enables Groq summarisation |
 | `GROQ_MODEL` | `openai/gpt-oss-20b` | Groq model used for summaries |
 
-The Groq key is optional for crawling, filtering, classification, scoring, analytics, quality checks and exports. Summarization reports a controlled failure when no key is configured.
+The Groq key is optional for crawling, filtering, classification, scoring, analytics, quality checks, exports, and daily reports. Without a key, summaries report a controlled failure.
 
-## Usage
+## 8. Usage and Command Reference
 
-Run the complete pipeline manually with either command:
+### Main pipeline commands
 
-```bash
-web-intelligence
-python -m web_intelligence
-```
+| Command | Description |
+| --- | --- |
+| `web-intelligence` | Runs one normal pipeline cycle. |
+| `python -m web_intelligence` | Equivalent module entry point. |
+| `web-intelligence --reprocess-existing` | Runs a crawl and reprocesses stored historical articles. |
+| `web-intelligence --reprocess-existing --summary-limit 5` | Reprocesses stored articles and generates up to five summaries. |
+| `web-intelligence --reprocess-existing --summary-limit 0` | Reprocesses articles without generating summaries. |
 
-On Windows, the same pipeline is scheduled to run every morning at 8:00 AM using the project's virtual-environment Python interpreter and Windows Task Scheduler. Output is appended to `logs/morning.log`. Article history remains in JSON, while processed intelligence data is stored in SQLite. The scheduled task is configured not to start another instance while a previous run is still active. See the [Windows Task Scheduler guide](docs/windows-task-scheduler.md) for the setup details.
+### Reporting commands
 
-Run a crawl cycle:
+| Command | Description |
+| --- | --- |
+| `python -m web_intelligence --daily-report` | Generates a standalone daily report from existing SQLite data. |
 
-```bash
-python -m web_intelligence
-```
+Daily report generation does not crawl websites and does not change normal pipeline behaviour. Reports are saved under `reports/daily_report_YYYY-MM-DD.txt` using the `Europe/Berlin` reporting timezone.
 
-This fetches available configured sources, updates JSON history, analyzes newly discovered records, persists article and available intelligence results to SQLite, and notifies about relevant new headlines. Partial source failures are reported; successfully fetched sources can still be processed.
+### Database commands
 
-Reprocess stored JSON history and summarize up to five top-scoring relevant records:
+| Command | Description |
+| --- | --- |
+| `python -m web_intelligence --analytics` | Displays SQLite analytics reports without crawling. |
+| `python -m web_intelligence --quality` | Runs read-only SQLite data-quality checks without crawling. |
+| `python -m web_intelligence --export` | Exports SQLite data to four UTF-8 CSV files without crawling. |
 
-```bash
-python -m web_intelligence --reprocess-existing --summary-limit 5
-```
+### Migration commands
 
-Reprocessing still performs the normal crawl first, then processes the stored historical records. It updates SQLite intelligence results without rewriting JSON article history solely because analysis ran. `--summary-limit 0` disables summaries in reprocessing mode.
+| Command | Description |
+| --- | --- |
+| `python -m web_intelligence.db_migration ourfile.json --database data/web_intelligence.db` | Migrates schema-version-2 JSON state to SQLite. |
+| `web-intelligence-migrate ourfile.json --database data/web_intelligence.db` | Equivalent migration entry point. |
 
-Run a specific SQLite operation without crawling:
+Migration reads the JSON source, validates the temporary database, and promotes it after successful validation.
 
-```bash
-python -m web_intelligence --analytics
-python -m web_intelligence --quality
-python -m web_intelligence --export
-```
+### Development and maintenance commands
 
-`--analytics` displays database reports. `--quality` reports data checks. `--export` writes four CSV files. These commands read existing SQLite data; export writes files but does not update the database. Database errors return a non-zero status.
+| Command | Description |
+| --- | --- |
+| `python -m unittest discover -s tests -v` | Runs the standard-library test suite. |
+| `python -m pytest -v` | Runs the test suite through pytest when installed. |
+| `python -m pip list` | Lists installed packages in the active environment. |
 
-## Persistence and migration
+## 9. Scheduled Automation
 
-`ourfile.json` is the crawler's versioned JSON state. It contains article history, the latest crawl snapshot, legacy headline data and source cooldowns. The SQLite database stores articles and available intelligence results used by analytics, quality checks and exports. The application creates the SQLite parent directory and schema as needed. Local paths are configurable with the environment variables above.
+The current Windows Task Scheduler task runs the normal pipeline every day at 8:00 AM. It uses the project virtual-environment interpreter, appends output to `logs/morning.log`, and is configured not to start another instance while an existing run is active.
 
-Migrate schema-version-2 JSON state using either supported entry point:
+The scheduled task currently runs the normal pipeline, not the standalone `--daily-report` command. See the [Windows Task Scheduler guide](docs/windows-task-scheduler.md) for the exact task configuration.
 
-```bash
-python -m web_intelligence.db_migration ourfile.json --database data/web_intelligence.db
-web-intelligence-migrate ourfile.json --database data/web_intelligence.db
-```
+## 10. Persistence and Database
 
-The migration reads the JSON file without changing it, builds a temporary database beside the destination, validates SQLite integrity, then promotes the temporary database. It preserves structured articles, legacy headlines, snapshots and rate limits; malformed and duplicate inputs are recorded as data-quality issues. Migration accepts schema version 2 JSON only. Choose a separate database path or keep a backup before migrating over an existing database; promotion replaces the destination database after successful validation.
+`ourfile.json` is versioned JSON state containing article history, snapshots, legacy headlines, and source cooldowns. SQLite stores articles, classifications, scores, and available summary results for analytics, reports, quality checks, and exports. The application creates the SQLite parent directory and schema as needed.
 
-## Analytics, quality checks and exports
+The database contains `articles`, `article_classifications`, `article_scores`, and `article_summaries` as its main intelligence tables, plus tables for data-quality issues, migrations, snapshots, and rate limits.
 
-`--analytics` reports:
+## 11. Testing
 
-1. Article counts by source.
-2. Classified article counts by category.
-3. Highest-scoring articles, including score, explanation and URL.
-4. Summary status counts and success percentage.
-5. Daily ingestion counts based on `first_seen_at`.
-
-`--quality` checks for empty titles and URLs, duplicate URLs, out-of-range scores, missing classifications, successful summaries without text, and invalid article timestamps. It reports findings without repairing or deleting records. An empty valid database is handled safely.
-
-`--export` writes UTF-8 CSV files under `exports/` by default:
-
-- `exports/articles.csv`
-- `exports/classifications.csv`
-- `exports/scores.csv`
-- `exports/summaries.csv`
-
-Exports read SQLite only and include headers, including when a table has no rows. The export directory is created automatically.
-
-## AI summarization
-
-For summaries, set `GROQ_API_KEY` and optionally `GROQ_MODEL`. The pipeline fetches visible article text and checks for sufficient meaningful paragraphs, subscription or access messages, bot challenges and common boilerplate before making a Groq request. It does not bypass paywalls or website protections. Summary results, model names, processing timestamps and statuses are stored in SQLite; they are not added to the JSON state file. Failed or inaccessible content does not produce a summary request when it fails local extraction validation.
-
-## Testing
-
-Install the development dependency with the editable development install shown above, then run either test command:
+Install the development dependency with the editable development install, then run:
 
 ```bash
 python -m unittest discover -s tests -v
-python -m pytest
+python -m pytest -v
 ```
 
-Tests use synthetic data, saved HTML fixtures and mocked HTTP/API clients; they do not require live crawling or Groq requests.
+Tests use synthetic data, saved HTML fixtures, temporary SQLite databases, and mocked HTTP/API clients. They do not require live crawling or Groq requests.
 
-## Limitations and responsible crawling
+## 12. Limitations
 
-- The configured sources are SPIEGEL and Yahoo Finance; source-specific selectors can break when their HTML changes, and requests may fail or return incomplete results.
-- HTTP 429 responses are handled with a conservative cooldown and `Retry-After` when supplied. The crawler does not repeatedly retry or attempt to bypass rate limits; a source can be skipped while its saved cooldown remains active.
-- Paywalls, access restrictions, bot challenges and expired articles are not bypassed. JavaScript-only pages and inaccessible article bodies may not be extractable.
-- Filtering and classification use keyword rules over available article fields. They are explainable but can miss relevant stories or accept false positives.
-- Summarization requires accessible article text and a configured Groq API key. Model/API availability and output quality can vary.
-- No dashboard, Snowflake integration or Power BI integration is included.
+- SPIEGEL and Yahoo Finance selectors can change; requests may fail or return incomplete results.
+- HTTP 429 responses are handled with a conservative cooldown; sources can be skipped while their cooldown remains active.
+- Paywalls, access restrictions, bot challenges, and expired articles are not bypassed.
+- Filtering and classification use keyword rules and can miss relevant stories or accept false positives.
+- Summarisation requires accessible article text and a configured Groq API key; model availability and output quality vary.
+- Daily reports are currently local plain-text files. Email delivery and cloud integrations are not implemented.
+- There is no dashboard or automated PDF/PowerPoint report generation.
 
-## Data and Git hygiene
+## 13. Planned Extensions
 
-The repository ignores `.env`, JSON state and backups, local SQLite database files, logs, Python caches, virtual environments and generated exports. Treat these as local or generated data. Do not commit credentials, `ourfile.json`, its backups, `data/*.db`, or exported CSV files unless you have deliberately reviewed and sanitized them.
+The [planned extensions roadmap](docs/PLANNED_EXTENSIONS.md) describes how this prototype can evolve into a more complete market-intelligence solution. Planned functionality is distinct from the currently implemented local pipeline.
+
+Planned sequence:
+
+1. Daily report generation — currently implemented.
+2. Email delivery.
+3. Snowflake cloud data warehouse.
+4. Power BI intelligence dashboard.
+5. Power Automate workflow integration.
+6. Human feedback.
+7. MCP / ADK assistant integration.
+
+## Data and Git Hygiene
+
+The repository ignores `.env`, JSON state and backups, local SQLite database files, logs, Python caches, virtual environments, and generated exports. Do not commit credentials, `ourfile.json`, database files, logs, or generated reports without deliberately reviewing and sanitising them.

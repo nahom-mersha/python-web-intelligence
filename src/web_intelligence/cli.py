@@ -17,6 +17,7 @@ from .database import persist_intelligence
 from .analytics import reports
 from .quality import run_quality_checks
 from .export import export_all
+from .reporting import generate_daily_report
 LOGGER = logging.getLogger(__name__)
 
 _WIDTH = 110
@@ -95,7 +96,15 @@ def process_records(records: Iterable[object], summary_limit: int | None = None)
     persist_intelligence(classifications, scored, summaries, articles=list(records))
     print(f"Database processing: persisted {len(records)} articles, {len(classifications)} classifications, {len(scored)} scores, {len(summaries)} summaries.")
     return filtered, scored, summaries
-def run(reprocess_existing: bool = False, summary_limit: int = 5, analytics: bool = False, quality: bool = False, export: bool = False) -> int:
+def run(reprocess_existing: bool = False, summary_limit: int = 5, analytics: bool = False, quality: bool = False, export: bool = False, daily_report: bool = False) -> int:
+    if daily_report:
+        try:
+            report_path = generate_daily_report()
+            print(f"Daily report written to: {report_path}")
+            return 0
+        except (OSError, sqlite3.Error) as exc:
+            LOGGER.error("daily_report_failed error=%s", exc)
+            return 1
     if analytics:
         try:
             data = reports()
@@ -174,6 +183,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--analytics", action="store_true", help="Display SQLite analytics reports without crawling.")
     parser.add_argument("--quality", action="store_true", help="Run SQLite data quality checks without crawling.")
     parser.add_argument("--export", action="store_true", help="Export SQLite data to CSV without crawling.")
+    parser.add_argument("--daily-report", action="store_true", help="Generate a daily report from SQLite without crawling.")
     args = parser.parse_args(argv)
     if args.summary_limit < 0: parser.error("--summary-limit must be zero or greater")
-    configure_logging(); return run(args.reprocess_existing, args.summary_limit, args.analytics, args.quality, args.export)
+    configure_logging(); return run(args.reprocess_existing, args.summary_limit, args.analytics, args.quality, args.export, args.daily_report)

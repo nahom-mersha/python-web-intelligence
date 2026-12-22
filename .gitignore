@@ -49,3 +49,6 @@ data/*.db-*
 
 # Generated pipeline exports
 exports/*.csv
+
+# Generated daily reports
+reports/*.txt

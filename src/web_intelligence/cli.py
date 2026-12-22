@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import logging
 import sqlite3
+import sys
 import textwrap
 from collections.abc import Iterable
 from . import crawler, storage
@@ -46,7 +47,15 @@ def _summary_status(summary: SummaryResult) -> str:
     error = (summary.error or "").casefold()
     return "SKIPPED" if any(term in error for term in ("insufficient", "access", "boilerplate", "malformed article")) else "FAILED"
 
+def configure_unicode_output() -> None:
+    """Use UTF-8 for console and redirected output, including on Windows."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8", errors="strict")
+
 def configure_logging() -> None:
+    configure_unicode_output()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 def process_records(records: Iterable[object], summary_limit: int | None = None) -> tuple[dict[str, list[str]], list[ScoringResult], list[SummaryResult]]:
     records_by_source: dict[str, list[object]] = {}

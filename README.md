@@ -107,6 +107,15 @@ The Groq key is optional for crawling, filtering, classification, scoring, analy
 
 ## Usage
 
+Run the complete pipeline manually with either command:
+
+```bash
+web-intelligence
+python -m web_intelligence
+```
+
+On Windows, the same pipeline is scheduled to run every morning at 8:00 AM using the project's virtual-environment Python interpreter and Windows Task Scheduler. Output is appended to `logs/morning.log`. Article history remains in JSON, while processed intelligence data is stored in SQLite. The scheduled task is configured not to start another instance while a previous run is still active. See the [Windows Task Scheduler guide](docs/windows-task-scheduler.md) for the setup details.
+
 Run a crawl cycle:
 
 ```bash
@@ -189,7 +198,7 @@ Tests use synthetic data, saved HTML fixtures and mocked HTTP/API clients; they 
 - Paywalls, access restrictions, bot challenges and expired articles are not bypassed. JavaScript-only pages and inaccessible article bodies may not be extractable.
 - Filtering and classification use keyword rules over available article fields. They are explainable but can miss relevant stories or accept false positives.
 - Summarization requires accessible article text and a configured Groq API key. Model/API availability and output quality can vary.
-- No dashboard, Snowflake integration, Power BI integration or automated scheduling is included.
+- No dashboard, Snowflake integration or Power BI integration is included.
 
 ## Data and Git hygiene
 

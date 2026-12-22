@@ -46,3 +46,6 @@ Thumbs.db
 # Local SQLite databases
 data/*.db
 data/*.db-*
+
+# Generated pipeline exports
+exports/*.csv

@@ -75,6 +75,16 @@ class SummaryTests(unittest.TestCase):
         client = Mock(); client.chat.completions.create.return_value.choices = [Mock(message=Mock(content="A concise summary."))]
         result = summarize_article(ARTICLE, api_key="test-key", content="Actual article body. " * 20, client=client)
         self.assertTrue(result.success); self.assertEqual(result.summary, "A concise summary."); self.assertEqual(result.model, "openai/gpt-oss-20b")
+    def test_summary_prompt_requests_english_and_preserves_article_facts(self):
+        client = Mock(); client.chat.completions.create.return_value.choices = [Mock(message=Mock(content="An English summary."))]
+        result = summarize_article(ARTICLE, api_key="test-key", content="Article content. " * 20, client=client)
+        self.assertTrue(result.success)
+        prompt = client.chat.completions.create.call_args.kwargs["messages"][0]["content"]
+        self.assertIn("in English", prompt)
+        self.assertIn("2 to 4", prompt)
+        self.assertIn("Use only the supplied article content", prompt)
+        self.assertIn("do not invent facts", prompt)
+        self.assertIn("names, dates, figures, and technical details", prompt)
     def test_api_error_is_sanitized(self):
         client = Mock(); client.chat.completions.create.side_effect = RuntimeError("secret test-key")
         result = summarize_article(ARTICLE, api_key="test-key", content="Body with enough article detail. " * 20, client=client)

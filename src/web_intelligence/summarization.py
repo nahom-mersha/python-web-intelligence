@@ -110,7 +110,7 @@ def summarize_article(article: ArticleRecord, model: str | None = None, api_key:
             from groq import Groq
             client = Groq(api_key=key)
         response = client.chat.completions.create(model=selected_model, messages=[
-            {"role": "system", "content": "Summarize the supplied article in 2 to 4 concise sentences. Use only the supplied text; do not invent facts."},
+            {"role": "system", "content": "Summarize the supplied article in English in 2 to 4 concise sentences, regardless of the article's original language. Use only the supplied article content; do not invent facts. Preserve important names, dates, figures, and technical details."},
             {"role": "user", "content": extraction.text[:12000]},
         ], temperature=0.2)
         summary = response.choices[0].message.content.strip()

@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import Counter
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
+from collections.abc import Mapping
 from zoneinfo import ZoneInfo
 
 from .database import connect, initialize
@@ -58,7 +59,7 @@ def fetch_daily_articles(report_date: date | None = None, path=None, timezone_na
     return articles
 
 
-def build_daily_report(report_date: date | None = None, path=None, timezone_name: str = REPORT_TIMEZONE) -> str:
+def build_daily_report(report_date: date | None = None, path=None, timezone_name: str = REPORT_TIMEZONE, source_failures: Mapping[str, str] | None = None) -> str:
     """Build a readable plain-text report without writing a file."""
     selected_date = report_date or datetime.now(ZoneInfo(timezone_name)).date()
     articles = fetch_daily_articles(selected_date, path, timezone_name)
@@ -112,16 +113,19 @@ def build_daily_report(report_date: date | None = None, path=None, timezone_name
         lines.extend(f"- {status}: {count}" for status, count in sorted(status_counts.items()))
     else:
         lines.append("- No summaries recorded for these articles.")
+    if source_failures:
+        lines.extend(["", "SOURCE COVERAGE WARNING", "-----------------------", "This report is incomplete because one or more sources failed:"])
+        lines.extend(f"- {source}: {detail}" for source, detail in sorted(source_failures.items()))
     if not articles:
         lines.extend(["", "No new articles were discovered on this date."])
     return "\n".join(lines).rstrip() + "\n"
 
 
-def generate_daily_report(report_date: date | None = None, path=None, output_dir: str | Path = "reports", timezone_name: str = REPORT_TIMEZONE) -> Path:
+def generate_daily_report(report_date: date | None = None, path=None, output_dir: str | Path = "reports", timezone_name: str = REPORT_TIMEZONE, source_failures: Mapping[str, str] | None = None) -> Path:
     """Build and save a dated daily report, returning its path."""
     selected_date = report_date or datetime.now(ZoneInfo(timezone_name)).date()
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
     report_path = destination / f"daily_report_{selected_date.isoformat()}.txt"
-    report_path.write_text(build_daily_report(selected_date, path, timezone_name), encoding="utf-8")
+    report_path.write_text(build_daily_report(selected_date, path, timezone_name, source_failures), encoding="utf-8")
     return report_path

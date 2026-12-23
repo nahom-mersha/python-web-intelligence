@@ -54,6 +54,13 @@ class ReportingTests(TestCase):
         self.assertIn("Total newly discovered articles: 0", report)
         self.assertIn("No new articles were discovered on this date.", report)
 
+    def test_partial_source_failure_is_disclosed_only_when_provided(self):
+        partial = build_daily_report(date(2026, 12, 23), self.db_path, source_failures={"yahoo": "HTTP 429; cooldown"})
+        complete = build_daily_report(date(2026, 12, 23), self.db_path)
+        self.assertIn("SOURCE COVERAGE WARNING", partial)
+        self.assertIn("yahoo: HTTP 429; cooldown", partial)
+        self.assertNotIn("SOURCE COVERAGE WARNING", complete)
+
     def test_report_file_name_and_utf8_contents(self):
         output_dir = Path(self.tmp.name) / "reports"
         report_path = generate_daily_report(date(2026, 12, 23), self.db_path, output_dir)

@@ -18,6 +18,7 @@ from .analytics import reports
 from .quality import run_quality_checks
 from .export import export_all
 from .reporting import generate_daily_report
+from .email_delivery import EmailDeliveryError, send_report_email
 LOGGER = logging.getLogger(__name__)
 
 _WIDTH = 110
@@ -96,52 +97,17 @@ def process_records(records: Iterable[object], summary_limit: int | None = None)
     persist_intelligence(classifications, scored, summaries, articles=list(records))
     print(f"Database processing: persisted {len(records)} articles, {len(classifications)} classifications, {len(scored)} scores, {len(summaries)} summaries.")
     return filtered, scored, summaries
-def run(reprocess_existing: bool = False, summary_limit: int = 5, analytics: bool = False, quality: bool = False, export: bool = False, daily_report: bool = False) -> int:
-    if daily_report:
-        try:
-            report_path = generate_daily_report()
-            print(f"Daily report written to: {report_path}")
-            return 0
-        except (OSError, sqlite3.Error) as exc:
-            LOGGER.error("daily_report_failed error=%s", exc)
-            return 1
-    if analytics:
-        try:
-            data = reports()
-            _section("DATABASE ANALYTICS")
-            for name, rows in data.items():
-                print(f"\n{name.replace('_', ' ').title()}")
-                if rows and isinstance(rows[0], dict):
-                    _table(list(rows[0]), [[row.get(key, "") for key in rows[0]] for row in rows])
-                else:
-                    print(rows)
-            return 0
-        except sqlite3.Error as exc:
-            LOGGER.error("analytics_failed error=%s", exc)
-            return 1
-    if quality:
-        try:
-            report = run_quality_checks()
-            _section("DATA QUALITY")
-            print(f"Overall status: {report.status.upper()}")
-            _table(["Check", "Affected", "Explanation"], [[check.name, check.affected_records, check.explanation] for check in report.checks], [28, 12, 64])
-        except sqlite3.Error as exc:
-            LOGGER.error("quality_failed error=%s", exc)
-            return 1
-        return 0
-    if export:
-        try:
-            _section("EXPORTS")
-            _table(["Dataset", "Path", "Rows"], [[name, path, count] for name, (path, count) in export_all().items()], [24, 64, 10])
-        except sqlite3.Error as exc:
-            LOGGER.error("export_failed error=%s", exc)
-            return 1
-        return 0
+def _run_pipeline(reprocess_existing: bool = False, summary_limit: int = 5, failure_output: dict[str, str] | None = None) -> int:
+    """Run one crawl/processing cycle and optionally return source failures to a caller."""
     state_path = get_state_path()
     try: state = storage.load_storage(state_path, SOURCE_URLS.keys())
     except storage.StorageError as exc:
         LOGGER.error("storage_load_failed error=%s", exc); return 1
-    batch = crawler.get_data(storage.ready_sources(state, SOURCE_URLS))
+    try:
+        batch = crawler.get_data(storage.ready_sources(state, SOURCE_URLS))
+    except Exception:
+        LOGGER.exception("pipeline_crawl_failed_unexpectedly")
+        return 1
     _section("CRAWLING")
     crawl_rows = []
     for source in SOURCE_URLS:
@@ -156,8 +122,12 @@ def run(reprocess_existing: bool = False, summary_limit: int = 5, analytics: boo
     if not batch.articles and not batch.rate_limits and not reprocess_existing:
         LOGGER.warning("no_sources_crawled failures=%s", batch.failures); return 1 if batch.failures else 0
     new_records: dict[str, list[object]] = {}
-    if batch.articles: new_records = storage.update_history(state, batch.articles)
-    storage.apply_rate_limits(state, batch.rate_limits, batch.articles)
+    try:
+        if batch.articles: new_records = storage.update_history(state, batch.articles)
+        storage.apply_rate_limits(state, batch.rate_limits, batch.articles)
+    except Exception:
+        LOGGER.exception("pipeline_storage_update_failed")
+        return 1
     if batch.articles or batch.rate_limits:
         try: storage.save_storage(state_path, state)
         except storage.StorageError as exc: LOGGER.error("storage_write_failed error=%s", exc); return 1
@@ -167,15 +137,74 @@ def run(reprocess_existing: bool = False, summary_limit: int = 5, analytics: boo
     except sqlite3.Error as exc:
         LOGGER.error("sqlite_persistence_failed records=%d error=%s", len(records_to_process), exc)
         return 1
+    except Exception:
+        LOGGER.exception("pipeline_processing_failed_unexpectedly records=%d", len(records_to_process))
+        return 1
     if not reprocess_existing:
         _section("NEW HEADLINE NOTIFICATIONS")
         notify_user(filtered)
     if batch.failures:
+        if failure_output is not None:
+            failure_output.update(batch.failures)
         LOGGER.warning("partial_crawl_failure failures=%s", batch.failures)
         _section("WARNINGS")
         for source, failure in batch.failures.items(): print(f"{source}: {failure}")
-        return 1
+        return 2 if any(batch.articles.get(source) for source in batch.articles) else 1
     return 0
+
+def run(reprocess_existing: bool = False, summary_limit: int = 5, analytics: bool = False, quality: bool = False, export: bool = False, daily_report: bool = False, send_email: bool = False, run_daily_report: bool = False) -> int:
+    if run_daily_report:
+        failures: dict[str, str] = {}
+        pipeline_status = _run_pipeline(reprocess_existing, summary_limit, failures)
+        if pipeline_status not in (0, 2):
+            return pipeline_status
+        try:
+            report_path = generate_daily_report(source_failures=failures or None)
+            print(f"Daily report written to: {report_path}")
+            if send_email:
+                send_report_email(report_path)
+                print("Daily report email sent successfully.")
+            return pipeline_status
+        except (EmailDeliveryError, OSError, sqlite3.Error) as exc:
+            LOGGER.error("daily_report_failed error=%s", exc)
+            return 1
+    if daily_report:
+        try:
+            report_path = generate_daily_report()
+            print(f"Daily report written to: {report_path}")
+            if send_email:
+                send_report_email(report_path)
+                print("Daily report email sent successfully.")
+            return 0
+        except (EmailDeliveryError, OSError, sqlite3.Error) as exc:
+            LOGGER.error("daily_report_failed error=%s", exc)
+            return 1
+    if analytics:
+        try:
+            data = reports(); _section("DATABASE ANALYTICS")
+            for name, rows in data.items():
+                print(f"\n{name.replace('_', ' ').title()}")
+                _table(list(rows[0]), [[row.get(key, "") for key in rows[0]] for row in rows]) if rows and isinstance(rows[0], dict) else print(rows)
+            return 0
+        except sqlite3.Error as exc:
+            LOGGER.error("analytics_failed error=%s", exc); return 1
+    if quality:
+        try:
+            report = run_quality_checks(); _section("DATA QUALITY")
+            print(f"Overall status: {report.status.upper()}")
+            _table(["Check", "Affected", "Explanation"], [[check.name, check.affected_records, check.explanation] for check in report.checks], [28, 12, 64])
+            return 0
+        except sqlite3.Error as exc:
+            LOGGER.error("quality_failed error=%s", exc); return 1
+    if export:
+        try:
+            _section("EXPORTS")
+            _table(["Dataset", "Path", "Rows"], [[name, path, count] for name, (path, count) in export_all().items()], [24, 64, 10])
+            return 0
+        except sqlite3.Error as exc:
+            LOGGER.error("export_failed error=%s", exc); return 1
+    return _run_pipeline(reprocess_existing, summary_limit)
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Crawl and analyze news articles.")
     parser.add_argument("--reprocess-existing", action="store_true", help="Analyze stored articles even when they are not new.")
@@ -184,6 +213,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--quality", action="store_true", help="Run SQLite data quality checks without crawling.")
     parser.add_argument("--export", action="store_true", help="Export SQLite data to CSV without crawling.")
     parser.add_argument("--daily-report", action="store_true", help="Generate a daily report from SQLite without crawling.")
+    parser.add_argument("--send-email", action="store_true", help="Email the report; requires --daily-report or --run-daily-report.")
+    parser.add_argument("--run-daily-report", action="store_true", help="Run the pipeline once, then generate a daily report.")
     args = parser.parse_args(argv)
     if args.summary_limit < 0: parser.error("--summary-limit must be zero or greater")
-    configure_logging(); return run(args.reprocess_existing, args.summary_limit, args.analytics, args.quality, args.export, args.daily_report)
+    if args.run_daily_report and args.daily_report:
+        parser.error("--run-daily-report cannot be combined with --daily-report")
+    if args.run_daily_report and any((args.analytics, args.quality, args.export)):
+        parser.error("--run-daily-report cannot be combined with --analytics, --quality, or --export")
+    if args.send_email and not (args.daily_report or args.run_daily_report):
+        parser.error("--send-email requires --daily-report or --run-daily-report")
+    configure_logging(); return run(args.reprocess_existing, args.summary_limit, args.analytics, args.quality, args.export, args.daily_report, args.send_email, args.run_daily_report)

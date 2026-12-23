@@ -55,6 +55,31 @@ CLI
 
 The root-level Python files are thin compatibility wrappers forwarding to `src/web_intelligence/`.
 
+```mermaid
+flowchart TD
+    A[Windows Task Scheduler<br/>Daily 08:00] --> B[PowerShell wrapper<br/>scripts/run_daily_pipeline.ps1]
+    B --> C[Python News Intelligence Pipeline]
+    C --> D[News crawling<br/>SPIEGEL + Yahoo Finance]
+    D --> E[Normalize and deduplicate]
+    E --> F[Filter and classify]
+    F --> G[Relevance scoring]
+    G --> H{All sources succeeded?}
+    H -->|Yes: exit 0| I[Optional AI summarisation]
+    H -->|No, usable source data: exit 2| J[Process successful sources]
+    J --> K[Source-coverage warning]
+    K --> I
+    H -->|No usable data or critical error: exit 1| X[Skip report and email]
+    I --> L[JSON crawler state]
+    I --> M[SQLite persistence]
+    L --> N[Daily report generation<br/>Europe/Berlin]
+    M --> N
+    N --> O[Gmail SMTP<br/>STARTTLS]
+    O --> P[Email with report attachment]
+    B --> Q[logs/morning.log<br/>stdout + stderr]
+```
+
+For partial success, usable articles from successful sources continue through processing, persistence, report generation, and delivery. The report explicitly lists failed or rate-limited sources.
+
 ## 5. Technology Stack
 
 - Python 3.10 or later
@@ -155,7 +180,43 @@ Migration reads the JSON source, validates the temporary database, and promotes 
 
 The current Windows Task Scheduler task runs the normal pipeline every day at 8:00 AM. It uses the project virtual-environment interpreter, appends output to `logs/morning.log`, and is configured not to start another instance while an existing run is active.
 
-The scheduled task currently runs the normal pipeline, not the standalone `--daily-report` command. See the [Windows Task Scheduler guide](docs/windows-task-scheduler.md) for the exact task configuration.
+The scheduled task uses the PowerShell wrapper and combined pipeline command, rather than the standalone `--daily-report` command. See the [Windows Task Scheduler guide](docs/windows-task-scheduler.md) for the project-root and logging configuration.
+
+### Implemented end-to-end execution
+
+The PowerShell wrapper `scripts/run_daily_pipeline.ps1` resolves the project root, uses `.venv\\Scripts\\python.exe`, runs the combined pipeline once, and appends stdout and stderr to `logs/morning.log`. The combined Python command is:
+
+```powershell
+python -m web_intelligence --run-daily-report --send-email
+```
+
+The pipeline uses `Europe/Berlin` for daily report boundaries and writes UTF-8 reports as `reports/daily_report_YYYY-MM-DD.txt`. Gmail SMTP delivery uses environment-based configuration and attaches the generated plain-text report.
+
+| Code | Meaning |
+| --- | --- |
+| `0` | All configured sources succeeded. |
+| `1` | Critical failure or no usable results. |
+| `2` | Partial success with usable results and at least one failed source. |
+
+The combined command generates and emails a report for exit codes `0` and `2`. It skips report generation and email for exit code `1`.
+
+The configured 08:00 trigger is separate from the verified on-demand execution performed on December 23, 2026. Verification started the Task Scheduler task manually; it was not the scheduled 08:00 run.
+
+### Verification evidence — December 23, 2026
+
+- The full test suite passed: 86 tests.
+- Wrapper exit codes `0`, `1`, and `2` were tested successfully.
+- Both stdout and stderr were captured.
+- Manual Gmail attachment delivery was verified.
+- Task Scheduler was started manually on demand.
+- SPIEGEL extracted 152 articles.
+- 40 newly discovered articles were processed and persisted.
+- Yahoo Finance returned HTTP 429.
+- All 40 newly processed articles were rejected by the content filter.
+- No classifications, scores, or summaries were produced for those 40 articles.
+- A report was generated and emailed successfully.
+- The report included a source-coverage warning.
+- Task Scheduler returned `0x2`, reflecting partial success.
 
 ## 10. Persistence and Database
 
@@ -180,18 +241,19 @@ Tests use synthetic data, saved HTML fixtures, temporary SQLite databases, and m
 - HTTP 429 responses are handled with a conservative cooldown; sources can be skipped while their cooldown remains active.
 - Paywalls, access restrictions, bot challenges, and expired articles are not bypassed.
 - Filtering and classification use keyword rules and can miss relevant stories or accept false positives.
+- The [December 23, 2026 filtering investigation](docs/filtering-investigation-2026-12-23.md) documents the observed SPIEGEL rejection behaviour and current scope decision.
 - Summarisation requires accessible article text and a configured Groq API key; model availability and output quality vary.
-- Daily reports are currently local plain-text files. Email delivery and cloud integrations are not implemented.
+- Daily reports are local UTF-8 plain-text files and can be delivered through the implemented Gmail SMTP integration. Cloud integrations are not implemented.
 - There is no dashboard or automated PDF/PowerPoint report generation.
 
 ## 13. Planned Extensions
 
-The [planned extensions roadmap](docs/PLANNED_EXTENSIONS.md) describes how this prototype can evolve into a more complete market-intelligence solution. Planned functionality is distinct from the currently implemented local pipeline.
+The [planned extensions roadmap](docs/PLANNED_EXTENSIONS.md) describes how this prototype can evolve into a more complete market-intelligence solution. Daily report generation and Gmail delivery are implemented; the remaining cloud, workflow, feedback, and assistant integrations are planned only.
 
 Planned sequence:
 
-1. Daily report generation — currently implemented.
-2. Email delivery.
+1. Daily report generation — implemented.
+2. Email delivery — implemented for Gmail SMTP with STARTTLS.
 3. Snowflake cloud data warehouse.
 4. Power BI intelligence dashboard.
 5. Power Automate workflow integration.

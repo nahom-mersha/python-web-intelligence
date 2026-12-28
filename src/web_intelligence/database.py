@@ -37,6 +37,11 @@ CREATE TABLE IF NOT EXISTS article_summaries (
  summary TEXT, model TEXT NOT NULL, processed_at TEXT NOT NULL,
  status TEXT NOT NULL CHECK(status IN ('success','failed','skipped')), error TEXT
 );
+CREATE TABLE IF NOT EXISTS article_feedback (
+ article_id INTEGER PRIMARY KEY REFERENCES articles(article_id) ON DELETE CASCADE,
+ label TEXT NOT NULL CHECK(label IN ('relevant','irrelevant')),
+ created_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS data_quality_issues (
  issue_id INTEGER PRIMARY KEY, article_id INTEGER REFERENCES articles(article_id) ON DELETE SET NULL,
  source TEXT, raw_url TEXT, raw_title TEXT, issue_type TEXT NOT NULL, details TEXT,
@@ -85,6 +90,34 @@ def integrity_ok(connection: sqlite3.Connection) -> bool:
 
 def json_text(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+def pending_feedback(path: str | Path | None = None) -> list[sqlite3.Row]:
+    """Return scored, classified articles that do not yet have feedback."""
+    with connect(path) as db:
+        initialize(db)
+        return db.execute("""
+            SELECT a.article_id, a.title, a.source, a.url,
+                   GROUP_CONCAT(DISTINCT c.category) AS category,
+                   (SELECT s.score FROM article_scores AS s
+                    WHERE s.article_id = a.article_id
+                    ORDER BY s.scored_at DESC, s.score_id DESC LIMIT 1) AS score
+            FROM articles AS a
+            JOIN article_classifications AS c ON c.article_id = a.article_id
+            JOIN article_scores AS scored ON scored.article_id = a.article_id
+            LEFT JOIN article_feedback AS f ON f.article_id = a.article_id
+            WHERE f.article_id IS NULL
+            GROUP BY a.article_id, a.title, a.source, a.url
+            ORDER BY a.last_seen_at DESC, a.article_id
+        """).fetchall()
+
+def record_feedback(article_id: int, label: str, path: str | Path | None = None) -> None:
+    """Record one feedback label. Duplicate labels raise sqlite3.IntegrityError."""
+    if label not in {"relevant", "irrelevant"}:
+        raise ValueError("Feedback label must be 'relevant' or 'irrelevant'.")
+    now = datetime.now(timezone.utc).isoformat()
+    with connect(path) as db:
+        initialize(db)
+        db.execute("INSERT INTO article_feedback(article_id,label,created_at) VALUES(?,?,?)", (article_id, label, now))
 
 def persist_intelligence(classifications, scores, summaries, path: str | Path | None = None, articles=None) -> None:
     now = datetime.now(timezone.utc).isoformat()

@@ -13,7 +13,7 @@ from .filtering import filter_articles
 from .notifier import notify_user
 from .scoring import ScoringResult, score_articles
 from .summarization import SummaryResult, summarize_scored_articles
-from .database import persist_intelligence
+from .database import persist_intelligence, pending_feedback, record_feedback
 from .analytics import reports
 from .quality import run_quality_checks
 from .export import export_all
@@ -48,6 +48,46 @@ def _summary_status(summary: SummaryResult) -> str:
         return "SUCCESS"
     error = (summary.error or "").casefold()
     return "SKIPPED" if any(term in error for term in ("insufficient", "access", "boilerplate", "malformed article")) else "FAILED"
+
+def _feedback_mode() -> int:
+    """Collect one-time labels for pending classified and scored articles."""
+    try:
+        while True:
+            articles = pending_feedback()
+            _section("ARTICLE FEEDBACK")
+            if not articles:
+                print("No unreviewed classified and scored articles are available.")
+                return 0
+            _table(["No.", "Title", "Source", "Category", "Score"], [
+                [index, article["title"], article["source"], article["category"], article["score"]]
+                for index, article in enumerate(articles, 1)
+            ], [5, 48, 16, 28, 8])
+            selection = input("Select an article number, or q to quit: ").strip().casefold()
+            if selection in {"q", "quit"}:
+                return 0
+            try:
+                selected = int(selection)
+                if not 1 <= selected <= len(articles):
+                    raise ValueError
+            except ValueError:
+                print("Enter a listed article number or q to quit.")
+                continue
+            article = articles[selected - 1]
+            decision = input("Feedback: [r]elevant, [i]rrelevant, [s]kip, [q]uit: ").strip().casefold()
+            if decision in {"q", "quit"}:
+                return 0
+            if decision in {"s", "skip"}:
+                print("Skipped; no feedback was recorded.")
+                continue
+            labels = {"r": "relevant", "relevant": "relevant", "i": "irrelevant", "irrelevant": "irrelevant"}
+            if decision not in labels:
+                print("Enter r, i, s, or q.")
+                continue
+            record_feedback(article["article_id"], labels[decision])
+            print(f"Recorded {labels[decision]} feedback for article {article['article_id']}.")
+    except sqlite3.Error as exc:
+        LOGGER.error("feedback_database_failed error=%s", exc)
+        return 1
 
 def configure_unicode_output() -> None:
     """Use UTF-8 for console and redirected output, including on Windows."""
@@ -206,6 +246,7 @@ def run(reprocess_existing: bool = False, summary_limit: int = 5, analytics: boo
     return _run_pipeline(reprocess_existing, summary_limit)
 
 def main(argv: list[str] | None = None) -> int:
+    raw_args = list(sys.argv[1:] if argv is None else argv)
     parser = argparse.ArgumentParser(description="Crawl and analyze news articles.")
     parser.add_argument("--reprocess-existing", action="store_true", help="Analyze stored articles even when they are not new.")
     parser.add_argument("--summary-limit", type=int, default=5, help="Maximum summaries in reprocessing mode (default: 5).")
@@ -215,6 +256,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--daily-report", action="store_true", help="Generate a daily report from SQLite without crawling.")
     parser.add_argument("--send-email", action="store_true", help="Email the report; requires --daily-report or --run-daily-report.")
     parser.add_argument("--run-daily-report", action="store_true", help="Run the pipeline once, then generate a daily report.")
+    parser.add_argument("--feedback", action="store_true", help="Collect relevance feedback for stored articles without crawling.")
     args = parser.parse_args(argv)
     if args.summary_limit < 0: parser.error("--summary-limit must be zero or greater")
     if args.run_daily_report and args.daily_report:
@@ -223,4 +265,11 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--run-daily-report cannot be combined with --analytics, --quality, or --export")
     if args.send_email and not (args.daily_report or args.run_daily_report):
         parser.error("--send-email requires --daily-report or --run-daily-report")
+    if args.feedback and any((args.reprocess_existing, args.analytics, args.quality, args.export, args.daily_report, args.send_email, args.run_daily_report)):
+        parser.error("--feedback cannot be combined with other operating modes")
+    if args.feedback and any(value == "--summary-limit" or value.startswith("--summary-limit=") for value in raw_args):
+        parser.error("--feedback cannot be combined with --summary-limit")
+    if args.feedback:
+        configure_logging()
+        return _feedback_mode()
     configure_logging(); return run(args.reprocess_existing, args.summary_limit, args.analytics, args.quality, args.export, args.daily_report, args.send_email, args.run_daily_report)

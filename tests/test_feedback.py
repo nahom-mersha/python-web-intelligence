@@ -1,0 +1,125 @@
+from datetime import datetime
+import sqlite3
+
+import pytest
+
+from web_intelligence import cli
+from web_intelligence.database import connect, initialize, pending_feedback, record_feedback
+
+
+def add_article(db, title, *, classified=True, scored=True):
+    db.execute(
+        "INSERT INTO articles(source,url,title,first_seen_at,last_seen_at) VALUES(?,?,?,?,?)",
+        ("source", f"https://example.test/{title}", title, "2026-01-01T00:00:00+00:00", "2026-01-02T00:00:00+00:00"),
+    )
+    article_id = db.execute("SELECT last_insert_rowid()").fetchone()[0]
+    if classified:
+        db.execute(
+            "INSERT INTO article_classifications(article_id,category,classified_at) VALUES(?,?,?)",
+            (article_id, "Robotics", "2026-01-02T00:00:00+00:00"),
+        )
+    if scored:
+        db.execute(
+            "INSERT INTO article_scores(article_id,score,explanation,scored_at) VALUES(?,?,?,?)",
+            (article_id, 42, "first", "2026-01-02T00:00:00+00:00"),
+        )
+        db.execute(
+            "INSERT INTO article_scores(article_id,score,explanation,scored_at) VALUES(?,?,?,?)",
+            (article_id, 77, "latest", "2026-01-03T00:00:00+00:00"),
+        )
+    return article_id
+
+
+def test_pending_feedback_requires_classification_and_score_and_returns_latest(tmp_path):
+    path = tmp_path / "feedback.db"
+    with connect(path) as db:
+        initialize(db)
+        expected_id = add_article(db, "ready")
+        add_article(db, "unclassified", classified=False)
+        add_article(db, "unscored", scored=False)
+
+    rows = pending_feedback(path)
+    assert len(rows) == 1
+    assert dict(rows[0]) == {
+        "article_id": expected_id,
+        "title": "ready",
+        "source": "source",
+        "url": "https://example.test/ready",
+        "category": "Robotics",
+        "score": 77,
+    }
+
+
+def test_feedback_timestamp_duplicate_rejection_and_cascade(tmp_path):
+    path = tmp_path / "feedback.db"
+    with connect(path) as db:
+        initialize(db)
+        article_id = add_article(db, "ready")
+    record_feedback(article_id, "relevant", path)
+    with connect(path) as db:
+        row = db.execute("SELECT label,created_at FROM article_feedback WHERE article_id=?", (article_id,)).fetchone()
+        assert row["label"] == "relevant"
+        timestamp = datetime.fromisoformat(row["created_at"])
+        assert timestamp.utcoffset().total_seconds() == 0
+        with pytest.raises(sqlite3.IntegrityError):
+            record_feedback(article_id, "irrelevant", path)
+        assert db.execute("SELECT label FROM article_feedback WHERE article_id=?", (article_id,)).fetchone()[0] == "relevant"
+        db.execute("DELETE FROM articles WHERE article_id=?", (article_id,))
+        assert db.execute("SELECT count(*) FROM article_feedback").fetchone()[0] == 0
+
+
+def test_invalid_feedback_label_is_rejected(tmp_path):
+    with pytest.raises(ValueError, match="Feedback label"):
+        record_feedback(1, "maybe", tmp_path / "feedback.db")
+
+
+@pytest.mark.parametrize(("decision", "expected"), [("r", "relevant"), ("i", "irrelevant")])
+def test_feedback_cli_records_selection_and_then_quits(monkeypatch, capsys, decision, expected):
+    rows = [
+        {"article_id": 9, "title": "Robotics update", "source": "source", "url": "https://example.test/a", "category": "Robotics", "score": 77}
+    ]
+    calls = []
+    monkeypatch.setattr(cli, "pending_feedback", lambda: rows)
+    monkeypatch.setattr(cli, "record_feedback", lambda article_id, label: calls.append((article_id, label)))
+    inputs = iter(["1", decision, "q"])
+    monkeypatch.setattr("builtins.input", lambda _prompt: next(inputs))
+
+    assert cli.main(["--feedback"]) == 0
+    assert calls == [(9, expected)]
+    output = capsys.readouterr().out
+    assert "Robotics update" in output
+    assert f"Recorded {expected} feedback" in output
+
+
+def test_feedback_cli_skip_and_invalid_inputs_do_not_record(monkeypatch, capsys):
+    row = {"article_id": 9, "title": "Robotics update", "source": "source", "url": "https://example.test/a", "category": "Robotics", "score": 77}
+    monkeypatch.setattr(cli, "pending_feedback", lambda: [row])
+    monkeypatch.setattr(cli, "record_feedback", lambda *_args: pytest.fail("feedback must not be written"))
+    inputs = iter(["0", "1", "x", "1", "s", "q"])
+    monkeypatch.setattr("builtins.input", lambda _prompt: next(inputs))
+
+    assert cli.main(["--feedback"]) == 0
+    output = capsys.readouterr().out
+    assert "listed article number" in output
+    assert "Enter r, i, s, or q." in output
+    assert "Skipped; no feedback was recorded." in output
+
+
+@pytest.mark.parametrize("args", [
+    ["--feedback", "--analytics"],
+    ["--feedback", "--daily-report"],
+    ["--feedback", "--reprocess-existing"],
+    ["--feedback", "--summary-limit", "2"],
+    ["--feedback", "--summary-limit", "5"],
+])
+def test_feedback_cli_rejects_incompatible_arguments(args):
+    with pytest.raises(SystemExit) as exc:
+        cli.main(args)
+    assert exc.value.code == 2
+
+
+def test_feedback_cli_empty_queue_does_not_run_pipeline(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "pending_feedback", lambda: [])
+    monkeypatch.setattr(cli, "run", lambda *_args: pytest.fail("normal pipeline must not run"))
+    assert cli.main(["--feedback"]) == 0
+    assert "No unreviewed" in capsys.readouterr().out

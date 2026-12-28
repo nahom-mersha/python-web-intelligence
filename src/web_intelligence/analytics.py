@@ -27,5 +27,54 @@ def daily_ingestion(path=None):
     with connect(path) as db:
         return [dict(row) for row in db.execute("SELECT substr(first_seen_at, 1, 10) AS ingestion_date, COUNT(*) AS article_count FROM articles GROUP BY ingestion_date ORDER BY ingestion_date")]
 
+def _feedback_stats(total, relevant, irrelevant):
+    return {
+        "total": total,
+        "relevant": relevant,
+        "irrelevant": irrelevant,
+        "relevance_percentage": relevant * 100.0 / total if total else 0.0,
+    }
+
+def feedback_summary(path=None):
+    with connect(path) as db:
+        row = db.execute("""
+            SELECT COUNT(*) AS total,
+                   SUM(CASE WHEN label = 'relevant' THEN 1 ELSE 0 END) AS relevant,
+                   SUM(CASE WHEN label = 'irrelevant' THEN 1 ELSE 0 END) AS irrelevant
+            FROM article_feedback
+        """).fetchone()
+    return _feedback_stats(row["total"], row["relevant"] or 0, row["irrelevant"] or 0)
+
+def feedback_by_source(path=None):
+    with connect(path) as db:
+        rows = db.execute("""
+            SELECT a.source,
+                   COUNT(*) AS total,
+                   SUM(CASE WHEN f.label = 'relevant' THEN 1 ELSE 0 END) AS relevant,
+                   SUM(CASE WHEN f.label = 'irrelevant' THEN 1 ELSE 0 END) AS irrelevant
+            FROM article_feedback AS f
+            JOIN articles AS a ON a.article_id = f.article_id
+            GROUP BY a.source
+            ORDER BY total DESC, a.source
+        """).fetchall()
+    return [{"source": row["source"], **_feedback_stats(row["total"], row["relevant"], row["irrelevant"])} for row in rows]
+
+def feedback_by_category(path=None):
+    with connect(path) as db:
+        rows = db.execute("""
+            SELECT COALESCE(c.category, 'Unclassified') AS category,
+                   COUNT(DISTINCT f.article_id) AS total,
+                   COUNT(DISTINCT CASE WHEN f.label = 'relevant' THEN f.article_id END) AS relevant,
+                   COUNT(DISTINCT CASE WHEN f.label = 'irrelevant' THEN f.article_id END) AS irrelevant
+            FROM article_feedback AS f
+            LEFT JOIN article_classifications AS c ON c.article_id = f.article_id
+            GROUP BY COALESCE(c.category, 'Unclassified')
+            ORDER BY total DESC, category
+        """).fetchall()
+    return [{"category": row["category"], **_feedback_stats(row["total"], row["relevant"], row["irrelevant"])} for row in rows]
+
 def reports(path=None, limit=10):
-    return {"articles_by_source": articles_by_source(path), "articles_by_category": articles_by_category(path), "top_relevant_articles": top_relevant_articles(limit, path), "summary_coverage": summary_coverage(path), "daily_ingestion": daily_ingestion(path)}
+    feedback_rows = [{"group_type": "overall", "group": "All feedback", **feedback_summary(path)}]
+    feedback_rows.extend({"group_type": "source", "group": row["source"], **{key: value for key, value in row.items() if key != "source"}} for row in feedback_by_source(path))
+    feedback_rows.extend({"group_type": "category", "group": row["category"], **{key: value for key, value in row.items() if key != "category"}} for row in feedback_by_category(path))
+    return {"articles_by_source": articles_by_source(path), "articles_by_category": articles_by_category(path), "top_relevant_articles": top_relevant_articles(limit, path), "summary_coverage": [summary_coverage(path)], "daily_ingestion": daily_ingestion(path), "feedback": feedback_rows}

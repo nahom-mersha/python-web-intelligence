@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 from web_intelligence.database import connect, initialize
+from web_intelligence.filtering import DEFAULT_TOPIC_KEYWORDS
 
 try:
     from streamlit.testing.v1 import AppTest
@@ -51,6 +52,46 @@ def seed_overview_database(database_path):
         db.execute("INSERT INTO article_summaries(article_id,model,processed_at,status) VALUES(?,?,?,?)", (article_ids["article-2"], "test", "2026-12-28T13:00:00+00:00", "failed"))
         db.execute("INSERT INTO article_feedback(article_id,label,created_at) VALUES(?,?,?)", (article_ids["article-1"], "relevant", "2026-12-27T14:00:00+00:00"))
         db.execute("INSERT INTO article_feedback(article_id,label,created_at) VALUES(?,?,?)", (article_ids["article-3"], "irrelevant", "2026-12-28T14:00:00+00:00"))
+
+
+def seed_explorer_database(database_path):
+    with connect(database_path) as db:
+        initialize(db)
+        records = [
+            ("source-a", "robotics", "Robotics 50%_breakthrough", "https://example.test/robotics", "2026-12-27T10:00:00+00:00"),
+            ("source-b", "ai", "AI industry update", "https://example.test/ai", "2026-12-28T10:00:00+00:00"),
+            ("source-a", "unclassified", "Unclassified news", "https://example.test/unclassified", "2026-12-28T12:00:00+00:00"),
+            ("source-c", "bare", "Article without details", "https://example.test/bare", "2026-12-29T10:00:00+00:00"),
+        ]
+        article_ids = {}
+        for source, key, title, url, seen_at in records:
+            db.execute(
+                "INSERT INTO articles(source,url,title,first_seen_at,last_seen_at) VALUES(?,?,?,?,?)",
+                (source, url, title, seen_at, seen_at),
+            )
+            article_ids[key] = db.execute("SELECT last_insert_rowid()").fetchone()[0]
+
+        for category in ("Artificial Intelligence", "Robotics"):
+            db.execute(
+                "INSERT INTO article_classifications(article_id,category,classified_at) VALUES(?,?,?)",
+                (article_ids["robotics"], category, "2026-12-27T11:00:00+00:00"),
+            )
+        db.execute(
+            "INSERT INTO article_classifications(article_id,category,classified_at) VALUES(?,?,?)",
+            (article_ids["ai"], "Artificial Intelligence", "2026-12-28T11:00:00+00:00"),
+        )
+
+        db.execute("INSERT INTO article_scores(article_id,score,explanation,scored_at) VALUES(?,?,?,?)", (article_ids["robotics"], 20, "older score", "2026-12-27T11:00:00+00:00"))
+        db.execute("INSERT INTO article_scores(article_id,score,explanation,scored_at) VALUES(?,?,?,?)", (article_ids["robotics"], 75, "Latest robotics score", "2026-12-27T12:00:00+00:00"))
+        db.execute("INSERT INTO article_scores(article_id,score,explanation,scored_at) VALUES(?,?,?,?)", (article_ids["ai"], 45, "AI score", "2026-12-28T11:00:00+00:00"))
+
+        db.execute("INSERT INTO article_summaries(article_id,summary,model,processed_at,status,error) VALUES(?,?,?,?,?,?)", (article_ids["robotics"], "Older robotics summary", "old-model", "2026-12-27T12:00:00+00:00", "success", None))
+        db.execute("INSERT INTO article_summaries(article_id,summary,model,processed_at,status,error) VALUES(?,?,?,?,?,?)", (article_ids["robotics"], "Latest robotics summary", "latest-model", "2026-12-27T13:00:00+00:00", "success", None))
+        db.execute("INSERT INTO article_summaries(article_id,summary,model,processed_at,status,error) VALUES(?,?,?,?,?,?)", (article_ids["ai"], None, "failure-model", "2026-12-28T12:00:00+00:00", "failed", "Summary unavailable"))
+
+        db.execute("INSERT INTO article_feedback(article_id,label,created_at) VALUES(?,?,?)", (article_ids["robotics"], "relevant", "2026-12-27T14:00:00+00:00"))
+        db.execute("INSERT INTO article_feedback(article_id,label,created_at) VALUES(?,?,?)", (article_ids["unclassified"], "irrelevant", "2026-12-28T14:00:00+00:00"))
+    return article_ids
 
 
 def test_dashboard_declares_three_sections_and_loads_config_first():
@@ -144,3 +185,106 @@ def test_overview_renders_with_empty_and_populated_temporary_databases(tmp_path,
         assert any("No article collection activity" in element.value for element in app.info)
         assert any("No articles are available for score distribution" in element.value for element in app.info)
         assert len(app.echarts_chart) == 0
+
+
+def explorer_app(tmp_path, monkeypatch, populated=True):
+    database_path = tmp_path / "explorer-test.db"
+    article_ids = seed_explorer_database(database_path) if populated else None
+    monkeypatch.setenv("WEB_INTELLIGENCE_DB_PATH", str(database_path))
+    app_path = Path(__file__).resolve().parents[1] / "streamlit_app.py"
+    return AppTest.from_file(str(app_path)).run(timeout=30), article_ids
+
+
+def explorer_titles(app):
+    return {element.value for element in app.tabs[1].subheader}
+
+
+def test_article_explorer_empty_database_and_no_results_are_friendly(tmp_path, monkeypatch):
+    app, _ = explorer_app(tmp_path, monkeypatch, populated=False)
+    assert not app.exception
+    assert any("No articles match" in item.value for item in app.tabs[1].info)
+    assert "0 matching articles" in {item.value for item in app.tabs[1].caption}
+
+    app.text_input(key="article-search").set_value("not present").run(timeout=30)
+    assert not app.exception
+    assert any("No articles match" in item.value for item in app.tabs[1].info)
+
+
+def test_article_explorer_displays_details_latest_records_and_missing_values(tmp_path, monkeypatch):
+    app, _ = explorer_app(tmp_path, monkeypatch)
+    assert not app.exception
+    titles = explorer_titles(app)
+    assert {"Robotics 50%_breakthrough", "AI industry update", "Unclassified news", "Article without details"} <= titles
+
+    assert all(item.label == "Article details" for item in app.tabs[1].expander)
+    robotics_details = next(
+        item
+        for item in app.tabs[1].expander
+        if "Latest robotics summary" in {element.value for element in item.markdown}
+    )
+    assert "Latest robotics summary" in {item.value for item in robotics_details.markdown}
+    assert "Latest robotics score" in {item.value for item in robotics_details.markdown}
+    assert "Older robotics summary" not in {item.value for item in robotics_details.markdown}
+    assert any(button.label == "Open original article" and button.url == "https://example.test/robotics" for button in app.tabs[1].link_button)
+    detail_captions = {item.value for item in app.tabs[1].caption}
+    assert "Summary status: Success" in detail_captions
+    assert "Summary status: Failed" in detail_captions
+    assert "Model: latest-model" in detail_captions
+    assert "Model: failure-model" in detail_captions
+    assert any("No stored summary text" in value for value in detail_captions)
+    assert any("Summary detail: Summary unavailable" in item.value for item in app.tabs[1].warning)
+
+    card_text = {item.value for item in app.tabs[1].caption}
+    assert any("Artificial Intelligence, Robotics" in value for value in card_text)
+    assert any("Unclassified" in value for value in card_text)
+    assert any("Not scored" in item.value for item in app.tabs[1].markdown)
+    status_text = {item.value for item in app.tabs[1].caption}
+    assert {"Feedback status: Pending", "Feedback status: Relevant", "Feedback status: Irrelevant"} <= status_text
+
+
+def test_article_explorer_search_source_category_and_score_filters(tmp_path, monkeypatch):
+    app, _ = explorer_app(tmp_path, monkeypatch)
+    assert len(explorer_titles(app) & {"Robotics 50%_breakthrough", "AI industry update", "Unclassified news", "Article without details"}) == 4
+
+    app.text_input(key="article-search").set_value("50%_BREAKTHROUGH").run(timeout=30)
+    assert explorer_titles(app) & {"Robotics 50%_breakthrough", "AI industry update", "Unclassified news", "Article without details"} == {"Robotics 50%_breakthrough"}
+    app.text_input(key="article-search").set_value("")
+    app.selectbox(key="article-source-filter").set_value("source-b").run(timeout=30)
+    assert explorer_titles(app) & {"Robotics 50%_breakthrough", "AI industry update", "Unclassified news", "Article without details"} == {"AI industry update"}
+
+    app.selectbox(key="article-source-filter").set_value("All")
+    app.selectbox(key="article-category-filter").set_value("Artificial Intelligence").run(timeout=30)
+    assert explorer_titles(app) & {"Robotics 50%_breakthrough", "AI industry update", "Unclassified news", "Article without details"} == {"Robotics 50%_breakthrough", "AI industry update"}
+
+    app.selectbox(key="article-category-filter").set_value("All")
+    app.slider(key="article-score-filter").set_value((70, 80)).run(timeout=30)
+    assert explorer_titles(app) & {"Robotics 50%_breakthrough", "AI industry update", "Unclassified news", "Article without details"} == {"Robotics 50%_breakthrough"}
+
+
+def test_article_explorer_lists_configured_categories_without_articles(tmp_path, monkeypatch):
+    app, _ = explorer_app(tmp_path, monkeypatch)
+    category_filter = app.selectbox(key="article-category-filter")
+    assert set(DEFAULT_TOPIC_KEYWORDS) <= set(category_filter.options)
+
+    category_with_no_articles = next(
+        category
+        for category in DEFAULT_TOPIC_KEYWORDS
+        if category not in {"artificial_intelligence", "robotics"}
+    )
+    category_filter.set_value(category_with_no_articles).run(timeout=30)
+    assert category_filter.options[0] == "All"
+    assert not app.exception
+    assert any("No articles match" in item.value for item in app.tabs[1].info)
+
+
+def test_article_explorer_feedback_status_filter(tmp_path, monkeypatch):
+    app, _ = explorer_app(tmp_path, monkeypatch)
+    article_titles = {"Robotics 50%_breakthrough", "AI industry update", "Unclassified news", "Article without details"}
+
+    for status, expected in (
+        ("Pending", {"AI industry update", "Article without details"}),
+        ("Relevant", {"Robotics 50%_breakthrough"}),
+        ("Irrelevant", {"Unclassified news"}),
+    ):
+        app.selectbox(key="article-feedback-filter").set_value(status).run(timeout=30)
+        assert explorer_titles(app) & article_titles == expected

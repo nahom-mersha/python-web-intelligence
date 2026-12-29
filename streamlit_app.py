@@ -11,7 +11,8 @@ from web_intelligence.analytics import (
     score_distribution,
     summary_coverage,
 )
-from web_intelligence.database import pending_feedback
+from web_intelligence.database import explore_articles, pending_feedback
+from web_intelligence.filtering import DEFAULT_TOPIC_KEYWORDS
 
 
 SECTIONS = (
@@ -187,6 +188,88 @@ def render_overview() -> None:
                 hide_index=True,
             )
 
+
+def render_article_explorer() -> None:
+    """Render searchable, read-only article results from the SQLite database."""
+    sources = [row["source"] for row in articles_by_source()]
+    stored_categories = [row["category"] for row in articles_by_category()]
+    categories = list(DEFAULT_TOPIC_KEYWORDS)
+    categories.extend(category for category in stored_categories if category not in DEFAULT_TOPIC_KEYWORDS)
+
+    search_text = st.text_input(
+        "Search article titles",
+        placeholder="Search by title…",
+        key="article-search",
+    )
+    with st.container(border=True):
+        source_column, category_column, score_column, feedback_column = st.columns([1, 1, 2, 1])
+        with source_column:
+            selected_source = st.selectbox("Source", ["All", *sources], key="article-source-filter")
+        with category_column:
+            selected_category = st.selectbox("Category", ["All", *categories], key="article-category-filter")
+        with score_column:
+            selected_score_range = st.slider(
+                "Latest relevance score",
+                min_value=0,
+                max_value=100,
+                value=(0, 100),
+                key="article-score-filter",
+            )
+        with feedback_column:
+            selected_feedback_status = st.selectbox(
+                "Feedback status",
+                ["All", "Pending", "Relevant", "Irrelevant"],
+                key="article-feedback-filter",
+            )
+
+    score_range = None if tuple(selected_score_range) == (0, 100) else tuple(selected_score_range)
+    articles = explore_articles(
+        search_text=search_text,
+        source=None if selected_source == "All" else selected_source,
+        category=None if selected_category == "All" else selected_category,
+        score_range=score_range,
+        feedback_status=selected_feedback_status,
+    )
+    st.caption(f"{len(articles)} matching article{'s' if len(articles) != 1 else ''}")
+    if not articles:
+        st.info("No articles match the current search and filters.")
+        return
+
+    feedback_colors = {"Relevant": "green", "Irrelevant": "red", "Pending": "gray"}
+    for article in articles:
+        article_categories = article["categories"] or []
+        category_text = ", ".join(article_categories) if article_categories else "Unclassified"
+        score_text = str(article["score"]) if article["score"] is not None else "Not scored"
+        feedback_status = article["feedback_status"].capitalize()
+        with st.container(border=True):
+            title_column, score_column, status_column = st.columns([5, 1, 1])
+            with title_column:
+                st.subheader(article["title"])
+                st.caption(f"Source: {article['source']} · Categories: {category_text}")
+            with score_column:
+                st.caption("Latest score")
+                st.write(score_text)
+            with status_column:
+                st.caption(f"Feedback status: {feedback_status}")
+                st.badge(feedback_status, color=feedback_colors[feedback_status])
+
+            with st.expander("Article details"):
+                st.markdown("**AI summary**")
+                if article["summary"]:
+                    st.write(article["summary"])
+                else:
+                    st.caption("No stored summary text.")
+                if article["summary_status"]:
+                    st.caption(f"Summary status: {article['summary_status'].capitalize()}")
+                if article["summary_model"]:
+                    st.caption(f"Model: {article['summary_model']}")
+                if article["summary_error"]:
+                    st.warning(f"Summary detail: {article['summary_error']}")
+
+                st.markdown("**Score explanation**")
+                st.write(article["score_explanation"] or "No score explanation is available.")
+                st.link_button("Open original article", article["url"])
+
 st.set_page_config(page_title="Python News Intelligence", page_icon="🧭", layout="wide")
 st.title("Python News Intelligence")
 st.caption("AI-powered market intelligence")
@@ -201,9 +284,7 @@ with overview_tab:
 with explorer_tab:
     st.header("Article Explorer")
     st.caption(SECTION_CONTENT["Article Explorer"]["description"])
-    with st.container(border=True):
-        st.subheader(SECTION_CONTENT["Article Explorer"]["card_title"])
-        st.write(SECTION_CONTENT["Article Explorer"]["card_text"])
+    render_article_explorer()
 
 with feedback_tab:
     st.header("Human Feedback")

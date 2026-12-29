@@ -27,6 +27,35 @@ def daily_ingestion(path=None):
     with connect(path) as db:
         return [dict(row) for row in db.execute("SELECT substr(first_seen_at, 1, 10) AS ingestion_date, COUNT(*) AS article_count FROM articles GROUP BY ingestion_date ORDER BY ingestion_date")]
 
+def score_distribution(path=None):
+    """Count articles by their latest stored score, including unscored articles."""
+    score_ranges = ("0–19", "20–39", "40–59", "60–79", "80–100", "Not scored")
+    with connect(path) as db:
+        rows = db.execute("""
+            WITH latest_article_scores AS (
+                SELECT a.article_id,
+                       (SELECT s.score
+                        FROM article_scores AS s
+                        WHERE s.article_id = a.article_id
+                        ORDER BY s.scored_at DESC, s.score_id DESC
+                        LIMIT 1) AS score
+                FROM articles AS a
+            )
+            SELECT CASE
+                       WHEN score IS NULL THEN 'Not scored'
+                       WHEN score < 20 THEN '0–19'
+                       WHEN score < 40 THEN '20–39'
+                       WHEN score < 60 THEN '40–59'
+                       WHEN score < 80 THEN '60–79'
+                       ELSE '80–100'
+                   END AS score_range,
+                   COUNT(*) AS article_count
+            FROM latest_article_scores
+            GROUP BY score_range
+        """).fetchall()
+    counts = {row["score_range"]: row["article_count"] for row in rows}
+    return [{"score_range": score_range, "article_count": counts[score_range]} for score_range in score_ranges if score_range in counts]
+
 def _feedback_stats(total, relevant, irrelevant):
     return {
         "total": total,

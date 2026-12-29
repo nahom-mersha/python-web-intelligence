@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from web_intelligence.database import connect, initialize
-from web_intelligence.analytics import articles_by_source, articles_by_category, top_relevant_articles, summary_coverage, daily_ingestion, feedback_summary, feedback_by_source, feedback_by_category, reports
+from web_intelligence.analytics import articles_by_source, articles_by_category, top_relevant_articles, summary_coverage, daily_ingestion, feedback_summary, feedback_by_source, feedback_by_category, score_distribution, reports
 from web_intelligence import cli
 
 class AnalyticsTests(unittest.TestCase):
@@ -38,6 +38,39 @@ class AnalyticsTests(unittest.TestCase):
         self.assertEqual(feedback_summary(empty), {'total': 0, 'relevant': 0, 'irrelevant': 0, 'relevance_percentage': 0.0})
         self.assertEqual(feedback_by_source(empty), [])
         self.assertEqual(feedback_by_category(empty), [])
+        self.assertEqual(score_distribution(empty), [])
+
+    def test_score_distribution_uses_latest_score_once_and_includes_unscored_articles(self):
+        path = Path(self.tmp.name) / 'score-distribution.db'
+        score_history = [
+            ('latest-20', [(19, '2025-01-01'), (20, '2025-01-02')]),
+            ('score-0', [(0, '2025-01-02')]),
+            ('score-19', [(19, '2025-01-02')]),
+            ('score-39', [(39, '2025-01-02')]),
+            ('score-40', [(40, '2025-01-02')]),
+            ('score-59', [(59, '2025-01-02')]),
+            ('score-60', [(60, '2025-01-02')]),
+            ('score-79', [(79, '2025-01-02')]),
+            ('score-80', [(80, '2025-01-02')]),
+            ('score-100', [(100, '2025-01-02')]),
+            ('unscored', []),
+        ]
+        with connect(path) as db:
+            initialize(db)
+            for title, history in score_history:
+                db.execute('INSERT INTO articles(source,url,title,first_seen_at,last_seen_at) VALUES(?,?,?,?,?)', ('test', title, title, '2025-01-01', '2025-01-01'))
+                article_id = db.execute('SELECT last_insert_rowid()').fetchone()[0]
+                for score, scored_at in history:
+                    db.execute('INSERT INTO article_scores(article_id,score,explanation,scored_at) VALUES(?,?,?,?)', (article_id, score, 'test', scored_at))
+
+        self.assertEqual(score_distribution(path), [
+            {'score_range': '0–19', 'article_count': 2},
+            {'score_range': '20–39', 'article_count': 2},
+            {'score_range': '40–59', 'article_count': 2},
+            {'score_range': '60–79', 'article_count': 2},
+            {'score_range': '80–100', 'article_count': 2},
+            {'score_range': 'Not scored', 'article_count': 1},
+        ])
 
     def test_feedback_metrics_and_report_integration(self):
         with connect(self.path) as db:

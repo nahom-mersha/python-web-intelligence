@@ -21,6 +21,9 @@ dependencies = [
 dev = [
     "pytest>=7.0",
 ]
+dashboard = [
+    "streamlit",
+]
 
 [project.scripts]
 web-intelligence = "web_intelligence.cli:main"

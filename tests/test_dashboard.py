@@ -103,10 +103,23 @@ def test_overview_renders_with_empty_and_populated_temporary_databases(tmp_path,
     app = AppTest.from_file(str(app_path)).run(timeout=30)
 
     assert not app.exception
+    overview = app.tabs[0]
     metric_values = {metric.label: metric.value for metric in app.metric}
+    overview_sections = {heading.value for heading in overview.subheader}
+    assert {
+        "Collection activity",
+        "Articles by source",
+        "Articles by category",
+        "Relevance-score distribution",
+        "Summary coverage",
+    } <= overview_sections
+    assert "Human feedback" not in overview_sections
+    assert len(overview.dataframe) == 1
+    assert len(overview.expander) == 0
+    assert not {"Feedback relevance", "Submitted", "Relevant", "Irrelevant", "Relevance"}.intersection(metric_values)
+    assert "Pending feedback" in metric_values
     if populated:
         assert metric_values["Total articles"] == "3"
-        assert metric_values["Feedback relevance"] == "50.0%"
         assert metric_values["Successful summaries"] == "1"
         assert metric_values["Pending feedback"] == "1"
         assert len(app.echarts_chart) == 4
@@ -126,7 +139,6 @@ def test_overview_renders_with_empty_and_populated_temporary_databases(tmp_path,
         assert charts["Articles by source"]["series"][0]["itemStyle"]["color"] == "#4B8DFF"
     else:
         assert metric_values["Total articles"] == "0"
-        assert metric_values["Feedback relevance"] == "—"
         assert metric_values["Successful summaries"] == "0"
         assert metric_values["Pending feedback"] == "0"
         assert any("No article collection activity" in element.value for element in app.info)

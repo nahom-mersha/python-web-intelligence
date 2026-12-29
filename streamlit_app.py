@@ -8,9 +8,6 @@ from web_intelligence.analytics import (
     articles_by_category,
     articles_by_source,
     daily_ingestion,
-    feedback_by_category,
-    feedback_by_source,
-    feedback_summary,
     score_distribution,
     summary_coverage,
 )
@@ -94,23 +91,18 @@ def _bar_chart_spec(axis_name: str, labels: list[str], values: list[int]) -> dic
 
 
 def render_overview() -> None:
-    """Render read-only article, summary, score, and feedback analytics."""
+    """Render read-only article, summary, and score analytics."""
     pending_articles = pending_feedback()
     sources = articles_by_source()
     categories = articles_by_category()
     activity = daily_ingestion()
     scores = score_distribution()
     summaries = summary_coverage()
-    feedback = feedback_summary()
-    feedback_sources = feedback_by_source()
-    feedback_categories = feedback_by_category()
     total_articles = sum(row["article_count"] for row in sources)
 
-    metric_cards = st.columns(4)
-    feedback_rate = f"{feedback['relevance_percentage']:.1f}%" if feedback["total"] else "—"
+    metric_cards = st.columns(3)
     metric_values = (
         ("Total articles", str(total_articles), "Count of distinct article records."),
-        ("Feedback relevance", feedback_rate, "Based only on submitted human feedback."),
         ("Successful summaries", str(summaries["success"]), "Successful summary records."),
         ("Pending feedback", str(len(pending_articles)), "Eligible classified and scored articles awaiting review."),
     )
@@ -194,35 +186,6 @@ def render_overview() -> None:
                 ],
                 hide_index=True,
             )
-
-    with st.container(border=True):
-        st.subheader("Human feedback")
-        st.caption("Relevance here reflects user feedback, not automated article scores.")
-        feedback_columns = st.columns(4)
-        feedback_metrics = (
-            ("Submitted", feedback["total"]),
-            ("Relevant", feedback["relevant"]),
-            ("Irrelevant", feedback["irrelevant"]),
-            ("Relevance", feedback_rate),
-        )
-        for column, (label, value) in zip(feedback_columns, feedback_metrics):
-            with column:
-                st.metric(label, value)
-        with st.expander("Feedback by source and category"):
-            by_source_column, by_category_column = st.columns(2)
-            with by_source_column:
-                st.caption("By source")
-                if feedback_sources:
-                    st.dataframe(feedback_sources, hide_index=True)
-                else:
-                    st.caption("No source feedback yet.")
-            with by_category_column:
-                st.caption("By category")
-                if feedback_categories:
-                    st.dataframe(feedback_categories, hide_index=True)
-                else:
-                    st.caption("No category feedback yet.")
-
 
 st.set_page_config(page_title="Python News Intelligence", page_icon="🧭", layout="wide")
 st.title("Python News Intelligence")

@@ -119,6 +119,102 @@ def record_feedback(article_id: int, label: str, path: str | Path | None = None)
         initialize(db)
         db.execute("INSERT INTO article_feedback(article_id,label,created_at) VALUES(?,?,?)", (article_id, label, now))
 
+def explore_articles(
+    search_text: str = "",
+    source: str | None = None,
+    category: str | None = None,
+    score_range: tuple[int, int] | list[int] | None = None,
+    feedback_status: str = "All",
+    path: str | Path | None = None,
+) -> list[dict[str, Any]]:
+    """Return one read-only Explorer row per article, with optional filters."""
+    if not isinstance(search_text, str):
+        raise TypeError("search_text must be a string.")
+    for name, value in (("source", source), ("category", category)):
+        if value is not None and not isinstance(value, str):
+            raise TypeError(f"{name} must be a string or None.")
+    if not isinstance(feedback_status, str) or feedback_status not in {"All", "Pending", "Relevant", "Irrelevant"}:
+        raise ValueError("feedback_status must be All, Pending, Relevant, or Irrelevant.")
+    if score_range is not None:
+        if not isinstance(score_range, (tuple, list)) or len(score_range) != 2:
+            raise ValueError("score_range must contain a minimum and maximum score.")
+        minimum, maximum = score_range
+        if any(isinstance(score, bool) or not isinstance(score, int) for score in score_range):
+            raise ValueError("score_range values must be integers between 0 and 100.")
+        if not 0 <= minimum <= maximum <= 100:
+            raise ValueError("score_range must be ordered within 0 and 100.")
+
+    conditions: list[str] = []
+    parameters: list[object] = []
+    if search_text:
+        # instr() treats the search term literally, including '%' and '_'.
+        conditions.append("instr(lower(a.title), lower(?)) > 0")
+        parameters.append(search_text)
+    if source is not None:
+        conditions.append("a.source = ?")
+        parameters.append(source)
+    if category is not None:
+        conditions.append("EXISTS (SELECT 1 FROM article_classifications AS selected_category WHERE selected_category.article_id = a.article_id AND selected_category.category = ?)")
+        parameters.append(category)
+    if score_range is not None:
+        conditions.append("latest_scores.score BETWEEN ? AND ?")
+        parameters.extend(score_range)
+    if feedback_status == "Pending":
+        conditions.append("f.article_id IS NULL")
+    elif feedback_status in {"Relevant", "Irrelevant"}:
+        conditions.append("f.label = ?")
+        parameters.append(feedback_status.lower())
+
+    where_clause = " WHERE " + " AND ".join(conditions) if conditions else ""
+    query = f"""
+        WITH latest_scores AS (
+            SELECT article_id, score, explanation,
+                   ROW_NUMBER() OVER (
+                       PARTITION BY article_id
+                       ORDER BY scored_at DESC, score_id DESC
+                   ) AS row_number
+            FROM article_scores
+        ), latest_summaries AS (
+            SELECT article_id, summary, status, model, error,
+                   ROW_NUMBER() OVER (
+                       PARTITION BY article_id
+                       ORDER BY processed_at DESC, summary_id DESC
+                   ) AS row_number
+            FROM article_summaries
+        ), categories AS (
+            SELECT article_id, GROUP_CONCAT(category, ', ') AS categories
+            FROM (
+                SELECT article_id, category
+                FROM article_classifications
+                ORDER BY article_id, category
+            )
+            GROUP BY article_id
+        )
+        SELECT a.article_id, a.title, a.source, a.url,
+               categories.categories,
+               latest_scores.score, latest_scores.explanation AS score_explanation,
+               CASE WHEN f.article_id IS NULL THEN 'Pending' ELSE f.label END AS feedback_status,
+               latest_summaries.summary,
+               latest_summaries.status AS summary_status,
+               latest_summaries.model AS summary_model,
+               latest_summaries.error AS summary_error
+        FROM articles AS a
+        LEFT JOIN categories ON categories.article_id = a.article_id
+        LEFT JOIN latest_scores ON latest_scores.article_id = a.article_id AND latest_scores.row_number = 1
+        LEFT JOIN latest_summaries ON latest_summaries.article_id = a.article_id AND latest_summaries.row_number = 1
+        LEFT JOIN article_feedback AS f ON f.article_id = a.article_id
+        {where_clause}
+        ORDER BY a.last_seen_at DESC, a.article_id
+    """
+    with connect(path) as db:
+        rows = db.execute(query, parameters).fetchall()
+    articles = []
+    for row in rows:
+        article = dict(row)
+        article["categories"] = article.pop("categories").split(", ") if article["categories"] else []
+        articles.append(article)
+    return articles
+
 def persist_intelligence(classifications, scores, summaries, path: str | Path | None = None, articles=None) -> None:
     now = datetime.now(timezone.utc).isoformat()
     with connect(path) as db:

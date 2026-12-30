@@ -273,6 +273,82 @@ def test_article_explorer_empty_database_and_no_results_are_friendly(tmp_path, m
     assert any("No articles match" in item.value for item in app.tabs[1].info)
 
 
+@pytest.mark.parametrize("article_count,total_pages", [(0, 1), (1, 1), (20, 1), (21, 2), (454, 23)])
+def test_article_explorer_paginates_all_result_sizes(tmp_path, monkeypatch, article_count, total_pages):
+    database_path = tmp_path / f"pagination-{article_count}.db"
+    with connect(database_path) as db:
+        initialize(db)
+        for index in range(article_count):
+            db.execute(
+                "INSERT INTO articles(source,url,title,first_seen_at,last_seen_at) VALUES(?,?,?,?,?)",
+                ("source-a", f"https://example.test/{index}", f"Article {index:03}", "2026-12-29", f"2026-12-29T{index:04d}"),
+            )
+    monkeypatch.setenv("WEB_INTELLIGENCE_DB_PATH", str(database_path))
+    app_path = Path(__file__).resolve().parents[1] / "streamlit_app.py"
+    app = AppTest.from_file(str(app_path)).run(timeout=30)
+
+    assert not app.exception
+    assert f"{article_count} matching article{'s' if article_count != 1 else ''}" in {item.value for item in app.tabs[1].caption}
+    titles = explorer_titles(app)
+    assert len(titles) == min(article_count, 20)
+    if article_count:
+        assert f"Page 1 of {total_pages}" in {item.value for item in app.tabs[1].caption}
+        assert app.button(key="article-explorer-previous").disabled
+        if total_pages > 1:
+            seen = set(titles)
+            for page in range(2, total_pages + 1):
+                app.button(key="article-explorer-next").click().run(timeout=30)
+                assert f"Page {page} of {total_pages}" in {item.value for item in app.tabs[1].caption}
+                seen.update(explorer_titles(app))
+            assert len(seen) == article_count
+            assert app.button(key="article-explorer-next").disabled
+
+
+def test_article_explorer_filter_changes_reset_page_and_filters_paginate(tmp_path, monkeypatch):
+    database_path = tmp_path / "pagination-filters.db"
+    with connect(database_path) as db:
+        initialize(db)
+        for index in range(25):
+            source = "source-a" if index < 21 else "source-b"
+            title = f"Matching article {index:02}"
+            db.execute(
+                "INSERT INTO articles(source,url,title,first_seen_at,last_seen_at) VALUES(?,?,?,?,?)",
+                (source, f"https://example.test/{index}", title, "2026-12-29", f"2026-12-29T{index:04d}"),
+            )
+            article_id = db.execute("SELECT last_insert_rowid()").fetchone()[0]
+            db.execute("INSERT INTO article_classifications(article_id,category,classified_at) VALUES(?,?,?)", (article_id, "Robotics", "2026-12-29"))
+            db.execute("INSERT INTO article_scores(article_id,score,explanation,scored_at) VALUES(?,?,?,?)", (article_id, 80 if index % 2 == 0 else 40, "test", "2026-12-29"))
+            if index == 0:
+                db.execute("INSERT INTO article_feedback(article_id,label,created_at) VALUES(?,?,?)", (article_id, "relevant", "2026-12-29"))
+    monkeypatch.setenv("WEB_INTELLIGENCE_DB_PATH", str(database_path))
+    app_path = Path(__file__).resolve().parents[1] / "streamlit_app.py"
+    app = AppTest.from_file(str(app_path)).run(timeout=30)
+
+    app.button(key="article-explorer-next").click().run(timeout=30)
+    assert "Page 2 of 2" in {item.value for item in app.tabs[1].caption}
+    app.selectbox(key="article-source-filter").set_value("source-b").run(timeout=30)
+    assert "Page 1 of 1" in {item.value for item in app.tabs[1].caption}
+    assert len(explorer_titles(app)) == 4
+    assert {"Source: source-b · Categories: Robotics"} <= {item.value for item in app.tabs[1].caption}
+
+    app.selectbox(key="article-source-filter").set_value("All")
+    app.selectbox(key="article-category-filter").set_value("Robotics").run(timeout=30)
+    assert "Page 1 of 2" in {item.value for item in app.tabs[1].caption}
+    app.button(key="article-explorer-next").click().run(timeout=30)
+    app.slider(key="article-score-filter").set_value((70, 90)).run(timeout=30)
+    assert "Page 1 of 1" in {item.value for item in app.tabs[1].caption}
+    assert len(explorer_titles(app)) == 13
+
+    app.slider(key="article-score-filter").set_value((0, 100))
+    app.selectbox(key="article-feedback-filter").set_value("Relevant").run(timeout=30)
+    assert "Page 1 of 1" in {item.value for item in app.tabs[1].caption}
+    assert len(explorer_titles(app)) == 1
+    app.selectbox(key="article-feedback-filter").set_value("All")
+    app.text_input(key="article-search").set_value("Matching article 2").run(timeout=30)
+    assert "Page 1 of 1" in {item.value for item in app.tabs[1].caption}
+    assert len(explorer_titles(app)) == 5
+
+
 def test_article_explorer_displays_details_latest_records_and_missing_values(tmp_path, monkeypatch):
     app, _ = explorer_app(tmp_path, monkeypatch)
     assert not app.exception

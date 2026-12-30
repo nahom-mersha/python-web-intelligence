@@ -195,6 +195,7 @@ def render_overview() -> None:
 
 def render_article_explorer() -> None:
     """Render searchable, read-only article results from the SQLite database."""
+    page_size = 20
     sources = [row["source"] for row in articles_by_source()]
     stored_categories = [row["category"] for row in articles_by_category()]
     categories = list(dict.fromkeys(
@@ -228,6 +229,12 @@ def render_article_explorer() -> None:
             )
 
     score_range = None if tuple(selected_score_range) == (0, 100) else tuple(selected_score_range)
+    filter_values = (search_text, selected_source, selected_category, tuple(selected_score_range), selected_feedback_status)
+    previous_filter_values = st.session_state.get("article-explorer-filter-values")
+    if previous_filter_values is not None and previous_filter_values != filter_values:
+        st.session_state["article-explorer-page"] = 1
+    st.session_state["article-explorer-filter-values"] = filter_values
+
     articles = explore_articles(
         search_text=search_text,
         source=None if selected_source == "All" else selected_source,
@@ -236,12 +243,26 @@ def render_article_explorer() -> None:
         feedback_status=selected_feedback_status,
     )
     st.caption(f"{len(articles)} matching article{'s' if len(articles) != 1 else ''}")
+    total_pages = max(1, (len(articles) + page_size - 1) // page_size)
+    current_page = min(max(st.session_state.get("article-explorer-page", 1), 1), total_pages)
+    st.session_state["article-explorer-page"] = current_page
     if not articles:
         st.info("No articles match the current search and filters.")
         return
 
+    previous_column, page_column, next_column = st.columns([1, 2, 1])
+    with previous_column:
+        st.button("Previous", key="article-explorer-previous", disabled=current_page == 1,
+                  on_click=lambda: st.session_state.__setitem__("article-explorer-page", max(1, current_page - 1)))
+    with page_column:
+        st.caption(f"Page {current_page} of {total_pages}")
+    with next_column:
+        st.button("Next", key="article-explorer-next", disabled=current_page == total_pages,
+                  on_click=lambda: st.session_state.__setitem__("article-explorer-page", min(total_pages, current_page + 1)))
+
     feedback_colors = {"Relevant": "green", "Irrelevant": "red", "Pending": "gray"}
-    for article in articles:
+    start = (current_page - 1) * page_size
+    for article in articles[start:start + page_size]:
         article_categories = article["categories"] or []
         category_text = ", ".join(article_categories) if article_categories else "Unclassified"
         score_text = str(article["score"]) if article["score"] is not None else "Not scored"

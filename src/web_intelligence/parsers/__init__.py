@@ -21,12 +21,23 @@ def unique_articles(articles: list[Article]) -> list[Article]:
 
 from .spiegel import parse_spiegel
 from .yahoo_finance import parse_yahoo_finance
+from .feeds import parse_automation_world, parse_industryweek, parse_robot_report
 
 
 PARSERS: dict[str, Callable[[str, str], list[Article]]] = {
     "yahoo": parse_yahoo_finance,
     "spiegel": parse_spiegel,
     "yahoo_finance": parse_yahoo_finance,
+    "robot_report": parse_robot_report,
+    "automation_world": parse_automation_world,
+    "industryweek": parse_industryweek,
 }
 
-__all__ = ["PARSERS", "parse_spiegel", "parse_yahoo_finance"]
+__all__ = [
+    "PARSERS",
+    "parse_spiegel",
+    "parse_yahoo_finance",
+    "parse_robot_report",
+    "parse_automation_world",
+    "parse_industryweek",
+]

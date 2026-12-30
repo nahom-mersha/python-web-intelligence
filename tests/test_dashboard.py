@@ -94,6 +94,50 @@ def seed_explorer_database(database_path):
     return article_ids
 
 
+def seed_feedback_database(database_path, include_eligible=True):
+    with connect(database_path) as db:
+        initialize(db)
+        article_ids = {}
+        records = [
+            ("source-a", "eligible-one", "Review this robotics story", "https://example.test/review-one"),
+            ("source-b", "eligible-two", "Review this energy story", "https://example.test/review-two"),
+            ("source-c", "unclassified", "No classification", "https://example.test/unclassified"),
+            ("source-d", "unscored", "No score", "https://example.test/unscored"),
+        ]
+        for source, key, title, url in records:
+            db.execute(
+                "INSERT INTO articles(source,url,title,first_seen_at,last_seen_at) VALUES(?,?,?,?,?)",
+                (source, url, title, "2026-12-29T10:00:00+00:00", "2026-12-29T10:00:00+00:00"),
+            )
+            article_ids[key] = db.execute("SELECT last_insert_rowid()").fetchone()[0]
+
+        if include_eligible:
+            for key, category, score in (
+                ("eligible-one", "robotics", 80),
+                ("eligible-two", "energy_technology", 65),
+                ("unscored", "robotics", None),
+            ):
+                article_id = article_ids[key]
+                db.execute(
+                    "INSERT INTO article_classifications(article_id,category,classified_at) VALUES(?,?,?)",
+                    (article_id, category, "2026-12-29T11:00:00+00:00"),
+                )
+                if score is not None:
+                    db.execute(
+                        "INSERT INTO article_scores(article_id,score,explanation,scored_at) VALUES(?,?,?,?)",
+                        (article_id, score, "Synthetic test score", "2026-12-29T12:00:00+00:00"),
+                    )
+            db.execute(
+                "INSERT INTO article_scores(article_id,score,explanation,scored_at) VALUES(?,?,?,?)",
+                (article_ids["unclassified"], 50, "Unclassified test score", "2026-12-29T12:00:00+00:00"),
+            )
+            db.execute(
+                "INSERT INTO article_summaries(article_id,summary,model,processed_at,status) VALUES(?,?,?,?,?)",
+                (article_ids["eligible-one"], "Stored feedback review summary", "test-model", "2026-12-29T13:00:00+00:00", "success"),
+            )
+    return article_ids
+
+
 def test_dashboard_declares_three_sections_and_loads_config_first():
     app_path = Path(__file__).resolve().parents[1] / "streamlit_app.py"
     tree = ast.parse(app_path.read_text(encoding="utf-8"))
@@ -145,7 +189,7 @@ def test_overview_renders_with_empty_and_populated_temporary_databases(tmp_path,
 
     assert not app.exception
     overview = app.tabs[0]
-    metric_values = {metric.label: metric.value for metric in app.metric}
+    metric_values = {metric.label: metric.value for metric in overview.metric}
     overview_sections = {heading.value for heading in overview.subheader}
     assert {
         "Collection activity",
@@ -163,6 +207,7 @@ def test_overview_renders_with_empty_and_populated_temporary_databases(tmp_path,
         assert metric_values["Total articles"] == "3"
         assert metric_values["Successful summaries"] == "1"
         assert metric_values["Pending feedback"] == "1"
+        assert metric_values["Successful summary rate"] == "50.0%"
         assert len(app.echarts_chart) == 4
         assert "Successful summary rate" in metric_values
         charts = {chart.alt: chart.spec for chart in app.echarts_chart}
@@ -193,6 +238,14 @@ def explorer_app(tmp_path, monkeypatch, populated=True):
     monkeypatch.setenv("WEB_INTELLIGENCE_DB_PATH", str(database_path))
     app_path = Path(__file__).resolve().parents[1] / "streamlit_app.py"
     return AppTest.from_file(str(app_path)).run(timeout=30), article_ids
+
+
+def feedback_app(tmp_path, monkeypatch, include_eligible=True, database_name="feedback-dashboard-test.db"):
+    database_path = tmp_path / database_name
+    article_ids = seed_feedback_database(database_path, include_eligible=include_eligible)
+    monkeypatch.setenv("WEB_INTELLIGENCE_DB_PATH", str(database_path))
+    app_path = Path(__file__).resolve().parents[1] / "streamlit_app.py"
+    return AppTest.from_file(str(app_path)).run(timeout=30), article_ids, database_path
 
 
 def explorer_titles(app):
@@ -288,3 +341,70 @@ def test_article_explorer_feedback_status_filter(tmp_path, monkeypatch):
     ):
         app.selectbox(key="article-feedback-filter").set_value(status).run(timeout=30)
         assert explorer_titles(app) & article_titles == expected
+
+
+def test_human_feedback_records_decisions_and_updates_other_tabs(tmp_path, monkeypatch):
+    app, article_ids, database_path = feedback_app(tmp_path, monkeypatch)
+    assert not app.exception
+    review_tab = app.tabs[2]
+    review_options = review_tab.selectbox(key="human-feedback-article").options
+    assert set(review_options) == {
+        "Review this robotics story · source-a",
+        "Review this energy story · source-b",
+    }
+    selected_id = app.session_state["human-feedback-article"]
+    assert selected_id in {article_ids["eligible-one"], article_ids["eligible-two"]}
+    assert any("Stored feedback review summary" in item.value for item in review_tab.markdown)
+
+    review_metrics = {metric.label: metric.value for metric in review_tab.metric}
+    assert review_metrics["Pending review"] == "2"
+    assert review_metrics["Submitted"] == "0"
+
+    app.button(key="human-feedback-relevant").click().run(timeout=30)
+    assert not app.exception
+    with connect(database_path) as db:
+        feedback = db.execute("SELECT article_id,label FROM article_feedback").fetchall()
+    assert [(row["article_id"], row["label"]) for row in feedback] == [(selected_id, "relevant")]
+    review_metrics = {metric.label: metric.value for metric in app.tabs[2].metric}
+    overview_metrics = {metric.label: metric.value for metric in app.tabs[0].metric}
+    assert review_metrics["Submitted"] == "1"
+    assert review_metrics["Relevant"] == "1"
+    assert review_metrics["Pending review"] == "1"
+    assert overview_metrics["Pending feedback"] == "1"
+    assert any("Feedback status: Relevant" in item.value for item in app.tabs[1].caption)
+
+    app.button(key="human-feedback-irrelevant").click().run(timeout=30)
+    assert not app.exception
+    with connect(database_path) as db:
+        feedback = db.execute("SELECT article_id,label FROM article_feedback ORDER BY article_id").fetchall()
+    assert {row["article_id"]: row["label"] for row in feedback} == {
+        selected_id: "relevant",
+        next(article_id for article_id in (article_ids["eligible-one"], article_ids["eligible-two"]) if article_id != selected_id): "irrelevant",
+    }
+    review_metrics = {metric.label: metric.value for metric in app.tabs[2].metric}
+    overview_metrics = {metric.label: metric.value for metric in app.tabs[0].metric}
+    assert review_metrics["Submitted"] == "2"
+    assert review_metrics["Relevant"] == "1"
+    assert review_metrics["Irrelevant"] == "1"
+    assert review_metrics["Relevance"] == "50.0%"
+    assert overview_metrics["Pending feedback"] == "0"
+    assert any("No eligible articles are awaiting feedback" in item.value for item in app.tabs[2].info)
+
+
+def test_human_feedback_skip_does_not_write_and_empty_queue_is_friendly(tmp_path, monkeypatch):
+    app, _article_ids, database_path = feedback_app(tmp_path, monkeypatch)
+    app.button(key="human-feedback-skip").click().run(timeout=30)
+    assert not app.exception
+    with connect(database_path) as db:
+        assert db.execute("SELECT COUNT(*) FROM article_feedback").fetchone()[0] == 0
+    assert app.tabs[2].selectbox(key="human-feedback-article").value is not None
+    app.button(key="human-feedback-skip").click().run(timeout=30)
+    assert not app.exception
+    with connect(database_path) as db:
+        assert db.execute("SELECT COUNT(*) FROM article_feedback").fetchone()[0] == 0
+    assert any("skipped the remaining articles" in item.value for item in app.tabs[2].info)
+
+    empty_app, _ids, _empty_database_path = feedback_app(tmp_path, monkeypatch, include_eligible=False, database_name="empty-feedback.db")
+    assert not empty_app.exception
+    assert any("No eligible articles are awaiting feedback" in item.value for item in empty_app.tabs[2].info)
+    assert {metric.label: metric.value for metric in empty_app.tabs[2].metric}["Pending review"] == "0"

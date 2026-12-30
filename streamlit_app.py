@@ -3,15 +3,18 @@
 # Import the central configuration first so its .env loading applies to the app.
 import web_intelligence.config
 
+import sqlite3
+
 import streamlit as st
 from web_intelligence.analytics import (
     articles_by_category,
     articles_by_source,
     daily_ingestion,
+    feedback_summary,
     score_distribution,
     summary_coverage,
 )
-from web_intelligence.database import explore_articles, pending_feedback
+from web_intelligence.database import explore_articles, pending_feedback, record_feedback
 from web_intelligence.filtering import DEFAULT_TOPIC_KEYWORDS
 
 
@@ -270,6 +273,95 @@ def render_article_explorer() -> None:
                 st.write(article["score_explanation"] or "No score explanation is available.")
                 st.link_button("Open original article", article["url"])
 
+
+def _record_selected_feedback(label: str) -> None:
+    article_id = st.session_state["human-feedback-article"]
+    try:
+        record_feedback(article_id, label)
+    except sqlite3.IntegrityError:
+        st.session_state["human-feedback-notice"] = "This article already has feedback. The existing decision was kept."
+    else:
+        st.session_state["human-feedback-notice"] = f"{label.capitalize()} feedback recorded."
+        st.session_state["human-feedback-skipped"].discard(article_id)
+
+
+def _skip_selected_article() -> None:
+    st.session_state["human-feedback-skipped"].add(st.session_state["human-feedback-article"])
+
+
+def render_human_feedback() -> None:
+    """Render the eligible review queue and record explicit user decisions."""
+    articles = pending_feedback()
+    feedback = feedback_summary()
+    metrics = st.columns(5)
+    for column, label, value in zip(
+        metrics,
+        ("Pending review", "Submitted", "Relevant", "Irrelevant", "Relevance"),
+        (
+            str(len(articles)),
+            str(feedback["total"]),
+            str(feedback["relevant"]),
+            str(feedback["irrelevant"]),
+            f"{feedback['relevance_percentage']:.1f}%",
+        ),
+    ):
+        with column:
+            with st.container(border=True):
+                st.metric(label, value)
+
+    notice = st.session_state.pop("human-feedback-notice", None)
+    if notice:
+        st.success(notice)
+
+    if not articles:
+        st.info("No eligible articles are awaiting feedback.")
+        return
+
+    skipped = st.session_state.setdefault("human-feedback-skipped", set())
+    review_articles = [article for article in articles if article["article_id"] not in skipped]
+    if not review_articles:
+        st.info("You skipped the remaining articles in this review session. They are still pending and will be available again next session.")
+        return
+
+    article_details = {article["article_id"]: article for article in explore_articles()}
+    review_by_id = {article["article_id"]: article for article in review_articles}
+    article_ids = list(review_by_id)
+    selection_key = "human-feedback-article"
+    if st.session_state.get(selection_key) not in review_by_id:
+        st.session_state[selection_key] = article_ids[0]
+    selected_id = st.selectbox(
+        "Choose an article to review",
+        article_ids,
+        format_func=lambda article_id: f"{review_by_id[article_id]['title']} · {review_by_id[article_id]['source']}",
+        key=selection_key,
+    )
+    article = review_by_id[selected_id]
+    details = article_details.get(selected_id, {})
+
+    with st.container(border=True):
+        st.subheader(article["title"])
+        st.caption(f"Source: {article['source']} · Category: {article['category']} · Latest score: {article['score']}")
+        st.markdown("**AI summary**")
+        if details.get("summary"):
+            st.write(details["summary"])
+        else:
+            st.caption("No stored summary text.")
+        if details.get("summary_status"):
+            st.caption(f"Summary status: {details['summary_status'].capitalize()}")
+        if details.get("summary_model"):
+            st.caption(f"Model: {details['summary_model']}")
+        if details.get("summary_error"):
+            st.warning(f"Summary detail: {details['summary_error']}")
+        st.link_button("Open original article", article["url"])
+
+    relevant_column, irrelevant_column, skip_column = st.columns(3)
+    with relevant_column:
+        st.button("Relevant", key="human-feedback-relevant", on_click=_record_selected_feedback, args=("relevant",), type="primary")
+    with irrelevant_column:
+        st.button("Irrelevant", key="human-feedback-irrelevant", on_click=_record_selected_feedback, args=("irrelevant",))
+    with skip_column:
+        st.button("Skip", key="human-feedback-skip", on_click=_skip_selected_article)
+
 st.set_page_config(page_title="Python News Intelligence", page_icon="🧭", layout="wide")
 st.title("Python News Intelligence")
 st.caption("AI-powered market intelligence")
@@ -289,6 +381,4 @@ with explorer_tab:
 with feedback_tab:
     st.header("Human Feedback")
     st.caption(SECTION_CONTENT["Human Feedback"]["description"])
-    with st.container(border=True):
-        st.subheader(SECTION_CONTENT["Human Feedback"]["card_title"])
-        st.write(SECTION_CONTENT["Human Feedback"]["card_text"])
+    render_human_feedback()

@@ -213,10 +213,15 @@ def test_overview_renders_with_empty_and_populated_temporary_databases(tmp_path,
     assert len(overview.expander) == 0
     assert not {"Feedback relevance", "Submitted", "Relevant", "Irrelevant", "Relevance"}.intersection(metric_values)
     assert "Pending feedback" in metric_values
+    assert "Categorized Articles" in metric_values
+    assert "Uncategorized Articles" in metric_values
     if populated:
         assert metric_values["Total articles"] == "3"
         assert metric_values["Successful summaries"] == "1"
         assert metric_values["Pending feedback"] == "1"
+        assert metric_values["Categorized Articles"] == "2"
+        assert metric_values["Uncategorized Articles"] == "1"
+        assert sum(int(metric_values[label]) for label in ("Categorized Articles", "Uncategorized Articles")) == int(metric_values["Total articles"])
         assert metric_values["Successful summary rate"] == "50.0%"
         assert len(app.echarts_chart) == 4
         assert "Successful summary rate" in metric_values
@@ -237,6 +242,8 @@ def test_overview_renders_with_empty_and_populated_temporary_databases(tmp_path,
         assert metric_values["Total articles"] == "0"
         assert metric_values["Successful summaries"] == "0"
         assert metric_values["Pending feedback"] == "0"
+        assert metric_values["Categorized Articles"] == "0"
+        assert metric_values["Uncategorized Articles"] == "0"
         assert any("No article collection activity" in element.value for element in app.info)
         assert any("No articles are available for score distribution" in element.value for element in app.info)
         assert len(app.echarts_chart) == 0

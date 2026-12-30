@@ -10,6 +10,7 @@ from web_intelligence.classification import CATEGORY_NAMES
 from web_intelligence.analytics import (
     articles_by_category,
     articles_by_source,
+    article_categorization_coverage,
     daily_ingestion,
     feedback_summary,
     score_distribution,
@@ -103,13 +104,16 @@ def render_overview() -> None:
     activity = daily_ingestion()
     scores = score_distribution()
     summaries = summary_coverage()
+    categorization = article_categorization_coverage()
     total_articles = sum(row["article_count"] for row in sources)
 
-    metric_cards = st.columns(3)
+    metric_cards = st.columns(5)
     metric_values = (
         ("Total articles", str(total_articles), "Count of distinct article records."),
         ("Successful summaries", str(summaries["success"]), "Successful summary records."),
         ("Pending feedback", str(len(pending_articles)), "Eligible classified and scored articles awaiting review."),
+        ("Categorized Articles", str(categorization["categorized"]), "Distinct articles with at least one stored category."),
+        ("Uncategorized Articles", str(categorization["uncategorized"]), "Articles with no stored category association."),
     )
     for column, (label, value, help_text) in zip(metric_cards, metric_values):
         with column:

@@ -11,6 +11,17 @@ def articles_by_category(path=None):
     with connect(path) as db:
         return [dict(row) for row in db.execute("SELECT category, COUNT(*) AS article_count FROM article_classifications GROUP BY category ORDER BY article_count DESC, category")]
 
+def article_categorization_coverage(path=None):
+    """Count distinct articles with and without stored category associations."""
+    with connect(path) as db:
+        row = db.execute("""
+            SELECT COUNT(DISTINCT c.article_id) AS categorized,
+                   COUNT(DISTINCT a.article_id) - COUNT(DISTINCT c.article_id) AS uncategorized
+            FROM articles AS a
+            LEFT JOIN article_classifications AS c ON c.article_id = a.article_id
+        """).fetchone()
+    return {"categorized": row["categorized"], "uncategorized": row["uncategorized"]}
+
 def top_relevant_articles(limit=10, path=None):
     if limit < 0: raise ValueError("limit must be non-negative")
     with connect(path) as db:

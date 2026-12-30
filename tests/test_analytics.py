@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from web_intelligence.database import connect, initialize
-from web_intelligence.analytics import articles_by_source, articles_by_category, top_relevant_articles, summary_coverage, daily_ingestion, feedback_summary, feedback_by_source, feedback_by_category, score_distribution, reports
+from web_intelligence.analytics import articles_by_source, articles_by_category, article_categorization_coverage, top_relevant_articles, summary_coverage, daily_ingestion, feedback_summary, feedback_by_source, feedback_by_category, score_distribution, reports
 from web_intelligence import cli
 
 class AnalyticsTests(unittest.TestCase):
@@ -39,6 +39,19 @@ class AnalyticsTests(unittest.TestCase):
         self.assertEqual(feedback_by_source(empty), [])
         self.assertEqual(feedback_by_category(empty), [])
         self.assertEqual(score_distribution(empty), [])
+        self.assertEqual(article_categorization_coverage(empty), {"categorized": 0, "uncategorized": 0})
+
+    def test_article_categorization_coverage_counts_distinct_articles_and_keeps_uncategorized(self):
+        coverage = article_categorization_coverage(self.path)
+        self.assertEqual(coverage, {"categorized": 3, "uncategorized": 0})
+        with connect(self.path) as db:
+            db.execute("INSERT INTO article_classifications VALUES(?,?,?,?)", (db.execute("SELECT article_id FROM articles WHERE url='u1'").fetchone()[0], 'Manufacturing', '[\"factory\"]', 'now'))
+            db.execute("INSERT INTO articles(source,url,title,first_seen_at,last_seen_at) VALUES(?,?,?,?,?)", ('s','uncategorized','Uncategorized','now','now'))
+        coverage = article_categorization_coverage(self.path)
+        with connect(self.path) as db:
+            total = db.execute("SELECT COUNT(DISTINCT article_id) FROM articles").fetchone()[0]
+        self.assertEqual(coverage, {"categorized": 3, "uncategorized": 1})
+        self.assertEqual(coverage["categorized"] + coverage["uncategorized"], total)
 
     def test_score_distribution_uses_latest_score_once_and_includes_unscored_articles(self):
         path = Path(self.tmp.name) / 'score-distribution.db'

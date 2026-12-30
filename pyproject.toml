@@ -13,8 +13,6 @@ dependencies = [
     "groq>=0.9",
     "python-dotenv>=1.0",
     "tzdata>=2024.1",
-    "groq>=0.9",
-    "python-dotenv>=1.0",
 ]
 
 [project.optional-dependencies]

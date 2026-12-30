@@ -154,6 +154,16 @@ def test_dashboard_declares_three_sections_and_loads_config_first():
     assert config_import.lineno < streamlit_import.lineno
 
 
+def test_human_feedback_uses_targeted_article_retrieval():
+    app_path = Path(__file__).resolve().parents[1] / "streamlit_app.py"
+    tree = ast.parse(app_path.read_text(encoding="utf-8"))
+    render = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "render_human_feedback")
+    calls = {node.func.id for node in ast.walk(render) if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)}
+
+    assert "feedback_article_details" in calls
+    assert "explore_articles" not in calls
+
+
 def test_dashboard_navigation_smoke(tmp_path, monkeypatch):
     if AppTest is None:
         pytest.skip("Install the dashboard extra to run Streamlit AppTest")

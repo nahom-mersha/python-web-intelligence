@@ -119,6 +119,41 @@ def record_feedback(article_id: int, label: str, path: str | Path | None = None)
         initialize(db)
         db.execute("INSERT INTO article_feedback(article_id,label,created_at) VALUES(?,?,?)", (article_id, label, now))
 
+def feedback_article_details(article_id: int, path: str | Path | None = None) -> dict[str, Any] | None:
+    """Return Explorer-style details for one article, or None if it does not exist."""
+    with connect(path) as db:
+        row = db.execute("""
+            SELECT a.article_id, a.title, a.source, a.url,
+                   (SELECT GROUP_CONCAT(category, ', ')
+                    FROM (SELECT category FROM article_classifications
+                          WHERE article_id = a.article_id ORDER BY category)) AS categories,
+                   (SELECT score FROM article_scores
+                    WHERE article_id = a.article_id
+                    ORDER BY scored_at DESC, score_id DESC LIMIT 1) AS score,
+                   (SELECT explanation FROM article_scores
+                    WHERE article_id = a.article_id
+                    ORDER BY scored_at DESC, score_id DESC LIMIT 1) AS score_explanation,
+                   (SELECT summary FROM article_summaries
+                    WHERE article_id = a.article_id
+                    ORDER BY processed_at DESC, summary_id DESC LIMIT 1) AS summary,
+                   (SELECT status FROM article_summaries
+                    WHERE article_id = a.article_id
+                    ORDER BY processed_at DESC, summary_id DESC LIMIT 1) AS summary_status,
+                   (SELECT model FROM article_summaries
+                    WHERE article_id = a.article_id
+                    ORDER BY processed_at DESC, summary_id DESC LIMIT 1) AS summary_model,
+                   (SELECT error FROM article_summaries
+                    WHERE article_id = a.article_id
+                    ORDER BY processed_at DESC, summary_id DESC LIMIT 1) AS summary_error
+            FROM articles AS a
+            WHERE a.article_id = ?
+        """, (article_id,)).fetchone()
+    if row is None:
+        return None
+    article = dict(row)
+    article["categories"] = article.pop("categories").split(", ") if article["categories"] else []
+    return article
+
 def explore_articles(
     search_text: str = "",
     source: str | None = None,

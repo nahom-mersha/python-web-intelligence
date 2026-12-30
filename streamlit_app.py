@@ -14,7 +14,7 @@ from web_intelligence.analytics import (
     score_distribution,
     summary_coverage,
 )
-from web_intelligence.database import explore_articles, pending_feedback, record_feedback
+from web_intelligence.database import explore_articles, feedback_article_details, pending_feedback, record_feedback
 from web_intelligence.filtering import DEFAULT_TOPIC_KEYWORDS
 
 
@@ -323,7 +323,6 @@ def render_human_feedback() -> None:
         st.info("You skipped the remaining articles in this review session. They are still pending and will be available again next session.")
         return
 
-    article_details = {article["article_id"]: article for article in explore_articles()}
     review_by_id = {article["article_id"]: article for article in review_articles}
     article_ids = list(review_by_id)
     selection_key = "human-feedback-article"
@@ -336,7 +335,7 @@ def render_human_feedback() -> None:
         key=selection_key,
     )
     article = review_by_id[selected_id]
-    details = article_details.get(selected_id, {})
+    details = feedback_article_details(selected_id) or {}
 
     with st.container(border=True):
         st.subheader(article["title"])

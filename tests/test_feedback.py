@@ -4,7 +4,7 @@ import sqlite3
 import pytest
 
 from web_intelligence import cli
-from web_intelligence.database import connect, initialize, pending_feedback, record_feedback
+from web_intelligence.database import connect, feedback_article_details, initialize, pending_feedback, record_feedback
 
 
 def add_article(db, title, *, classified=True, scored=True):
@@ -48,6 +48,52 @@ def test_pending_feedback_requires_classification_and_score_and_returns_latest(t
         "category": "Robotics",
         "score": 77,
     }
+
+
+def test_feedback_article_details_returns_only_requested_article_and_latest_records(tmp_path):
+    path = tmp_path / "feedback-details.db"
+    with connect(path) as db:
+        initialize(db)
+        article_id = add_article(db, "ready")
+        unrelated_id = add_article(db, "unrelated")
+        db.execute(
+            "INSERT INTO article_summaries(article_id,summary,model,processed_at,status,error) VALUES(?,?,?,?,?,?)",
+            (article_id, "Older summary", "old-model", "2026-01-02T00:00:00+00:00", "success", None),
+        )
+        db.execute(
+            "INSERT INTO article_summaries(article_id,summary,model,processed_at,status,error) VALUES(?,?,?,?,?,?)",
+            (article_id, "Latest summary", "new-model", "2026-01-04T00:00:00+00:00", "success", None),
+        )
+
+    details = feedback_article_details(article_id, path)
+    assert details == {
+        "article_id": article_id,
+        "title": "ready",
+        "source": "source",
+        "url": "https://example.test/ready",
+        "categories": ["Robotics"],
+        "score": 77,
+        "score_explanation": "latest",
+        "summary": "Latest summary",
+        "summary_status": "success",
+        "summary_model": "new-model",
+        "summary_error": None,
+    }
+    assert feedback_article_details(unrelated_id, path)["article_id"] == unrelated_id
+    assert feedback_article_details(99999, path) is None
+
+
+def test_feedback_article_details_handles_missing_summary(tmp_path):
+    path = tmp_path / "feedback-details.db"
+    with connect(path) as db:
+        initialize(db)
+        article_id = add_article(db, "without summary")
+
+    details = feedback_article_details(article_id, path)
+    assert details["summary"] is None
+    assert details["summary_status"] is None
+    assert details["summary_model"] is None
+    assert details["summary_error"] is None
 
 
 def test_feedback_timestamp_duplicate_rejection_and_cascade(tmp_path):

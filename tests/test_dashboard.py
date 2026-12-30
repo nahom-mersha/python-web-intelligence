@@ -2,8 +2,8 @@ import ast
 from pathlib import Path
 
 import pytest
+from web_intelligence.classification import CATEGORY_NAMES
 from web_intelligence.database import connect, initialize
-from web_intelligence.filtering import DEFAULT_TOPIC_KEYWORDS
 
 try:
     from streamlit.testing.v1 import AppTest
@@ -327,17 +327,39 @@ def test_article_explorer_search_source_category_and_score_filters(tmp_path, mon
 def test_article_explorer_lists_configured_categories_without_articles(tmp_path, monkeypatch):
     app, _ = explorer_app(tmp_path, monkeypatch)
     category_filter = app.selectbox(key="article-category-filter")
-    assert set(DEFAULT_TOPIC_KEYWORDS) <= set(category_filter.options)
+    assert set(CATEGORY_NAMES.values()) <= set(category_filter.options)
 
     category_with_no_articles = next(
         category
-        for category in DEFAULT_TOPIC_KEYWORDS
-        if category not in {"artificial_intelligence", "robotics"}
+        for category in CATEGORY_NAMES.values()
+        if category not in {"Artificial Intelligence", "Robotics"}
     )
     category_filter.set_value(category_with_no_articles).run(timeout=30)
     assert category_filter.options[0] == "All"
     assert not app.exception
     assert any("No articles match" in item.value for item in app.tabs[1].info)
+
+
+def test_article_explorer_each_category_updates_titles_and_count(tmp_path, monkeypatch):
+    app, _ = explorer_app(tmp_path, monkeypatch)
+    options = app.selectbox(key="article-category-filter").options
+    assert options[0] == "All"
+    assert len(options) == len(set(options))
+    assert set(options) == {"All"} | set(CATEGORY_NAMES.values())
+
+    expected_by_category = {
+        "All": {"Robotics 50%_breakthrough", "AI industry update", "Unclassified news", "Article without details"},
+        "Artificial Intelligence": {"Robotics 50%_breakthrough", "AI industry update"},
+        "Robotics": {"Robotics 50%_breakthrough"},
+    }
+    for category in options:
+        app.selectbox(key="article-category-filter").set_value(category).run(timeout=30)
+        assert not app.exception
+        expected_titles = expected_by_category.get(category, set())
+        assert explorer_titles(app) == expected_titles
+        count = len(expected_titles)
+        caption = f"{count} matching article{'s' if count != 1 else ''}"
+        assert caption in {item.value for item in app.tabs[1].caption}
 
 
 def test_article_explorer_feedback_status_filter(tmp_path, monkeypatch):

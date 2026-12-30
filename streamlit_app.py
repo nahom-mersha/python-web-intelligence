@@ -6,6 +6,7 @@ import web_intelligence.config
 import sqlite3
 
 import streamlit as st
+from web_intelligence.classification import CATEGORY_NAMES
 from web_intelligence.analytics import (
     articles_by_category,
     articles_by_source,
@@ -196,8 +197,9 @@ def render_article_explorer() -> None:
     """Render searchable, read-only article results from the SQLite database."""
     sources = [row["source"] for row in articles_by_source()]
     stored_categories = [row["category"] for row in articles_by_category()]
-    categories = list(DEFAULT_TOPIC_KEYWORDS)
-    categories.extend(category for category in stored_categories if category not in DEFAULT_TOPIC_KEYWORDS)
+    categories = list(dict.fromkeys(
+        [CATEGORY_NAMES.get(topic, topic) for topic in DEFAULT_TOPIC_KEYWORDS] + stored_categories
+    ))
 
     search_text = st.text_input(
         "Search article titles",

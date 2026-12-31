@@ -17,6 +17,9 @@ load_dotenv()
 SOURCE_URLS = {
     "spiegel": "https://www.spiegel.de",
     "yahoo": "https://finance.yahoo.com",
+    "robot_report": "https://www.therobotreport.com/feed/",
+    "automation_world": "https://www.automationworld.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
+    "industryweek": "https://www.industryweek.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
 }
 REQUEST_TIMEOUT = (5, 20)
 USER_AGENT = "PythonWebIntelligence/1.0 (+educational project)"

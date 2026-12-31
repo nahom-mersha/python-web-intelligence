@@ -109,9 +109,13 @@ class CrawlerTests(unittest.TestCase):
         self.assertEqual(context.exception.retry_at, NOW + timedelta(minutes=15))
 
     def test_rate_limited_source_is_skipped_until_saved_cooldown_expires(self) -> None:
-        state = storage.StorageState({"spiegel": [], "yahoo": []}, {"spiegel": [], "yahoo": []}, rate_limits={"yahoo": (NOW + timedelta(minutes=20)).isoformat()})
+        state = storage.StorageState(
+            {source: [] for source in crawler.URLS},
+            {source: [] for source in crawler.URLS},
+            rate_limits={"yahoo": (NOW + timedelta(minutes=20)).isoformat()},
+        )
         ready = storage.ready_sources(state, crawler.URLS, NOW)
-        self.assertEqual(ready, {"spiegel": crawler.URLS["spiegel"]})
+        self.assertEqual(ready, {source: url for source, url in crawler.URLS.items() if source != "yahoo"})
 
     def test_one_failed_worker_does_not_hide_successful_articles(self) -> None:
         class Response:

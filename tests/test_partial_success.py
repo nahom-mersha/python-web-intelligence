@@ -9,6 +9,43 @@ ARTICLE = Article("spiegel", "https://example.test/article", "Robotics article")
 
 
 class PartialSuccessTests(TestCase):
+    def test_shared_runner_reports_stages_limit_and_source_failure_details(self):
+        state = storage.StorageState({"spiegel": [], "yahoo": []}, {"spiegel": [], "yahoo": []})
+        batch = crawler.CrawlBatch({"spiegel": [ARTICLE]}, {"yahoo": "offline"}, {})
+        events = []
+        with patch("web_intelligence.cli.get_state_path", return_value="state.json"), \
+             patch("web_intelligence.cli.storage.load_storage", return_value=state), \
+             patch("web_intelligence.cli.crawler.get_data", return_value=batch), \
+             patch("web_intelligence.cli.storage.update_history", return_value={"spiegel": [ARTICLE]}), \
+             patch("web_intelligence.cli.storage.save_storage"), \
+             patch("web_intelligence.cli.process_records", return_value=({}, [Mock(), Mock()], [])) as process, \
+             patch("web_intelligence.cli.notify_user"):
+            result = cli.run_pipeline(new_article_summary_limit=1, progress=lambda name, status: events.append((name, status)))
+        self.assertEqual(result.status, 2)
+        self.assertEqual(result.new_articles, 1)
+        self.assertEqual(result.source_failures, (("yahoo", "offline"),))
+        self.assertIn(("collection", "partial"), events)
+        self.assertEqual(process.call_args.args[2], 1)
+
+    def test_runner_email_enabled_disabled_and_email_failure_separate(self):
+        state = storage.StorageState({"spiegel": [], "yahoo": []}, {"spiegel": [], "yahoo": []})
+        batch = crawler.CrawlBatch({"spiegel": [ARTICLE]}, {}, {})
+        with patch("web_intelligence.cli.get_state_path", return_value="state.json"), \
+             patch("web_intelligence.cli.storage.load_storage", return_value=state), \
+             patch("web_intelligence.cli.crawler.get_data", return_value=batch), \
+             patch("web_intelligence.cli.storage.update_history", return_value={"spiegel": [ARTICLE]}), \
+             patch("web_intelligence.cli.storage.save_storage"), \
+             patch("web_intelligence.cli.process_records", return_value=({}, [], [])), \
+             patch("web_intelligence.email_delivery.send_execution_report_email") as email:
+            disabled = cli.run_pipeline(send_execution_email=False)
+            email.assert_not_called()
+            email.side_effect = cli.EmailDeliveryError("smtp unavailable")
+            enabled = cli.run_pipeline(send_execution_email=True)
+        email.assert_called_once()
+        self.assertEqual(disabled.email_status, "not requested")
+        self.assertEqual(enabled.status, 0)
+        self.assertIn("failed", enabled.email_status)
+
     def _run_with_batch(self, batch, **kwargs):
         state = storage.StorageState({"spiegel": [], "yahoo": []}, {"spiegel": [], "yahoo": []})
         with patch("web_intelligence.cli.get_state_path", return_value="state.json"), \

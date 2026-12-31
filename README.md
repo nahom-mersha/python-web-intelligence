@@ -176,7 +176,31 @@ Migration reads the JSON source, validates the temporary database, and promotes 
 | `python -m pytest -v` | Runs the test suite through pytest when installed. |
 | `python -m pip list` | Lists installed packages in the active environment. |
 
-## 9. Scheduled Automation
+## 9. Local Streamlit Dashboard
+
+The optional dashboard provides a local interface for reviewing stored intelligence data and submitting human feedback. Install the dashboard extra in the project virtual environment:
+
+```powershell
+python -m pip install -e ".[dashboard]"
+```
+
+Launch it from the project root:
+
+```powershell
+streamlit run streamlit_app.py
+```
+
+The dashboard has three horizontal tabs:
+
+- **Overview & Analytics** shows article totals, successful summaries, pending eligible reviews, collection activity, source and category counts, latest-score distribution, and summary coverage.
+- **Article Explorer** searches titles and filters by source, category, latest score, and feedback status. Article details show stored summaries and score explanations when available, with a link to the original article.
+- **Human Feedback** lists articles that have both a classification and a relevance score and do not yet have feedback. It displays any stored summary and lets the user mark an article relevant or irrelevant, or skip it without saving a decision. Review counts and feedback statistics refresh after a submission.
+
+The dashboard uses the same SQLite database as the CLI. Set `WEB_INTELLIGENCE_DB_PATH` in `.env` or the process environment to select a different database; otherwise it uses `data/web_intelligence.db`. The existing configuration module loads `.env` before database access. Dashboard reads do not trigger crawling or summary generation.
+
+Feedback is stored in `article_feedback`, linked to the article ID, with a UTC timestamp. The database permits one feedback decision per article; the dashboard does not provide an edit or undo control. Skipped articles remain pending and can be reviewed in a later dashboard session. Summaries are only displayed when already stored by the pipeline.
+
+## 10. Scheduled Automation
 
 The current Windows Task Scheduler task runs the normal pipeline every day at 8:00 AM. It uses the project virtual-environment interpreter, appends output to `logs/morning.log`, and is configured not to start another instance while an existing run is active.
 
@@ -218,13 +242,13 @@ The configured 08:00 trigger is separate from the verified on-demand execution p
 - The report included a source-coverage warning.
 - Task Scheduler returned `0x2`, reflecting partial success.
 
-## 10. Persistence and Database
+## 11. Persistence and Database
 
 `ourfile.json` is versioned JSON state containing article history, snapshots, legacy headlines, and source cooldowns. SQLite stores articles, classifications, scores, and available summary results for analytics, reports, quality checks, and exports. The application creates the SQLite parent directory and schema as needed.
 
-The database contains `articles`, `article_classifications`, `article_scores`, and `article_summaries` as its main intelligence tables, plus tables for data-quality issues, migrations, snapshots, and rate limits.
+The database contains `articles`, `article_classifications`, `article_scores`, `article_summaries`, and `article_feedback` as its main intelligence tables, plus tables for data-quality issues, migrations, snapshots, and rate limits.
 
-## 11. Testing
+## 12. Testing
 
 Install the development dependency with the editable development install, then run:
 
@@ -235,7 +259,7 @@ python -m pytest -v
 
 Tests use synthetic data, saved HTML fixtures, temporary SQLite databases, and mocked HTTP/API clients. They do not require live crawling or Groq requests.
 
-## 12. Limitations
+## 13. Limitations
 
 - SPIEGEL and Yahoo Finance selectors can change; requests may fail or return incomplete results.
 - HTTP 429 responses are handled with a conservative cooldown; sources can be skipped while their cooldown remains active.
@@ -244,20 +268,20 @@ Tests use synthetic data, saved HTML fixtures, temporary SQLite databases, and m
 - The [December 23, 2026 filtering investigation](docs/filtering-investigation-2026-12-23.md) documents the observed SPIEGEL rejection behaviour and current scope decision.
 - Summarisation requires accessible article text and a configured Groq API key; model availability and output quality vary.
 - Daily reports are local UTF-8 plain-text files and can be delivered through the implemented Gmail SMTP integration. Cloud integrations are not implemented.
-- There is no dashboard or automated PDF/PowerPoint report generation.
+- The Streamlit dashboard is a local review interface; automated PDF/PowerPoint report generation is not implemented.
 
-## 13. Planned Extensions
+## 14. Planned Extensions
 
-The [planned extensions roadmap](docs/PLANNED_EXTENSIONS.md) describes how this prototype can evolve into a more complete market-intelligence solution. Daily report generation and Gmail delivery are implemented; the remaining cloud, workflow, feedback, and assistant integrations are planned only.
+The [planned extensions roadmap](docs/PLANNED_EXTENSIONS.md) describes how this prototype can evolve into a more complete market-intelligence solution. Daily report generation, Gmail delivery, and local feedback collection are implemented; cloud warehousing, workflow automation, and assistant integrations remain planned.
 
 Planned sequence:
 
 1. Daily report generation — implemented.
 2. Email delivery — implemented for Gmail SMTP with STARTTLS.
 3. Snowflake cloud data warehouse.
-4. Power BI intelligence dashboard.
+4. Power BI intelligence dashboard (the local Streamlit dashboard is implemented separately).
 5. Power Automate workflow integration.
-6. Human feedback.
+6. Human feedback (collection and analysis are implemented in the local dashboard and CLI).
 7. MCP / ADK assistant integration.
 
 ## Data and Git Hygiene

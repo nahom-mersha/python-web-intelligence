@@ -7,6 +7,7 @@ from email.message import EmailMessage
 import os
 from pathlib import Path
 import smtplib
+from datetime import datetime, timezone
 
 
 class EmailDeliveryError(RuntimeError):
@@ -65,3 +66,23 @@ def send_report_email(report_path: str | Path, environ: dict[str, str] | None = 
             smtp.send_message(message)
     except (smtplib.SMTPException, OSError) as exc:
         raise EmailDeliveryError("Email delivery failed due to an SMTP connection or authentication error.") from exc
+
+
+def send_execution_report_email(results: dict[str, object], environ: dict[str, str] | None = None, smtp_factory=smtplib.SMTP) -> str:
+    """Send a concise report for one pipeline execution using configured SMTP."""
+    config = _read_config(environ)
+    message = EmailMessage()
+    message["Subject"] = "News Intelligence Pipeline Execution Report"
+    message["From"] = config.sender
+    message["To"] = config.recipient
+    lines = ["Python News Intelligence Pipeline Execution Report", f"Execution time: {datetime.now(timezone.utc).isoformat()}"]
+    lines.extend(f"{key.replace('_', ' ').title()}: {value}" for key, value in results.items())
+    message.set_content("\n".join(lines))
+    try:
+        with smtp_factory(config.host, config.port) as smtp:
+            smtp.starttls()
+            smtp.login(config.username, config.password)
+            smtp.send_message(message)
+    except (smtplib.SMTPException, OSError) as exc:
+        raise EmailDeliveryError("Execution report email delivery failed due to an SMTP connection or authentication error.") from exc
+    return "sent"

@@ -22,6 +22,20 @@ TITLE_KEYWORD_POINTS = 5
 INDUSTRIAL_RELEVANCE_BONUS = 10
 
 
+def scoring_methodology() -> dict[str, object]:
+    """Return the active scoring rules for user-facing documentation."""
+    return {
+        "category_weights": dict(DEFAULT_CATEGORY_WEIGHTS),
+        "industrial_priority_categories": tuple(sorted(INDUSTRIAL_PRIORITY_CATEGORIES)),
+        "title_keyword_points": TITLE_KEYWORD_POINTS,
+        "title_keyword_cap": 20,
+        "industrial_bonus": INDUSTRIAL_RELEVANCE_BONUS,
+        "minimum_score": 0,
+        "maximum_score": 100,
+        "keyword_matching": "Case-insensitive substring match in the article title; each distinct matched keyword contributes once.",
+    }
+
+
 @dataclass(frozen=True)
 class ScoringResult:
     article: ArticleRecord

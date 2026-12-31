@@ -15,6 +15,14 @@ def record(url: str, title: str) -> ArticleRecord:
 
 
 class ReprocessingTests(unittest.TestCase):
+    def test_new_article_limit_zero_one_five_and_above_count(self) -> None:
+        records = [record(f"https://example.test/limit-{i}", f"Robotics automation factory {i}") for i in range(3)]
+        for limit, expected in ((0, 0), (1, 1), (5, 3), (10, 3)):
+            with self.subTest(limit=limit), patch("web_intelligence.cli.summarize_scored_articles", return_value=[]) as summarize, patch("web_intelligence.cli.persist_intelligence"):
+                _, scored, _ = cli.process_records(records, new_article_summary_limit=limit)
+            self.assertEqual(len(scored), 3)
+            self.assertEqual(len(summarize.call_args.args[0]), expected)
+
     def test_normal_processing_uses_only_new_records(self) -> None:
         existing = record("https://example.test/old", "Old robotics article")
         new = record("https://example.test/new", "New robotics article")

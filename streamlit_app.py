@@ -18,6 +18,7 @@ from web_intelligence.analytics import (
 )
 from web_intelligence.database import explore_articles, feedback_article_details, pending_feedback, record_feedback
 from web_intelligence.filtering import DEFAULT_TOPIC_KEYWORDS
+from web_intelligence.scoring import scoring_methodology
 
 
 SECTIONS = (
@@ -225,14 +226,32 @@ def render_article_explorer() -> None:
                 value=(0, 100),
                 key="article-score-filter",
             )
+            methodology = scoring_methodology()
+        summary_filter_column, methodology_column = st.columns([8, 1])
+        with summary_filter_column:
+            only_with_summaries = st.checkbox("Only show articles with summaries", key="article-summary-filter")
+        with methodology_column:
+            with st.popover("ⓘ", help="Scoring methodology", use_container_width=False):
+                st.markdown("**Overview**")
+                st.write("The deterministic score adds points for classified categories, distinct matched title keywords, and an industrial-priority bonus.")
+                st.markdown("**Category scoring**")
+                st.dataframe(
+                    [{"Category": category, "Points": points} for category, points in methodology["category_weights"].items()],
+                    hide_index=True,
+                    use_container_width=True,
+                )
+                st.markdown("**Keyword scoring**")
+                st.write(f"{methodology['keyword_matching']} Each matched keyword contributes {methodology['title_keyword_points']} points, up to {methodology['title_keyword_cap']} points total.")
+                st.markdown("**Additional scoring rules**")
+                st.write(f"Articles in {', '.join(methodology['industrial_priority_categories'])} categories receive an additional {methodology['industrial_bonus']} points.")
+                st.markdown("**Final score calculation**")
+                st.write(f"Contributions are added and the result is constrained to {methodology['minimum_score']}–{methodology['maximum_score']}.")
         with feedback_column:
             selected_feedback_status = st.selectbox(
                 "Feedback status",
                 ["All", "Pending", "Relevant", "Irrelevant"],
                 key="article-feedback-filter",
             )
-        only_with_summaries = st.checkbox("Only show articles with summaries", key="article-summary-filter")
-
     score_range = None if tuple(selected_score_range) == (0, 100) else tuple(selected_score_range)
     filter_values = (search_text, selected_source, selected_category, tuple(selected_score_range), selected_feedback_status, only_with_summaries)
     previous_filter_values = st.session_state.get("article-explorer-filter-values")

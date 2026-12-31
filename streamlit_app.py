@@ -231,9 +231,10 @@ def render_article_explorer() -> None:
                 ["All", "Pending", "Relevant", "Irrelevant"],
                 key="article-feedback-filter",
             )
+        only_with_summaries = st.checkbox("Only show articles with summaries", key="article-summary-filter")
 
     score_range = None if tuple(selected_score_range) == (0, 100) else tuple(selected_score_range)
-    filter_values = (search_text, selected_source, selected_category, tuple(selected_score_range), selected_feedback_status)
+    filter_values = (search_text, selected_source, selected_category, tuple(selected_score_range), selected_feedback_status, only_with_summaries)
     previous_filter_values = st.session_state.get("article-explorer-filter-values")
     if previous_filter_values is not None and previous_filter_values != filter_values:
         st.session_state["article-explorer-page"] = 1
@@ -245,6 +246,7 @@ def render_article_explorer() -> None:
         category=None if selected_category == "All" else selected_category,
         score_range=score_range,
         feedback_status=selected_feedback_status,
+        has_summary=only_with_summaries,
     )
     st.caption(f"{len(articles)} matching article{'s' if len(articles) != 1 else ''}")
     total_pages = max(1, (len(articles) + page_size - 1) // page_size)

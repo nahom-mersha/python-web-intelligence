@@ -118,6 +118,40 @@ def test_feedback_status_filters_all_pending_relevant_and_irrelevant(tmp_path):
     assert all(row["feedback_status"] == "Pending" for row in pending_rows)
 
 
+def test_summary_filter_requires_success_and_nonempty_content_and_combines_with_filters(tmp_path):
+    path = tmp_path / "summary-filter.db"
+    with connect(path) as db:
+        initialize(db)
+        success_id = add_article(db, "Summary included", source="source-a")
+        failed_id = add_article(db, "Failed summary", source="source-a")
+        skipped_id = add_article(db, "Skipped summary", source="source-b")
+        empty_id = add_article(db, "Empty summary", source="source-b")
+        missing_id = add_article(db, "Missing summary", source="source-b")
+        add_summary(db, success_id, "  useful summary  ", "2026-01-03", status="success")
+        add_summary(db, failed_id, "failed text", "2026-01-03", status="failed")
+        add_summary(db, skipped_id, "skipped text", "2026-01-03", status="skipped")
+        add_summary(db, empty_id, "   ", "2026-01-03", status="success")
+        add_summary(db, missing_id, None, "2026-01-03", status="success")
+        add_category(db, success_id, "Robotics")
+        add_score(db, success_id, 85, "2026-01-03")
+
+    assert {row["article_id"] for row in explore_articles(path=path)} == {success_id, failed_id, skipped_id, empty_id, missing_id}
+    assert {row["article_id"] for row in explore_articles(has_summary=True, path=path)} == {success_id}
+    assert {row["article_id"] for row in explore_articles(has_summary=True, source="source-a", category="Robotics", score_range=(80, 90), feedback_status="Pending", search_text="included", path=path)} == {success_id}
+    assert explore_articles(has_summary=True, search_text="no match", path=path) == []
+
+
+def test_summary_filter_does_not_require_latest_summary_to_be_successful(tmp_path):
+    path = tmp_path / "summary-history.db"
+    with connect(path) as db:
+        initialize(db)
+        article_id = add_article(db, "Successful history")
+        add_summary(db, article_id, "Available earlier summary", "2026-01-02", status="success")
+        add_summary(db, article_id, None, "2026-01-03", status="failed")
+
+    assert [row["article_id"] for row in explore_articles(has_summary=True, path=path)] == [article_id]
+
+
 def test_latest_score_and_summary_ties_use_larger_record_id_and_return_one_article(tmp_path):
     path = tmp_path / "history.db"
     with connect(path) as db:

@@ -160,6 +160,7 @@ def explore_articles(
     category: str | None = None,
     score_range: tuple[int, int] | list[int] | None = None,
     feedback_status: str = "All",
+    has_summary: bool = False,
     path: str | Path | None = None,
 ) -> list[dict[str, Any]]:
     """Return one read-only Explorer row per article, with optional filters."""
@@ -199,6 +200,8 @@ def explore_articles(
     elif feedback_status in {"Relevant", "Irrelevant"}:
         conditions.append("f.label = ?")
         parameters.append(feedback_status.lower())
+    if has_summary:
+        conditions.append("EXISTS (SELECT 1 FROM article_summaries AS available_summary WHERE available_summary.article_id = a.article_id AND available_summary.status = 'success' AND available_summary.summary IS NOT NULL AND length(trim(available_summary.summary)) > 0)")
 
     where_clause = " WHERE " + " AND ".join(conditions) if conditions else ""
     query = f"""

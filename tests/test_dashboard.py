@@ -356,6 +356,34 @@ def test_article_explorer_filter_changes_reset_page_and_filters_paginate(tmp_pat
     assert len(explorer_titles(app)) == 5
 
 
+def test_article_explorer_summary_filter_paginates_counts_and_resets_page(tmp_path, monkeypatch):
+    database_path = tmp_path / "summary-pagination.db"
+    with connect(database_path) as db:
+        initialize(db)
+        for index in range(25):
+            db.execute("INSERT INTO articles(source,url,title,first_seen_at,last_seen_at) VALUES(?,?,?,?,?)", ("source-a", f"https://example.test/summary/{index}", f"Summary article {index:02}", "2026-12-29", f"2026-12-29T{index:04d}"))
+            article_id = db.execute("SELECT last_insert_rowid()").fetchone()[0]
+            if index < 21:
+                db.execute("INSERT INTO article_summaries(article_id,summary,model,processed_at,status) VALUES(?,?,?,?,?)", (article_id, f"Summary content {index}", "test", "2026-12-29", "success"))
+    monkeypatch.setenv("WEB_INTELLIGENCE_DB_PATH", str(database_path))
+    app_path = Path(__file__).resolve().parents[1] / "streamlit_app.py"
+    app = AppTest.from_file(str(app_path)).run(timeout=30)
+
+    assert "25 matching articles" in {item.value for item in app.tabs[1].caption}
+    app.button(key="article-explorer-next").click().run(timeout=30)
+    assert "Page 2 of 2" in {item.value for item in app.tabs[1].caption}
+    app.checkbox(key="article-summary-filter").check().run(timeout=30)
+    assert "21 matching articles" in {item.value for item in app.tabs[1].caption}
+    assert "Page 1 of 2" in {item.value for item in app.tabs[1].caption}
+    seen = set(explorer_titles(app))
+    app.button(key="article-explorer-next").click().run(timeout=30)
+    seen.update(explorer_titles(app))
+    assert len(seen) == 21
+    empty_app, _ = explorer_app(tmp_path, monkeypatch, populated=False)
+    empty_app.checkbox(key="article-summary-filter").check().run(timeout=30)
+    assert "0 matching articles" in {item.value for item in empty_app.tabs[1].caption}
+
+
 def test_article_explorer_displays_details_latest_records_and_missing_values(tmp_path, monkeypatch):
     app, _ = explorer_app(tmp_path, monkeypatch)
     assert not app.exception

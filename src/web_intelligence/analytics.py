@@ -29,10 +29,37 @@ def top_relevant_articles(limit=10, path=None):
 
 def summary_coverage(path=None):
     with connect(path) as db:
-        rows = [dict(row) for row in db.execute("SELECT status, COUNT(*) AS count FROM article_summaries GROUP BY status")]
+        rows = db.execute("""
+            WITH categorized AS (
+                SELECT DISTINCT article_id FROM article_classifications
+            ), latest_summary AS (
+                SELECT article_id, status,
+                       ROW_NUMBER() OVER (
+                           PARTITION BY article_id
+                           ORDER BY processed_at DESC, summary_id DESC
+                       ) AS row_number
+                FROM article_summaries
+            )
+            SELECT COALESCE(s.status, 'not_tried') AS status, COUNT(*) AS count
+            FROM categorized AS c
+            LEFT JOIN latest_summary AS s
+              ON s.article_id = c.article_id AND s.row_number = 1
+            GROUP BY COALESCE(s.status, 'not_tried')
+        """).fetchall()
+        raw_rows = db.execute("SELECT status, COUNT(*) AS count FROM article_summaries GROUP BY status").fetchall()
     counts = {row["status"]: row["count"] for row in rows}
-    total = sum(counts.values()); success = counts.get("success", 0)
-    return {"success": success, "failed": counts.get("failed", 0), "skipped": counts.get("skipped", 0), "total": total, "success_percentage": (success * 100.0 / total if total else 0.0)}
+    raw_counts = {row["status"]: row["count"] for row in raw_rows}
+    total = sum(raw_counts.values())
+    success = raw_counts.get("success", 0)
+    return {
+        "success": counts.get("success", 0),
+        "failed": counts.get("failed", 0),
+        "skipped": counts.get("skipped", 0),
+        "not_tried": counts.get("not_tried", 0),
+        "categorized_total": sum(counts.values()),
+        "total": total,
+        "success_percentage": success * 100.0 / total if total else 0.0,
+    }
 
 def daily_ingestion(path=None):
     with connect(path) as db:

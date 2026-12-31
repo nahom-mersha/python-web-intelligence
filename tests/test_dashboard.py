@@ -225,6 +225,7 @@ def test_overview_renders_with_empty_and_populated_temporary_databases(tmp_path,
         assert metric_values["Successful summary rate"] == "50.0%"
         assert len(app.echarts_chart) == 4
         assert "Successful summary rate" in metric_values
+        assert "Not tried" in str(overview.dataframe[0].value)
         charts = {chart.alt: chart.spec for chart in app.echarts_chart}
         assert charts["Articles collected per day"]["xAxis"]["data"] == ["2026-12-27", "2026-12-28"]
         assert charts["Articles collected per day"]["series"][0]["data"] == [1, 2]
@@ -241,6 +242,7 @@ def test_overview_renders_with_empty_and_populated_temporary_databases(tmp_path,
     else:
         assert metric_values["Total articles"] == "0"
         assert metric_values["Successful summaries"] == "0"
+        assert "Not tried" in str(overview.dataframe[0].value)
         assert metric_values["Pending feedback"] == "0"
         assert metric_values["Categorized Articles"] == "0"
         assert metric_values["Uncategorized Articles"] == "0"

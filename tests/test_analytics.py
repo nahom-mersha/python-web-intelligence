@@ -30,16 +30,41 @@ class AnalyticsTests(unittest.TestCase):
         self.assertEqual(articles_by_category(self.path)[0]['article_count'], 2)
         self.assertEqual(top_relevant_articles(1,self.path)[0]['score'], 90)
         self.assertEqual(summary_coverage(self.path)['success_percentage'], 50.0)
+        self.assertEqual(summary_coverage(self.path)['not_tried'], 1)
         self.assertEqual([x['ingestion_date'] for x in daily_ingestion(self.path)], ['2024-01-01','2024-01-02'])
     def test_empty(self):
         empty = Path(self.tmp.name)/'empty.db'
         with connect(empty) as db: initialize(db)
         self.assertEqual(articles_by_source(empty), []); self.assertEqual(summary_coverage(empty)['total'], 0)
+        self.assertEqual(summary_coverage(empty)['not_tried'], 0)
+        self.assertEqual(summary_coverage(empty)['categorized_total'], 0)
+        self.assertEqual(article_categorization_coverage(empty), {"categorized": 0, "uncategorized": 0})
         self.assertEqual(feedback_summary(empty), {'total': 0, 'relevant': 0, 'irrelevant': 0, 'relevance_percentage': 0.0})
         self.assertEqual(feedback_by_source(empty), [])
         self.assertEqual(feedback_by_category(empty), [])
         self.assertEqual(score_distribution(empty), [])
-        self.assertEqual(article_categorization_coverage(empty), {"categorized": 0, "uncategorized": 0})
+
+    def test_summary_coverage_uses_distinct_categorized_articles_and_latest_attempt(self):
+        path = Path(self.tmp.name) / 'summary-coverage.db'
+        with connect(path) as db:
+            initialize(db)
+            ids = {}
+            for url in ('success', 'failed', 'skipped', 'not-tried'):
+                db.execute("INSERT INTO articles(source,url,title,first_seen_at,last_seen_at) VALUES(?,?,?,?,?)", ('s',url,url,'2026-01-01','2026-01-01'))
+                ids[url] = db.execute('SELECT last_insert_rowid()').fetchone()[0]
+            for category in ('Robotics', 'Manufacturing'):
+                db.execute("INSERT INTO article_classifications VALUES(?,?,?,?)", (ids['success'], category, '[]', '2026-01-01'))
+            for key, status, time in (('success','success','2025-01-01'),('success','failed','2026-01-01'),('failed','failed','2026-01-01'),('skipped','skipped','2026-01-01')):
+                db.execute("INSERT INTO article_summaries(article_id,model,processed_at,status) VALUES(?,?,?,?)", (ids[key], 'm', time, status))
+            for key in ('failed', 'skipped', 'not-tried'):
+                db.execute("INSERT INTO article_classifications VALUES(?,?,?,?)", (ids[key], 'Robotics', '[]', '2026-01-01'))
+        coverage = summary_coverage(path)
+        self.assertEqual(coverage['success'], 0)
+        self.assertEqual(coverage['failed'], 2)
+        self.assertEqual(coverage['skipped'], 1)
+        self.assertEqual(coverage['not_tried'], 1)
+        self.assertEqual(coverage['categorized_total'], 4)
+        self.assertEqual(sum(coverage[key] for key in ('success','failed','skipped','not_tried')), coverage['categorized_total'])
 
     def test_article_categorization_coverage_counts_distinct_articles_and_keeps_uncategorized(self):
         coverage = article_categorization_coverage(self.path)

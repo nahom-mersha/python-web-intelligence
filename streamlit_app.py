@@ -253,12 +253,13 @@ def render_overview() -> None:
         with st.container(border=True):
             st.subheader("Summary coverage")
             coverage = f"{summaries['success_percentage']:.1f}%" if summaries["total"] else "—"
-            st.metric("Successful summary rate", coverage, help="Successful records divided by all summary records.")
+            st.metric("Successful summary rate", coverage, help="Successful summary records divided by all summary records. This rate counts attempts, while the table below shows each categorized article's latest summary status.")
             st.dataframe(
                 [
                     {"Status": "Successful", "Count": summaries["success"]},
                     {"Status": "Failed", "Count": summaries["failed"]},
                     {"Status": "Skipped", "Count": summaries["skipped"]},
+                    {"Status": "Not tried", "Count": summaries["not_tried"]},
                 ],
                 hide_index=True,
             )

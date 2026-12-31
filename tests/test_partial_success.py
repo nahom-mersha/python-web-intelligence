@@ -2,6 +2,7 @@ from unittest import TestCase
 from unittest.mock import Mock, patch
 
 from web_intelligence import cli, crawler, storage
+from web_intelligence.email_delivery import EmailDeliveryError
 from web_intelligence.models import Article
 
 
@@ -111,6 +112,26 @@ class PartialSuccessTests(TestCase):
         self.assertEqual(result, 2)
         report.assert_called_once_with(source_failures={"yahoo": "HTTP 429"})
         email.assert_called_once_with("partial-report.txt")
+
+    def test_combined_mode_report_failure_returns_one_without_email(self):
+        for pipeline_status in (0, 2):
+            with self.subTest(pipeline_status=pipeline_status):
+                with patch("web_intelligence.cli._run_pipeline", return_value=pipeline_status), \
+                     patch("web_intelligence.cli.generate_daily_report", side_effect=OSError("report disk error")) as report, \
+                     patch("web_intelligence.cli.send_report_email") as email:
+                    self.assertEqual(cli.run(run_daily_report=True, send_email=True), 1)
+                report.assert_called_once()
+                email.assert_not_called()
+
+    def test_combined_mode_email_failure_returns_one(self):
+        for pipeline_status in (0, 2):
+            with self.subTest(pipeline_status=pipeline_status):
+                with patch("web_intelligence.cli._run_pipeline", return_value=pipeline_status), \
+                     patch("web_intelligence.cli.generate_daily_report", return_value="report.txt") as report, \
+                     patch("web_intelligence.cli.send_report_email", side_effect=EmailDeliveryError("SMTP error")) as email:
+                    self.assertEqual(cli.run(run_daily_report=True, send_email=True), 1)
+                report.assert_called_once()
+                email.assert_called_once_with("report.txt")
 
     def test_unexpected_storage_update_error_returns_one(self):
         state = storage.StorageState({"spiegel": [], "yahoo": []}, {"spiegel": [], "yahoo": []})

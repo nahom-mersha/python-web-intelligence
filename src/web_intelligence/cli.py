@@ -346,7 +346,7 @@ def run(reprocess_existing: bool = False, summary_limit: int = 5, analytics: boo
             return pipeline_status
         except (EmailDeliveryError, OSError, sqlite3.Error) as exc:
             LOGGER.error("daily_report_failed error=%s", exc)
-        return PipelineRunResult(1, discovered, new_count, duplicates, 0, 0, 0, 0, tuple(stages), error="Pipeline state update failed.")
+            return 1
     if daily_report:
         try:
             report_path = generate_daily_report()

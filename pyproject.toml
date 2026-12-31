@@ -22,6 +22,10 @@ dev = [
 dashboard = [
     "streamlit",
 ]
+ml-demo = [
+    "scikit-learn",
+    "torch",
+]
 
 [project.scripts]
 web-intelligence = "web_intelligence.cli:main"

@@ -114,6 +114,61 @@ def test_feedback_timestamp_duplicate_rejection_and_cascade(tmp_path):
         assert db.execute("SELECT count(*) FROM article_feedback").fetchone()[0] == 0
 
 
+@pytest.mark.parametrize("label", ["relevant", "irrelevant", "skip"])
+def test_feedback_stores_categorical_assessment_and_optional_score_independently(tmp_path, label):
+    path = tmp_path / f"assessment-{label}.db"
+    with connect(path) as db:
+        initialize(db)
+        article_id = add_article(db, label)
+
+    score = 10 if label == "irrelevant" else 85 if label == "relevant" else None
+    record_feedback(article_id, label, path, relevance_score=score)
+    with connect(path) as db:
+        saved = db.execute(
+            "SELECT label,relevance_score,created_at FROM article_feedback WHERE article_id=?",
+            (article_id,),
+        ).fetchone()
+    assert saved["label"] == label
+    assert saved["relevance_score"] == score
+    assert datetime.fromisoformat(saved["created_at"]).utcoffset().total_seconds() == 0
+
+
+def test_feedback_accepts_skip_without_score_and_validates_numeric_score(tmp_path):
+    path = tmp_path / "score-validation.db"
+    with connect(path) as db:
+        initialize(db)
+        article_id = add_article(db, "optional score")
+    record_feedback(article_id, "skip", path)
+    with connect(path) as db:
+        assert db.execute("SELECT relevance_score FROM article_feedback WHERE article_id=?", (article_id,)).fetchone()[0] is None
+        second_article_id = add_article(db, "categorical only")
+    record_feedback(second_article_id, "relevant", path)
+    with connect(path) as db:
+        assert db.execute("SELECT relevance_score FROM article_feedback WHERE article_id=?", (second_article_id,)).fetchone()[0] is None
+
+    for score in (-1, 101, 42.5, True, "50"):
+        with pytest.raises(ValueError, match="integer between 0 and 100"):
+            record_feedback(999, "relevant", path, relevance_score=score)
+
+
+def test_legacy_feedback_migration_preserves_existing_assessment_and_timestamp(tmp_path):
+    path = tmp_path / "legacy-feedback.db"
+    with connect(path) as db:
+        db.execute("CREATE TABLE articles (article_id INTEGER PRIMARY KEY, source TEXT NOT NULL, url TEXT NOT NULL, title TEXT NOT NULL, first_seen_at TEXT NOT NULL, last_seen_at TEXT NOT NULL)")
+        db.execute("INSERT INTO articles VALUES(1,'source','https://example.test/legacy','Legacy','first','last')")
+        db.execute("CREATE TABLE article_feedback (article_id INTEGER PRIMARY KEY REFERENCES articles(article_id) ON DELETE CASCADE, label TEXT NOT NULL CHECK(label IN ('relevant','irrelevant')), created_at TEXT NOT NULL)")
+        db.execute("INSERT INTO article_feedback VALUES(1,'relevant','2026-12-30T12:00:00+00:00')")
+
+    with connect(path) as db:
+        initialize(db)
+        saved = db.execute("SELECT label,created_at,relevance_score FROM article_feedback WHERE article_id=1").fetchone()
+        assert tuple(saved) == ("relevant", "2026-12-30T12:00:00+00:00", None)
+        schema = db.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='article_feedback'").fetchone()[0]
+        assert "'skip'" in schema
+        with pytest.raises(sqlite3.IntegrityError):
+            db.execute("UPDATE article_feedback SET relevance_score=101 WHERE article_id=1")
+
+
 def test_invalid_feedback_label_is_rejected(tmp_path):
     with pytest.raises(ValueError, match="Feedback label"):
         record_feedback(1, "maybe", tmp_path / "feedback.db")

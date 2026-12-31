@@ -104,18 +104,22 @@ def test_feedback_status_filters_all_pending_relevant_and_irrelevant(tmp_path):
         pending_id = add_article(db, "Pending article")
         relevant_id = add_article(db, "Relevant article")
         irrelevant_id = add_article(db, "Irrelevant article")
+        skip_id = add_article(db, "Skipped assessment")
         db.execute("INSERT INTO article_feedback(article_id,label,created_at) VALUES(?,?,?)", (relevant_id, "relevant", "2026-01-02"))
         db.execute("INSERT INTO article_feedback(article_id,label,created_at) VALUES(?,?,?)", (irrelevant_id, "irrelevant", "2026-01-02"))
+        db.execute("INSERT INTO article_feedback(article_id,label,created_at) VALUES(?,?,?)", (skip_id, "skip", "2026-01-02"))
 
     all_rows = explore_articles(path=path)
     pending_rows = explore_articles(feedback_status="Pending", path=path)
     relevant_rows = explore_articles(feedback_status="Relevant", path=path)
     irrelevant_rows = explore_articles(feedback_status="Irrelevant", path=path)
+    skip_rows = explore_articles(feedback_status="Skip", path=path)
 
-    assert {row["article_id"] for row in all_rows} == {pending_id, relevant_id, irrelevant_id}
+    assert {row["article_id"] for row in all_rows} == {pending_id, relevant_id, irrelevant_id, skip_id}
     assert {row["article_id"] for row in pending_rows} == {pending_id}
     assert {row["article_id"] for row in relevant_rows} == {relevant_id}
     assert {row["article_id"] for row in irrelevant_rows} == {irrelevant_id}
+    assert {row["article_id"] for row in skip_rows} == {skip_id}
     assert all(row["feedback_status"] == "Pending" for row in pending_rows)
 
 
@@ -217,6 +221,7 @@ def test_articles_without_related_records_remain_visible(tmp_path):
         "score": None,
         "score_explanation": None,
         "feedback_status": "Pending",
+        "human_relevance_score": None,
         "summary": None,
         "summary_status": None,
         "summary_model": None,

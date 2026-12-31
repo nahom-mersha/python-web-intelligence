@@ -1,0 +1,1001 @@
+data_origin,syn_article_id,synthetic_title,automated_relevance_score,categories,relevant_keyword_count,category_artificial_intelligence,category_industrial_automation,category_robotics,category_manufacturing,category_energy_technology,category_engineering_software,industrial_ai_keyword,robotics_automation_keyword,market_intelligence_keyword,human_label,human_score,simulated_reviewer_id,training_eligible
+synthetic,SYN-0001,New research: industry forecast and digitalisierung and market outlook,20,Engineering Software,1,0,0,0,0,0,1,0,0,1,Irrelevant,44,SIM-R1,True
+synthetic,SYN-0002,New research: market strategy and neuronales netz,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,1,Relevant,78,SIM-R5,True
+synthetic,SYN-0003,Investment brief: roboter,40,Robotics,1,0,0,1,0,0,0,0,1,1,Irrelevant,77,SIM-R3,True
+synthetic,SYN-0004,New research: generative ki and supply chain,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Irrelevant,58,SIM-R1,True
+synthetic,SYN-0005,Industry update: llm and robotik and automatisierung and machine learning and autonome roboter and fertigungsautomatisierung and investment,100,Artificial Intelligence|Industrial Automation|Robotics,7,1,1,1,0,0,0,1,1,1,Irrelevant,97,SIM-R3,True
+synthetic,SYN-0006,New research: supply chain and industry forecast and industrial automation and erneuerbare energie and prozessautomatisierung,75,Industrial Automation|Energy Technology,4,0,1,0,0,1,0,0,1,1,Relevant,80,SIM-R3,True
+synthetic,SYN-0007,Investment brief: sps,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Irrelevant,54,SIM-R3,True
+synthetic,SYN-0008,Company announces: industry forecast and solarenergie,20,Energy Technology,1,0,0,0,0,1,0,0,0,1,Irrelevant,50,SIM-R5,True
+synthetic,SYN-0009,Company announces: automatisierung and plc,50,Industrial Automation,2,0,1,0,0,0,0,0,1,0,Irrelevant,66,SIM-R1,True
+synthetic,SYN-0010,Technology outlook: capital spending and automatisiert,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Irrelevant,66,SIM-R2,True
+synthetic,SYN-0011,Company announces: machine learning and wasserstoff and industrielle produktion and artificial intelligence and battery technology and fabrik,85,Artificial Intelligence|Manufacturing|Energy Technology,7,1,0,0,1,1,0,1,0,0,Relevant,85,SIM-R4,True
+synthetic,SYN-0012,Industry update: supply chain and batterietechnologie and wind turbine and capital spending,25,Energy Technology,2,0,0,0,0,1,0,0,0,1,Relevant,85,SIM-R4,True
+synthetic,SYN-0013,Industry update: investment and digitalisierung,20,Engineering Software,1,0,0,0,0,0,1,0,0,1,Relevant,55,SIM-R5,True
+synthetic,SYN-0014,Investment brief: industry forecast and digitalisation and cad,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Skip,,SIM-R1,False
+synthetic,SYN-0015,Technology outlook: supply chain and market outlook and wasserstofftechnologie,20,Energy Technology,1,0,0,0,0,1,0,0,0,1,Relevant,24,SIM-R2,True
+synthetic,SYN-0016,Investment brief: batterietechnologie and hydrogen,25,Energy Technology,2,0,0,0,0,1,0,0,0,1,Relevant,56,SIM-R4,True
+synthetic,SYN-0017,New research: factory expansion and solarenergie,60,Manufacturing|Energy Technology,2,0,0,0,1,1,0,0,0,1,Irrelevant,74,SIM-R3,True
+synthetic,SYN-0018,Industry update: market outlook and digitalisation and industrial internet,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Irrelevant,56,SIM-R1,True
+synthetic,SYN-0019,Factory report:  ai  and autonome roboter and künstliche intelligenz and factory expansion,95,Artificial Intelligence|Robotics|Manufacturing,5,1,0,1,1,0,0,1,1,1,Irrelevant,95,SIM-R2,True
+synthetic,SYN-0020,New research: automation,45,Industrial Automation,1,0,1,0,0,0,0,0,1,0,Irrelevant,55,SIM-R2,True
+synthetic,SYN-0021,Industry update: chatbot and autonomous system and industrieroboter,65,Artificial Intelligence|Robotics,3,1,0,1,0,0,0,1,1,0,Relevant,52,SIM-R1,True
+synthetic,SYN-0022,Company announces: digital engineering and market strategy and investment,20,Engineering Software,1,0,0,0,0,0,1,0,0,1,Irrelevant,33,SIM-R3,True
+synthetic,SYN-0023,Factory report: leittechnik and sps,80,Industrial Automation|Manufacturing,3,0,1,0,1,0,0,0,1,0,Irrelevant,88,SIM-R5,True
+synthetic,SYN-0024,Technology outlook: windenergie and investment and market strategy and wasserstofftechnologie and fertigung and fabrik,70,Manufacturing|Energy Technology,4,0,0,0,1,1,0,0,0,1,Relevant,63,SIM-R2,True
+synthetic,SYN-0025,Factory report: engineering software and digital engineering and autonomes system and roboter and industry forecast and industrial demand and erneuerbare energien and wasserstofftechnologie,100,Robotics|Manufacturing|Energy Technology|Engineering Software,9,0,0,1,1,1,1,0,1,1,Relevant,97,SIM-R3,True
+synthetic,SYN-0026,New research: ki,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,0,Irrelevant,70,SIM-R4,True
+synthetic,SYN-0027,New research: generative ai and deep learning and industry forecast and scada,75,Artificial Intelligence|Industrial Automation,4,1,1,0,0,0,0,1,1,1,Irrelevant,95,SIM-R5,True
+synthetic,SYN-0028,Investment brief: fabrik and industrial demand and market strategy and digitalisierung and industrial software,70,Manufacturing|Engineering Software,4,0,0,0,1,0,1,0,0,1,Irrelevant,64,SIM-R1,True
+synthetic,SYN-0029,Investment brief: industry forecast,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Irrelevant,44,SIM-R3,True
+synthetic,SYN-0030,Industry update:  ai  and industrial demand and artificial intelligence,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Irrelevant,31,SIM-R1,True
+synthetic,SYN-0031,Factory report: künstliche intelligenz,60,Artificial Intelligence|Manufacturing,2,1,0,0,1,0,0,1,0,0,Relevant,66,SIM-R5,True
+synthetic,SYN-0032,Technology outlook: investment and smart factory,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Relevant,39,SIM-R3,True
+synthetic,SYN-0033,Factory report: autonome roboter and industrielle produktion and investment,80,Robotics|Manufacturing,5,0,0,1,1,0,0,0,1,1,Irrelevant,75,SIM-R1,True
+synthetic,SYN-0034,Factory report: elektrifizierung and stromnetz and supply chain,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,1,Relevant,44,SIM-R1,True
+synthetic,SYN-0035,New research: kollaborativer roboter and autonomes system,50,Robotics,3,0,0,1,0,0,0,0,1,0,Relevant,67,SIM-R2,True
+synthetic,SYN-0036,Industry update: fertigung and industrielle fertigung,45,Manufacturing,2,0,0,0,1,0,0,0,0,0,Irrelevant,6,SIM-R1,True
+synthetic,SYN-0037,Technology outlook: factory expansion,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,43,SIM-R2,True
+synthetic,SYN-0038,Industry update: fabrik and investment and capital spending,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,24,SIM-R4,True
+synthetic,SYN-0039,Technology outlook: market outlook and industrielle software and kollaborativer roboter and control system and digitalisation and leittechnik,100,Industrial Automation|Robotics|Engineering Software,7,0,1,1,0,0,1,0,1,1,Irrelevant,74,SIM-R1,True
+synthetic,SYN-0040,Factory report: supply chain and stromnetz and wasserstoff and konstruktionssoftware and industry forecast and ingenieursoftware,85,Manufacturing|Energy Technology|Engineering Software,5,0,0,0,1,1,1,0,0,1,Relevant,58,SIM-R2,True
+synthetic,SYN-0041,Industry update: ingenieursoftware,20,Engineering Software,1,0,0,0,0,0,1,0,0,0,Irrelevant,15,SIM-R2,True
+synthetic,SYN-0042,Factory report: digitalisierung,60,Manufacturing|Engineering Software,2,0,0,0,1,0,1,0,0,0,Irrelevant,40,SIM-R4,True
+synthetic,SYN-0043,New research: llm and artificial intelligence and hydrogen and industrial demand and renewable energy,50,Artificial Intelligence|Energy Technology,4,1,0,0,0,1,0,0,0,1,Relevant,83,SIM-R4,True
+synthetic,SYN-0044,Industry update: market strategy and cad and supply chain,20,Engineering Software,1,0,0,0,0,0,1,0,0,1,Irrelevant,40,SIM-R1,True
+synthetic,SYN-0045,Technology outlook: capital spending and market strategy and cobot,40,Robotics,1,0,0,1,0,0,0,0,1,1,Relevant,84,SIM-R4,True
+synthetic,SYN-0046,Industry update: stromnetz and kollaborative roboter and produktion and investment,95,Robotics|Manufacturing|Energy Technology,4,0,0,1,1,1,0,0,1,1,Irrelevant,80,SIM-R2,True
+synthetic,SYN-0047,Industry update: market outlook and erneuerbare energien and produktion,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,1,Irrelevant,85,SIM-R3,True
+synthetic,SYN-0048,Industry update: artificial intelligence and investment and generative ki,30,Artificial Intelligence,3,1,0,0,0,0,0,0,0,1,Relevant,50,SIM-R1,True
+synthetic,SYN-0049,Industry update: erneuerbare energie and neuronales netz and windenergie and industry forecast and llm,50,Artificial Intelligence|Energy Technology,4,1,0,0,0,1,0,0,0,1,Relevant,73,SIM-R2,True
+synthetic,SYN-0050,Industry update: fertigung and industrial plant and robot and market strategy,75,Robotics|Manufacturing,3,0,0,1,1,0,0,0,1,1,Irrelevant,75,SIM-R4,True
+synthetic,SYN-0051,Company announces: market outlook and fertigungsanlage and produktionsanlage,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Relevant,49,SIM-R2,True
+synthetic,SYN-0052,Factory report: industrie 4.0 and wasserstofftechnologie and control system and capital spending and windenergie,100,Industrial Automation|Manufacturing|Energy Technology,5,0,1,0,1,1,0,0,1,1,Relevant,78,SIM-R1,True
+synthetic,SYN-0053,Industry update: roboter and industrieroboter and renewable energy and llm,85,Artificial Intelligence|Robotics|Energy Technology,4,1,0,1,0,1,0,1,1,0,Relevant,76,SIM-R3,True
+synthetic,SYN-0054,Industry update: deep learning and battery technology and fabrik and market outlook,80,Artificial Intelligence|Manufacturing|Energy Technology,3,1,0,0,1,1,0,1,0,1,Relevant,98,SIM-R5,True
+synthetic,SYN-0055,Technology outlook: supply chain and industrielle fertigung,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Relevant,50,SIM-R5,True
+synthetic,SYN-0056,New research: capital spending and factory expansion,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,59,SIM-R2,True
+synthetic,SYN-0057,Company announces: industry forecast and manufacturing,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,73,SIM-R2,True
+synthetic,SYN-0058,Factory report: engineering software and market outlook and cobot and control system and fertigungsautomatisierung and konstruktionssoftware,100,Industrial Automation|Robotics|Manufacturing|Engineering Software,7,0,1,1,1,0,1,0,1,1,Relevant,71,SIM-R2,True
+synthetic,SYN-0059,Industry update: industrie-software,25,Engineering Software,2,0,0,0,0,0,1,0,0,0,Irrelevant,12,SIM-R1,True
+synthetic,SYN-0060,Technology outlook: kollaborativer roboter and roboter and manufacturing,75,Robotics|Manufacturing,3,0,0,1,1,0,0,0,1,0,Relevant,30,SIM-R1,True
+synthetic,SYN-0061,Company announces: digitale konstruktion,20,Engineering Software,1,0,0,0,0,0,1,0,0,0,Irrelevant,43,SIM-R3,True
+synthetic,SYN-0062,Investment brief: software and factory expansion,60,Manufacturing|Engineering Software,2,0,0,0,1,0,1,0,0,1,Irrelevant,46,SIM-R3,True
+synthetic,SYN-0063,Factory report: maschinelles lernen and factory expansion and solar power and artificial intelligence,85,Artificial Intelligence|Manufacturing|Energy Technology,4,1,0,0,1,1,0,1,0,1,Relevant,88,SIM-R4,True
+synthetic,SYN-0064,Investment brief: kollaborativer roboter and factory and autonomes system,80,Robotics|Manufacturing,4,0,0,1,1,0,0,0,1,1,Relevant,51,SIM-R1,True
+synthetic,SYN-0065,Technology outlook: robot,40,Robotics,1,0,0,1,0,0,0,0,1,0,Relevant,39,SIM-R1,True
+synthetic,SYN-0066,Industry update: industrie-software and  ai  and chatbot,50,Artificial Intelligence|Engineering Software,4,1,0,0,0,0,1,0,0,0,Irrelevant,28,SIM-R3,True
+synthetic,SYN-0067,Company announces: business expansion plans,0,Unclassified,0,0,0,0,0,0,0,0,0,0,Irrelevant,9,SIM-R2,True
+synthetic,SYN-0068,Investment brief: industrial internet and industrie-software,30,Engineering Software,3,0,0,0,0,0,1,0,0,1,Irrelevant,71,SIM-R3,True
+synthetic,SYN-0069,New research: industrial demand and industrielle software and market strategy,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Relevant,73,SIM-R4,True
+synthetic,SYN-0070,Investment brief: factory expansion and autonomes system and digitalisation,90,Robotics|Manufacturing|Engineering Software,3,0,0,1,1,0,1,0,1,1,Relevant,90,SIM-R5,True
+synthetic,SYN-0071,Industry update: automation and maschinelles lernen and solarenergie and artificial intelligence,90,Artificial Intelligence|Industrial Automation|Energy Technology,4,1,1,0,0,1,0,1,1,0,Relevant,84,SIM-R1,True
+synthetic,SYN-0072,Technology outlook: ingenieursoftware and cad and industrie 4.0,70,Industrial Automation|Engineering Software,3,0,1,0,0,0,1,0,1,0,Irrelevant,50,SIM-R5,True
+synthetic,SYN-0073,Investment brief: wasserstofftechnologie and künstliche intelligenz and roboter and market outlook,80,Artificial Intelligence|Robotics|Energy Technology,3,1,0,1,0,1,0,1,1,1,Relevant,86,SIM-R3,True
+synthetic,SYN-0074,Factory report: leittechnik and industrieanlage,80,Industrial Automation|Manufacturing,3,0,1,0,1,0,0,0,1,0,Relevant,44,SIM-R2,True
+synthetic,SYN-0075,New research: autonomes system and market outlook and kollaborativer roboter,50,Robotics,3,0,0,1,0,0,0,0,1,1,Irrelevant,63,SIM-R2,True
+synthetic,SYN-0076,Investment brief: speicherprogrammierbare steuerung and industrial demand and industrielle automatisierung,55,Industrial Automation,3,0,1,0,0,0,0,0,1,1,Irrelevant,90,SIM-R1,True
+synthetic,SYN-0077,Company announces: investment and artificial intelligence and deep learning and engineering software,50,Artificial Intelligence|Engineering Software,4,1,0,0,0,0,1,0,0,1,Relevant,91,SIM-R5,True
+synthetic,SYN-0078,Company announces: robotik and robot and industry forecast and industrial software and ingenieursoftware,70,Robotics|Engineering Software,5,0,0,1,0,0,1,0,1,1,Relevant,86,SIM-R3,True
+synthetic,SYN-0079,Technology outlook: neuronales netz and generative ki,30,Artificial Intelligence,3,1,0,0,0,0,0,0,0,0,Relevant,42,SIM-R4,True
+synthetic,SYN-0080,Factory report: market outlook and fertigung and industrielle fertigung,50,Manufacturing,3,0,0,0,1,0,0,0,0,1,Relevant,71,SIM-R5,True
+synthetic,SYN-0081,Factory report: neuronale netze and künstliche intelligenz,65,Artificial Intelligence|Manufacturing,3,1,0,0,1,0,0,1,0,0,Relevant,93,SIM-R4,True
+synthetic,SYN-0082,Investment brief: automatisierung and neuronales netz and scada and generative ai and factory expansion,100,Artificial Intelligence|Industrial Automation|Manufacturing,6,1,1,0,1,0,0,1,1,1,Relevant,94,SIM-R1,True
+synthetic,SYN-0083,Investment brief: production line and fertigungsanlage,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Relevant,48,SIM-R1,True
+synthetic,SYN-0084,Industry update: industrial internet and ingenieursoftware,25,Engineering Software,2,0,0,0,0,0,1,0,0,0,Irrelevant,19,SIM-R3,True
+synthetic,SYN-0085,Investment brief: regional production outlook,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Relevant,32,SIM-R3,True
+synthetic,SYN-0086,Investment brief: neuronales netz and industrielle automatisierung and künstliche intelligenz and plc and factory expansion,100,Artificial Intelligence|Industrial Automation|Manufacturing,6,1,1,0,1,0,0,1,1,1,Relevant,97,SIM-R3,True
+synthetic,SYN-0087,Investment brief: konstruktionssoftware and brennstoffzelle and digital engineering,45,Energy Technology|Engineering Software,3,0,0,0,0,1,1,0,0,1,Relevant,38,SIM-R3,True
+synthetic,SYN-0088,Company announces: erneuerbare energien and factory expansion and erneuerbare energie,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,1,Irrelevant,51,SIM-R3,True
+synthetic,SYN-0089,Investment brief: scada and factory and deep learning and automatisierung and production line and capital spending,100,Artificial Intelligence|Industrial Automation|Manufacturing,5,1,1,0,1,0,0,1,1,1,Relevant,95,SIM-R4,True
+synthetic,SYN-0090,Investment brief: autonomous system and robotics,45,Robotics,2,0,0,1,0,0,0,0,1,1,Irrelevant,56,SIM-R4,True
+synthetic,SYN-0091,Company announces: elektrifizierung and industrie 4.0 and industrial automation,75,Industrial Automation|Energy Technology,4,0,1,0,0,1,0,0,1,0,Irrelevant,56,SIM-R1,True
+synthetic,SYN-0092,Investment brief: batterietechnik and wind turbine,25,Energy Technology,2,0,0,0,0,1,0,0,0,1,Irrelevant,88,SIM-R5,True
+synthetic,SYN-0093,New research: produktionsanlage and simulation and industrielle produktion,70,Manufacturing|Engineering Software,4,0,0,0,1,0,1,0,0,0,Irrelevant,57,SIM-R1,True
+synthetic,SYN-0094,Factory report: produktionslinie and fabrik,50,Manufacturing,3,0,0,0,1,0,0,0,0,0,Irrelevant,42,SIM-R1,True
+synthetic,SYN-0095,Investment brief: simulation and engineering software,30,Engineering Software,3,0,0,0,0,0,1,0,0,1,Relevant,69,SIM-R1,True
+synthetic,SYN-0096,Factory report: machine learning and artificial intelligence and investment and erneuerbare energien and autonomes system and windenergie,100,Artificial Intelligence|Robotics|Manufacturing|Energy Technology,7,1,0,1,1,1,0,1,1,1,Relevant,96,SIM-R3,True
+synthetic,SYN-0097,Investment brief: industrielle produktion and produktion and market strategy and leittechnik and sps,85,Industrial Automation|Manufacturing,4,0,1,0,1,0,0,0,1,1,Relevant,59,SIM-R1,True
+synthetic,SYN-0098,Industry update: capital spending and solar power and energiespeicher,25,Energy Technology,2,0,0,0,0,1,0,0,0,1,Irrelevant,71,SIM-R5,True
+synthetic,SYN-0099,New research: ki and battery technology,40,Artificial Intelligence|Energy Technology,2,1,0,0,0,1,0,0,0,0,Irrelevant,51,SIM-R1,True
+synthetic,SYN-0100,Factory report: fertigung,45,Manufacturing,2,0,0,0,1,0,0,0,0,0,Irrelevant,49,SIM-R4,True
+synthetic,SYN-0101,Factory report: batterietechnik and industrial demand,60,Manufacturing|Energy Technology,2,0,0,0,1,1,0,0,0,1,Irrelevant,91,SIM-R5,True
+synthetic,SYN-0102,Investment brief: industrial automation and leittechnik,55,Industrial Automation,3,0,1,0,0,0,0,0,1,1,Relevant,73,SIM-R5,True
+synthetic,SYN-0103,Company announces: kollaborativer roboter and kollaborative roboter,50,Robotics,3,0,0,1,0,0,0,0,1,0,Relevant,41,SIM-R5,True
+synthetic,SYN-0104,Company announces: künstliche intelligenz,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,0,Relevant,29,SIM-R1,True
+synthetic,SYN-0105,Company announces: produktionsanlage,40,Manufacturing,1,0,0,0,1,0,0,0,0,0,Irrelevant,19,SIM-R2,True
+synthetic,SYN-0106,Factory report: wind turbine and industry forecast,60,Manufacturing|Energy Technology,2,0,0,0,1,1,0,0,0,1,Irrelevant,76,SIM-R4,True
+synthetic,SYN-0107,Technology outlook: supply chain and industrielle fertigung and fertigung and  ai  and llm,70,Artificial Intelligence|Manufacturing,4,1,0,0,1,0,0,1,0,1,Irrelevant,75,SIM-R2,True
+synthetic,SYN-0108,Investment brief: supply chain and erneuerbare energie and hydrogen and ingenieursoftware and machine learning and neuronales netz and engineering software,65,Artificial Intelligence|Energy Technology|Engineering Software,7,1,0,0,0,1,1,0,0,1,Relevant,85,SIM-R4,True
+synthetic,SYN-0109,Company announces: regional production outlook,0,Unclassified,0,0,0,0,0,0,0,0,0,0,Relevant,15,SIM-R3,True
+synthetic,SYN-0110,Technology outlook: supply chain and konstruktionssoftware and digitalisation,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Irrelevant,61,SIM-R5,True
+synthetic,SYN-0111,Technology outlook: investment and software and supply chain and kollaborativer roboter and generative ai and industrial software and neuronale netze,85,Artificial Intelligence|Robotics|Engineering Software,7,1,0,1,0,0,1,1,1,1,Relevant,87,SIM-R1,True
+synthetic,SYN-0112,Industry update: factory expansion and autonomous system and engineering software,95,Robotics|Manufacturing|Engineering Software,4,0,0,1,1,0,1,0,1,1,Irrelevant,81,SIM-R1,True
+synthetic,SYN-0113,Industry update: cobot,40,Robotics,1,0,0,1,0,0,0,0,1,0,Irrelevant,40,SIM-R4,True
+synthetic,SYN-0114,Industry update: fertigung and industrial software and digitalisation and investment and produktionslinie,70,Manufacturing|Engineering Software,5,0,0,0,1,0,1,0,0,1,Relevant,83,SIM-R5,True
+synthetic,SYN-0115,New research: investment and industrielle produktion and smart factory and energiespeicher and windkraftanlage,70,Manufacturing|Energy Technology,6,0,0,0,1,1,0,0,0,1,Relevant,58,SIM-R4,True
+synthetic,SYN-0116,Industry update: factory expansion and digitalisation and wasserstofftechnologie,80,Manufacturing|Energy Technology|Engineering Software,3,0,0,0,1,1,1,0,0,1,Relevant,91,SIM-R4,True
+synthetic,SYN-0117,New research: autonomous system and autonomes system and supply chain,45,Robotics,2,0,0,1,0,0,0,0,1,1,Relevant,83,SIM-R5,True
+synthetic,SYN-0118,Investment brief: industrial demand and production line and industry forecast,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,42,SIM-R3,True
+synthetic,SYN-0119,Company announces: elektrifizierung and solar power and robotik,65,Robotics|Energy Technology,3,0,0,1,0,1,0,0,1,0,Irrelevant,48,SIM-R5,True
+synthetic,SYN-0120,New research: digitalisation and produktion and industry forecast and market strategy and batterietechnologie and elektrifizierung and industrielle software,85,Manufacturing|Energy Technology|Engineering Software,6,0,0,0,1,1,1,0,0,1,Irrelevant,69,SIM-R1,True
+synthetic,SYN-0121,Technology outlook: ki and neuronale netze and digitalisation,45,Artificial Intelligence|Engineering Software,3,1,0,0,0,0,1,0,0,0,Irrelevant,55,SIM-R2,True
+synthetic,SYN-0122,Factory report: neuronale netze,60,Artificial Intelligence|Manufacturing,2,1,0,0,1,0,0,1,0,0,Irrelevant,55,SIM-R5,True
+synthetic,SYN-0123,Industry update: supply chain,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Irrelevant,42,SIM-R2,True
+synthetic,SYN-0124,New research: energiespeicher and llm,40,Artificial Intelligence|Energy Technology,2,1,0,0,0,1,0,0,0,0,Relevant,53,SIM-R3,True
+synthetic,SYN-0125,New research: automation,45,Industrial Automation,1,0,1,0,0,0,0,0,1,0,Relevant,5,SIM-R2,True
+synthetic,SYN-0126,New research: cad and digitalisierung and batterietechnologie and industry forecast,45,Energy Technology|Engineering Software,3,0,0,0,0,1,1,0,0,1,Relevant,89,SIM-R5,True
+synthetic,SYN-0127,Factory report: windkraftanlage and industry forecast and industrial demand and elektrifizierung,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,1,Relevant,89,SIM-R5,True
+synthetic,SYN-0128,New research: deep learning and industrial demand and ki,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Relevant,45,SIM-R1,True
+synthetic,SYN-0129,Factory report: capital spending and neuronales netz and production line and fertigungsanlage,70,Artificial Intelligence|Manufacturing,4,1,0,0,1,0,0,1,0,1,Relevant,89,SIM-R4,True
+synthetic,SYN-0130,Factory report: energy storage,60,Manufacturing|Energy Technology,2,0,0,0,1,1,0,0,0,0,Irrelevant,56,SIM-R3,True
+synthetic,SYN-0131,Factory report: maschinelles lernen and industry forecast and leittechnik and industrielle software and market strategy,100,Artificial Intelligence|Industrial Automation|Manufacturing|Engineering Software,5,1,1,0,1,0,1,1,1,1,Relevant,95,SIM-R1,True
+synthetic,SYN-0132,Technology outlook: industry forecast and fertigungsanlage and market outlook and manufacturing and autonome roboter and robotik,80,Robotics|Manufacturing,5,0,0,1,1,0,0,0,1,1,Relevant,93,SIM-R4,True
+synthetic,SYN-0133,Technology outlook: automatisiert and battery technology and investment and automation,70,Industrial Automation|Energy Technology,3,0,1,0,0,1,0,0,1,1,Relevant,77,SIM-R5,True
+synthetic,SYN-0134,Investment brief: automatisierung and ingenieursoftware and factory expansion,95,Industrial Automation|Manufacturing|Engineering Software,3,0,1,0,1,0,1,0,1,1,Irrelevant,96,SIM-R4,True
+synthetic,SYN-0135,Company announces: supply chain and market outlook and produktion,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,60,SIM-R1,True
+synthetic,SYN-0136,Technology outlook: wasserstofftechnologie and windenergie,25,Energy Technology,2,0,0,0,0,1,0,0,0,0,Relevant,52,SIM-R3,True
+synthetic,SYN-0137,Investment brief: factory expansion and power grid,60,Manufacturing|Energy Technology,2,0,0,0,1,1,0,0,0,1,Irrelevant,55,SIM-R1,True
+synthetic,SYN-0138,Investment brief: artificial intelligence and capital spending and  ai ,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Irrelevant,90,SIM-R4,True
+synthetic,SYN-0139,Industry update: supply chain and generative ai,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Irrelevant,74,SIM-R2,True
+synthetic,SYN-0140,Investment brief: ki and generative ai,30,Artificial Intelligence,3,1,0,0,0,0,0,0,0,1,Irrelevant,60,SIM-R2,True
+synthetic,SYN-0141,Investment brief: investment and industrielle automatisierung and cobot and robotics and cad,100,Industrial Automation|Robotics|Engineering Software,5,0,1,1,0,0,1,0,1,1,Relevant,95,SIM-R5,True
+synthetic,SYN-0142,Company announces: digitalisation and energy storage and elektrifizierung and control system and industrielle software,90,Industrial Automation|Energy Technology|Engineering Software,6,0,1,0,0,1,1,0,1,0,Relevant,31,SIM-R3,True
+synthetic,SYN-0143,Technology outlook: industrielle automatisierung and industrial demand,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Irrelevant,42,SIM-R5,True
+synthetic,SYN-0144,Technology outlook: kollaborativer roboter and cobot,50,Robotics,3,0,0,1,0,0,0,0,1,0,Irrelevant,53,SIM-R1,True
+synthetic,SYN-0145,Company announces: neuronale netze,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,0,Relevant,62,SIM-R3,True
+synthetic,SYN-0146,Investment brief: capital spending and industrieroboter and fertigungsanlage,70,Robotics|Manufacturing,2,0,0,1,1,0,0,0,1,1,Relevant,71,SIM-R1,True
+synthetic,SYN-0147,Factory report: fertigungsanlage and fertigung,50,Manufacturing,3,0,0,0,1,0,0,0,0,0,Irrelevant,57,SIM-R3,True
+synthetic,SYN-0148,Technology outlook: cobot and industrieroboter and industrial demand,45,Robotics,2,0,0,1,0,0,0,0,1,1,Relevant,72,SIM-R2,True
+synthetic,SYN-0149,Industry update: artificial intelligence,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,0,Relevant,39,SIM-R2,True
+synthetic,SYN-0150,Investment brief: quarterly market report,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Relevant,49,SIM-R2,True
+synthetic,SYN-0151,Industry update: market outlook and factory,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,54,SIM-R1,True
+synthetic,SYN-0152,New research: industrielle automatisierung and automatisiert and smart factory and produktionsanlage,85,Industrial Automation|Manufacturing,6,0,1,0,1,0,0,0,1,0,Irrelevant,51,SIM-R1,True
+synthetic,SYN-0153,Industry update: artificial intelligence and energy storage,40,Artificial Intelligence|Energy Technology,2,1,0,0,0,1,0,0,0,0,Relevant,52,SIM-R2,True
+synthetic,SYN-0154,Company announces: production line and investment and factory,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Irrelevant,24,SIM-R1,True
+synthetic,SYN-0155,Industry update: industrial demand and fertigungsanlage and produktionsanlage and kollaborativer roboter and serviceroboter,80,Robotics|Manufacturing,5,0,0,1,1,0,0,0,1,1,Irrelevant,65,SIM-R5,True
+synthetic,SYN-0156,Investment brief: plc and brennstoffzelle and battery technology and steuerungstechnik,75,Industrial Automation|Energy Technology,4,0,1,0,0,1,0,0,1,1,Skip,,SIM-R1,False
+synthetic,SYN-0157,Technology outlook: batterietechnik and investment and factory expansion,60,Manufacturing|Energy Technology,2,0,0,0,1,1,0,0,0,1,Irrelevant,67,SIM-R4,True
+synthetic,SYN-0158,Investment brief: prozessautomatisierung and produktionslinie and market outlook and digitaler zwilling and industrielle fertigung and kollaborativer roboter,100,Industrial Automation|Robotics|Manufacturing,7,0,1,1,1,0,0,0,1,1,Skip,,SIM-R1,False
+synthetic,SYN-0159,Investment brief: software and produktionsanlage,60,Manufacturing|Engineering Software,2,0,0,0,1,0,1,0,0,1,Relevant,64,SIM-R2,True
+synthetic,SYN-0160,Technology outlook: ingenieursoftware and künstliche intelligenz and ki and industrie-software,50,Artificial Intelligence|Engineering Software,5,1,0,0,0,0,1,0,0,0,Irrelevant,81,SIM-R3,True
+synthetic,SYN-0161,Industry update: prozessautomatisierung and sps and market strategy,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Relevant,67,SIM-R1,True
+synthetic,SYN-0162,Investment brief: digitalisation and simulation,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Relevant,39,SIM-R5,True
+synthetic,SYN-0163,Investment brief: industrieanlage and fertigungsanlage and chatbot,65,Artificial Intelligence|Manufacturing,3,1,0,0,1,0,0,1,0,1,Relevant,96,SIM-R5,True
+synthetic,SYN-0164,Company announces: neuronale netze and llm,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,0,Irrelevant,21,SIM-R1,True
+synthetic,SYN-0165,New research: chatbot and künstliche intelligenz,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,0,Relevant,62,SIM-R3,True
+synthetic,SYN-0166,Technology outlook: wasserstoff and plc and windkraftanlage and supply chain and sps,75,Industrial Automation|Energy Technology,4,0,1,0,0,1,0,0,1,1,Relevant,84,SIM-R3,True
+synthetic,SYN-0167,New research: production line and capital spending,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,66,SIM-R3,True
+synthetic,SYN-0168,Factory report: fertigungsanlage and market outlook and künstliche intelligenz and industrial plant and capital spending,70,Artificial Intelligence|Manufacturing,4,1,0,0,1,0,0,1,0,1,Relevant,88,SIM-R5,True
+synthetic,SYN-0169,Industry update: industrial demand and erneuerbare energie,20,Energy Technology,1,0,0,0,0,1,0,0,0,1,Irrelevant,15,SIM-R1,True
+synthetic,SYN-0170,Technology outlook: wasserstofftechnologie,20,Energy Technology,1,0,0,0,0,1,0,0,0,0,Irrelevant,42,SIM-R1,True
+synthetic,SYN-0171,Factory report: supply chain and industrielle automatisierung,80,Industrial Automation|Manufacturing,3,0,1,0,1,0,0,0,1,1,Relevant,90,SIM-R3,True
+synthetic,SYN-0172,Investment brief: steuerungstechnik and smart factory and supply chain and neuronales netz,100,Artificial Intelligence|Industrial Automation|Manufacturing,4,1,1,0,1,0,0,1,1,1,Irrelevant,86,SIM-R1,True
+synthetic,SYN-0173,Investment brief: autonome roboter and kollaborativer roboter and market strategy,50,Robotics,3,0,0,1,0,0,0,0,1,1,Relevant,87,SIM-R5,True
+synthetic,SYN-0174,Industry update: wind turbine and wasserstofftechnologie,25,Energy Technology,2,0,0,0,0,1,0,0,0,0,Irrelevant,29,SIM-R5,True
+synthetic,SYN-0175,New research: digitalisation and supply chain,20,Engineering Software,1,0,0,0,0,0,1,0,0,1,Irrelevant,47,SIM-R1,True
+synthetic,SYN-0176,Technology outlook: produktionsanlage and chatbot and robot and industrial plant,95,Artificial Intelligence|Robotics|Manufacturing,4,1,0,1,1,0,0,1,1,0,Relevant,88,SIM-R2,True
+synthetic,SYN-0177,Company announces: market outlook and generative ki and factory expansion,65,Artificial Intelligence|Manufacturing,3,1,0,0,1,0,0,1,0,1,Relevant,62,SIM-R3,True
+synthetic,SYN-0178,Technology outlook: industrielle fertigung and factory,50,Manufacturing,3,0,0,0,1,0,0,0,0,0,Relevant,40,SIM-R3,True
+synthetic,SYN-0179,Company announces: industrie 4.0 and market outlook,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Irrelevant,74,SIM-R3,True
+synthetic,SYN-0180,Company announces: serviceroboter and robot and brennstoffzelle and fabrik and produktion and hydrogen,95,Robotics|Manufacturing|Energy Technology,6,0,0,1,1,1,0,0,1,0,Irrelevant,66,SIM-R1,True
+synthetic,SYN-0181,New research: leittechnik and industrial demand and sps,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Relevant,74,SIM-R1,True
+synthetic,SYN-0182,Factory report: chatbot and industrial demand and investment and wind turbine,80,Artificial Intelligence|Manufacturing|Energy Technology,3,1,0,0,1,1,0,1,0,1,Irrelevant,85,SIM-R1,True
+synthetic,SYN-0183,Factory report: produktionsanlage and stromnetz and brennstoffzelle and supply chain,70,Manufacturing|Energy Technology,4,0,0,0,1,1,0,0,0,1,Relevant,66,SIM-R3,True
+synthetic,SYN-0184,Industry update: industrie 4.0 and speicherprogrammierbare steuerung,50,Industrial Automation,2,0,1,0,0,0,0,0,1,0,Irrelevant,23,SIM-R3,True
+synthetic,SYN-0185,Industry update: maschinelles lernen and generative ai and industrial demand,30,Artificial Intelligence,3,1,0,0,0,0,0,0,0,1,Relevant,52,SIM-R5,True
+synthetic,SYN-0186,New research: fabrik and prozessautomatisierung and automatisiert and capital spending and fertigungsanlage,85,Industrial Automation|Manufacturing,4,0,1,0,1,0,0,0,1,1,Irrelevant,88,SIM-R3,True
+synthetic,SYN-0187,Investment brief: control system and plc and industrial demand,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Irrelevant,77,SIM-R4,True
+synthetic,SYN-0188,Industry update: hydrogen and supply chain and brennstoffzelle,25,Energy Technology,2,0,0,0,0,1,0,0,0,1,Relevant,36,SIM-R1,True
+synthetic,SYN-0189,Factory report: industrial demand and fabrik,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Relevant,65,SIM-R4,True
+synthetic,SYN-0190,Industry update: industry forecast and automatisierung,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Irrelevant,57,SIM-R5,True
+synthetic,SYN-0191,Company announces: industrial demand and industrielle fertigung and industrielle produktion,55,Manufacturing,4,0,0,0,1,0,0,0,0,1,Irrelevant,24,SIM-R3,True
+synthetic,SYN-0192,Investment brief: fabrik and investment and supply chain,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,74,SIM-R5,True
+synthetic,SYN-0193,Company announces: robot and serviceroboter and industry forecast,45,Robotics,2,0,0,1,0,0,0,0,1,1,Irrelevant,31,SIM-R2,True
+synthetic,SYN-0194,Investment brief: control system and production line and market outlook and industrial automation and factory expansion,85,Industrial Automation|Manufacturing,5,0,1,0,1,0,0,0,1,1,Irrelevant,85,SIM-R3,True
+synthetic,SYN-0195,Factory report: prozessautomatisierung and market strategy and automatisierung,80,Industrial Automation|Manufacturing,3,0,1,0,1,0,0,0,1,1,Relevant,93,SIM-R5,True
+synthetic,SYN-0196,Company announces: capital spending and ki and investment,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,1,Relevant,82,SIM-R3,True
+synthetic,SYN-0197,Technology outlook: hydrogen and llm and wind turbine,45,Artificial Intelligence|Energy Technology,3,1,0,0,0,1,0,0,0,0,Relevant,82,SIM-R4,True
+synthetic,SYN-0198,Company announces: quarterly market report,0,Unclassified,0,0,0,0,0,0,0,0,0,0,Irrelevant,3,SIM-R3,True
+synthetic,SYN-0199,Technology outlook: roboter,40,Robotics,1,0,0,1,0,0,0,0,1,0,Relevant,85,SIM-R5,True
+synthetic,SYN-0200,Company announces: supply chain and llm,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,1,Irrelevant,81,SIM-R4,True
+synthetic,SYN-0201,Factory report: supply chain,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,82,SIM-R5,True
+synthetic,SYN-0202,Investment brief: capital spending and industry forecast and maschinelles lernen and ingenieursoftware and konstruktionssoftware,45,Artificial Intelligence|Engineering Software,3,1,0,0,0,0,1,0,0,1,Irrelevant,44,SIM-R1,True
+synthetic,SYN-0203,Company announces: renewable energy and erneuerbare energie,25,Energy Technology,2,0,0,0,0,1,0,0,0,0,Irrelevant,31,SIM-R1,True
+synthetic,SYN-0204,Technology outlook: fertigung and produktion and konstruktionssoftware and market outlook,65,Manufacturing|Engineering Software,3,0,0,0,1,0,1,0,0,1,Relevant,74,SIM-R4,True
+synthetic,SYN-0205,Technology outlook: industrial plant,40,Manufacturing,1,0,0,0,1,0,0,0,0,0,Irrelevant,13,SIM-R5,True
+synthetic,SYN-0206,Company announces: investment and fertigungsautomatisierung and scada,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Skip,,SIM-R4,False
+synthetic,SYN-0207,Investment brief: market strategy and industry forecast and artificial intelligence and industrielle automatisierung,70,Artificial Intelligence|Industrial Automation,3,1,1,0,0,0,0,1,1,1,Relevant,70,SIM-R1,True
+synthetic,SYN-0208,Technology outlook: digitale konstruktion and industrie 4.0 and plc,70,Industrial Automation|Engineering Software,3,0,1,0,0,0,1,0,1,0,Relevant,18,SIM-R2,True
+synthetic,SYN-0209,Investment brief: industrieanlage and produktion,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Skip,,SIM-R3,False
+synthetic,SYN-0210,Investment brief: robotics and maschinelles lernen,60,Artificial Intelligence|Robotics,2,1,0,1,0,0,0,1,1,1,Irrelevant,94,SIM-R4,True
+synthetic,SYN-0211,Investment brief: fabrik and market strategy,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,43,SIM-R2,True
+synthetic,SYN-0212,New research: elektrifizierung,20,Energy Technology,1,0,0,0,0,1,0,0,0,0,Irrelevant,52,SIM-R5,True
+synthetic,SYN-0213,New research: production line and factory expansion and kollaborativer roboter and robotics and industrielle produktion,80,Robotics|Manufacturing,7,0,0,1,1,0,0,0,1,1,Relevant,97,SIM-R4,True
+synthetic,SYN-0214,Factory report: autonomous system and industrial plant and hydrogen and solarenergie,95,Robotics|Manufacturing|Energy Technology,5,0,0,1,1,1,0,0,1,0,Relevant,69,SIM-R5,True
+synthetic,SYN-0215,New research: industrial demand and industrieanlage and fabrik and künstliche intelligenz,65,Artificial Intelligence|Manufacturing,3,1,0,0,1,0,0,1,0,1,Relevant,91,SIM-R5,True
+synthetic,SYN-0216,Industry update: market outlook and solar power,20,Energy Technology,1,0,0,0,0,1,0,0,0,1,Irrelevant,65,SIM-R5,True
+synthetic,SYN-0217,Technology outlook: prozessautomatisierung and digitale konstruktion and scada and industrielle software and market outlook,75,Industrial Automation|Engineering Software,5,0,1,0,0,0,1,0,1,1,Skip,,SIM-R3,False
+synthetic,SYN-0218,Investment brief: market outlook and erneuerbare energie and automation,65,Industrial Automation|Energy Technology,2,0,1,0,0,1,0,0,1,1,Irrelevant,76,SIM-R1,True
+synthetic,SYN-0219,Investment brief: elektrotechnik and  ai  and power grid and künstliche intelligenz,50,Artificial Intelligence|Energy Technology,4,1,0,0,0,1,0,0,0,1,Irrelevant,63,SIM-R3,True
+synthetic,SYN-0220,Investment brief: capital spending and llm,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,1,Irrelevant,82,SIM-R5,True
+synthetic,SYN-0221,Company announces: elektrotechnik and robot and batterietechnologie,65,Robotics|Energy Technology,3,0,0,1,0,1,0,0,1,0,Irrelevant,87,SIM-R4,True
+synthetic,SYN-0222,Company announces: fertigung and industrie-software and batterietechnik and erneuerbare energie and factory,85,Manufacturing|Energy Technology|Engineering Software,6,0,0,0,1,1,1,0,0,0,Relevant,35,SIM-R1,True
+synthetic,SYN-0223,Factory report: speicherprogrammierbare steuerung and elektrotechnik and control system,100,Industrial Automation|Manufacturing|Energy Technology,4,0,1,0,1,1,0,0,1,0,Irrelevant,74,SIM-R2,True
+synthetic,SYN-0224,Factory report: capital spending,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,72,SIM-R5,True
+synthetic,SYN-0225,Factory report: solarenergie and market outlook and supply chain,60,Manufacturing|Energy Technology,2,0,0,0,1,1,0,0,0,1,Irrelevant,81,SIM-R5,True
+synthetic,SYN-0226,New research: smart factory and market outlook and fertigung,50,Manufacturing,3,0,0,0,1,0,0,0,0,1,Relevant,78,SIM-R4,True
+synthetic,SYN-0227,Company announces: factory expansion and industrial demand,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,35,SIM-R1,True
+synthetic,SYN-0228,New research: robotik,40,Robotics,1,0,0,1,0,0,0,0,1,0,Irrelevant,42,SIM-R4,True
+synthetic,SYN-0229,Investment brief: digitalisierung and investment and software,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Relevant,71,SIM-R5,True
+synthetic,SYN-0230,Investment brief: market strategy,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Irrelevant,55,SIM-R2,True
+synthetic,SYN-0231,Technology outlook: plc and industrie 4.0 and  ai ,70,Artificial Intelligence|Industrial Automation,3,1,1,0,0,0,0,1,1,0,Relevant,61,SIM-R1,True
+synthetic,SYN-0232,Technology outlook: fertigungsautomatisierung and industrie 4.0 and robot and serviceroboter and neuronales netz and industrial demand,100,Artificial Intelligence|Industrial Automation|Robotics,5,1,1,1,0,0,0,1,1,1,Relevant,95,SIM-R1,True
+synthetic,SYN-0233,Company announces: künstliche intelligenz and steuerungstechnik and capital spending,65,Artificial Intelligence|Industrial Automation,2,1,1,0,0,0,0,1,1,1,Relevant,85,SIM-R3,True
+synthetic,SYN-0234,Company announces: industrial software and simulation,30,Engineering Software,3,0,0,0,0,0,1,0,0,0,Irrelevant,32,SIM-R1,True
+synthetic,SYN-0235,Company announces: renewable energy and wind turbine and production line and fertigungsanlage,70,Manufacturing|Energy Technology,4,0,0,0,1,1,0,0,0,0,Relevant,85,SIM-R5,True
+synthetic,SYN-0236,Industry update: engineering software and scada and supply chain and automatisiert,75,Industrial Automation|Engineering Software,4,0,1,0,0,0,1,0,1,1,Relevant,77,SIM-R3,True
+synthetic,SYN-0237,Investment brief: stromnetz and market outlook and elektrifizierung,25,Energy Technology,2,0,0,0,0,1,0,0,0,1,Irrelevant,61,SIM-R3,True
+synthetic,SYN-0238,Industry update: industrial software and ingenieursoftware,30,Engineering Software,3,0,0,0,0,0,1,0,0,0,Irrelevant,53,SIM-R3,True
+synthetic,SYN-0239,Factory report: cad and industrielle software and investment,70,Manufacturing|Engineering Software,4,0,0,0,1,0,1,0,0,1,Irrelevant,90,SIM-R5,True
+synthetic,SYN-0240,Company announces: scada,45,Industrial Automation,1,0,1,0,0,0,0,0,1,0,Irrelevant,66,SIM-R2,True
+synthetic,SYN-0241,Technology outlook: industrielle fertigung and industrieanlage and kollaborativer roboter and industrieroboter,80,Robotics|Manufacturing,6,0,0,1,1,0,0,0,1,0,Relevant,53,SIM-R4,True
+synthetic,SYN-0242,Industry update: battery technology and stromnetz,25,Energy Technology,2,0,0,0,0,1,0,0,0,0,Irrelevant,56,SIM-R5,True
+synthetic,SYN-0243,Factory report: ki and digitale konstruktion and industrie-software,85,Artificial Intelligence|Manufacturing|Engineering Software,5,1,0,0,1,0,1,1,0,0,Relevant,93,SIM-R5,True
+synthetic,SYN-0244,Company announces: investment and autonome roboter and robot,50,Robotics,3,0,0,1,0,0,0,0,1,1,Relevant,58,SIM-R5,True
+synthetic,SYN-0245,Technology outlook: cad and factory expansion and market outlook,60,Manufacturing|Engineering Software,2,0,0,0,1,0,1,0,0,1,Relevant,81,SIM-R3,True
+synthetic,SYN-0246,Company announces: erneuerbare energie,20,Energy Technology,1,0,0,0,0,1,0,0,0,0,Relevant,24,SIM-R1,True
+synthetic,SYN-0247,New research: llm and scada and simulation,85,Artificial Intelligence|Industrial Automation|Engineering Software,3,1,1,0,0,0,1,1,1,0,Irrelevant,84,SIM-R1,True
+synthetic,SYN-0248,Factory report: automatisierung and smart factory and investment and produktionslinie and autonomes system and speicherprogrammierbare steuerung and industry forecast,100,Industrial Automation|Robotics|Manufacturing,6,0,1,1,1,0,0,0,1,1,Relevant,88,SIM-R1,True
+synthetic,SYN-0249,Company announces: windenergie and erneuerbare energie and factory expansion,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,1,Relevant,79,SIM-R4,True
+synthetic,SYN-0250,Company announces: generative ki and ki,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,0,Irrelevant,25,SIM-R3,True
+synthetic,SYN-0251,Investment brief: industrial demand and industry forecast,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Relevant,52,SIM-R4,True
+synthetic,SYN-0252,Factory report: industrielle fertigung and fertigung and market strategy and machine learning and supply chain and speicherprogrammierbare steuerung and generative ki,100,Artificial Intelligence|Industrial Automation|Manufacturing,7,1,1,0,1,0,0,1,1,1,Relevant,88,SIM-R2,True
+synthetic,SYN-0253,Investment brief: regional production outlook,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Irrelevant,42,SIM-R4,True
+synthetic,SYN-0254,Investment brief: industrielle software and power grid,45,Energy Technology|Engineering Software,3,0,0,0,0,1,1,0,0,1,Irrelevant,87,SIM-R5,True
+synthetic,SYN-0255,Factory report: robotics and digitalisation and neuronales netz and generative ki,100,Artificial Intelligence|Robotics|Manufacturing|Engineering Software,6,1,0,1,1,0,1,1,1,0,Relevant,43,SIM-R1,True
+synthetic,SYN-0256,New research: engineering software and software and fertigung,65,Manufacturing|Engineering Software,3,0,0,0,1,0,1,0,0,0,Relevant,73,SIM-R5,True
+synthetic,SYN-0257,Factory report: capital spending and digital engineering and software,65,Manufacturing|Engineering Software,3,0,0,0,1,0,1,0,0,1,Irrelevant,96,SIM-R4,True
+synthetic,SYN-0258,New research: market outlook and produktionslinie and industrieroboter and kollaborativer roboter,80,Robotics|Manufacturing,4,0,0,1,1,0,0,0,1,1,Relevant,68,SIM-R3,True
+synthetic,SYN-0259,Industry update: robot and cobot,45,Robotics,2,0,0,1,0,0,0,0,1,0,Irrelevant,39,SIM-R1,True
+synthetic,SYN-0260,Company announces: roboter and market strategy,40,Robotics,1,0,0,1,0,0,0,0,1,1,Relevant,55,SIM-R3,True
+synthetic,SYN-0261,New research: fertigungsanlage,40,Manufacturing,1,0,0,0,1,0,0,0,0,0,Irrelevant,33,SIM-R3,True
+synthetic,SYN-0262,Industry update: industrial demand and künstliche intelligenz and autonomous system and hydrogen and batterietechnologie,85,Artificial Intelligence|Robotics|Energy Technology,4,1,0,1,0,1,0,1,1,1,Relevant,89,SIM-R3,True
+synthetic,SYN-0263,Factory report: investment and hydrogen and energiespeicher and capital spending and industrielle fertigung,70,Manufacturing|Energy Technology,5,0,0,0,1,1,0,0,0,1,Irrelevant,83,SIM-R4,True
+synthetic,SYN-0264,Investment brief: wind turbine and supply chain and fertigung,60,Manufacturing|Energy Technology,2,0,0,0,1,1,0,0,0,1,Relevant,56,SIM-R2,True
+synthetic,SYN-0265,New research: market strategy and produktion and energy storage and wasserstoff and digital engineering,85,Manufacturing|Energy Technology|Engineering Software,4,0,0,0,1,1,1,0,0,1,Relevant,82,SIM-R4,True
+synthetic,SYN-0266,New research: investment and robotics and serviceroboter,45,Robotics,2,0,0,1,0,0,0,0,1,1,Irrelevant,72,SIM-R1,True
+synthetic,SYN-0267,Technology outlook: digitaler zwilling and autonome roboter and plc and industry forecast and stromnetz,100,Industrial Automation|Robotics|Energy Technology,5,0,1,1,0,1,0,0,1,1,Relevant,97,SIM-R4,True
+synthetic,SYN-0268,Technology outlook: industrie-software and software,25,Engineering Software,2,0,0,0,0,0,1,0,0,0,Irrelevant,13,SIM-R5,True
+synthetic,SYN-0269,Factory report: generative ki and industrieanlage and fertigung,70,Artificial Intelligence|Manufacturing,5,1,0,0,1,0,0,1,0,0,Irrelevant,75,SIM-R3,True
+synthetic,SYN-0270,Investment brief: autonome roboter and industry forecast and cobot,50,Robotics,3,0,0,1,0,0,0,0,1,1,Irrelevant,85,SIM-R2,True
+synthetic,SYN-0271,Company announces: capital spending and hydrogen and elektrotechnik,25,Energy Technology,2,0,0,0,0,1,0,0,0,1,Relevant,26,SIM-R3,True
+synthetic,SYN-0272,Industry update: industrial demand and industrielle fertigung and digital engineering and industrielle produktion and autonome roboter,95,Robotics|Manufacturing|Engineering Software,7,0,0,1,1,0,1,0,1,1,Relevant,97,SIM-R3,True
+synthetic,SYN-0273,Industry update: batterietechnologie and solarenergie and autonomous system and industrial automation and industrieroboter,100,Industrial Automation|Robotics|Energy Technology,6,0,1,1,0,1,0,0,1,0,Irrelevant,80,SIM-R4,True
+synthetic,SYN-0274,Industry update: digital engineering and serviceroboter and industrial demand and cobot,65,Robotics|Engineering Software,3,0,0,1,0,0,1,0,1,1,Skip,,SIM-R4,False
+synthetic,SYN-0275,Industry update: generative ai and hydrogen,45,Artificial Intelligence|Energy Technology,3,1,0,0,0,1,0,0,0,0,Irrelevant,22,SIM-R1,True
+synthetic,SYN-0276,Investment brief: factory expansion and erneuerbare energie and wasserstofftechnologie,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,1,Relevant,68,SIM-R5,True
+synthetic,SYN-0277,Industry update: investment and capital spending,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Relevant,42,SIM-R5,True
+synthetic,SYN-0278,Company announces: investment and robotics,40,Robotics,1,0,0,1,0,0,0,0,1,1,Irrelevant,79,SIM-R5,True
+synthetic,SYN-0279,New research: generative ki and industrial demand,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Irrelevant,74,SIM-R2,True
+synthetic,SYN-0280,Industry update: capital spending and energy storage and windkraftanlage,25,Energy Technology,2,0,0,0,0,1,0,0,0,1,Irrelevant,77,SIM-R2,True
+synthetic,SYN-0281,Company announces: solarenergie and erneuerbare energie,25,Energy Technology,2,0,0,0,0,1,0,0,0,0,Irrelevant,47,SIM-R1,True
+synthetic,SYN-0282,Technology outlook: industrial demand and battery technology and erneuerbare energien,30,Energy Technology,3,0,0,0,0,1,0,0,0,1,Irrelevant,40,SIM-R3,True
+synthetic,SYN-0283,Investment brief: autonomes system and roboter,45,Robotics,2,0,0,1,0,0,0,0,1,1,Irrelevant,86,SIM-R2,True
+synthetic,SYN-0284,Company announces: erneuerbare energien and batterietechnik,30,Energy Technology,3,0,0,0,0,1,0,0,0,0,Irrelevant,72,SIM-R5,True
+synthetic,SYN-0285,New research: supply chain and industrie-software and industrial automation and fertigungsanlage,100,Industrial Automation|Manufacturing|Engineering Software,5,0,1,0,1,0,1,0,1,1,Relevant,87,SIM-R4,True
+synthetic,SYN-0286,Company announces: produktionsanlage and market outlook and industry forecast and generative ki and fertigung,70,Artificial Intelligence|Manufacturing,4,1,0,0,1,0,0,1,0,1,Relevant,77,SIM-R5,True
+synthetic,SYN-0287,Investment brief: prozessautomatisierung and industrial demand and robotik and industrieroboter,80,Industrial Automation|Robotics,3,0,1,1,0,0,0,0,1,1,Relevant,94,SIM-R4,True
+synthetic,SYN-0288,New research: leittechnik and kollaborativer roboter and market strategy and autonomous system,85,Industrial Automation|Robotics,4,0,1,1,0,0,0,0,1,1,Irrelevant,89,SIM-R4,True
+synthetic,SYN-0289,Investment brief: investment,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Relevant,36,SIM-R4,True
+synthetic,SYN-0290,Investment brief: industrial demand and smart factory and erneuerbare energie and fabrik and solarenergie,70,Manufacturing|Energy Technology,5,0,0,0,1,1,0,0,0,1,Relevant,65,SIM-R2,True
+synthetic,SYN-0291,Technology outlook: simulation and market outlook,20,Engineering Software,1,0,0,0,0,0,1,0,0,1,Irrelevant,63,SIM-R4,True
+synthetic,SYN-0292,Technology outlook: battery technology and industrial internet and industrial software and market outlook and elektrotechnik and cobot,85,Robotics|Energy Technology|Engineering Software,6,0,0,1,0,1,1,0,1,1,Irrelevant,62,SIM-R1,True
+synthetic,SYN-0293,Industry update: capital spending and kollaborativer roboter and autonomous system,50,Robotics,3,0,0,1,0,0,0,0,1,1,Relevant,84,SIM-R3,True
+synthetic,SYN-0294,Technology outlook: capital spending and artificial intelligence,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,1,Irrelevant,56,SIM-R3,True
+synthetic,SYN-0295,New research: industry forecast and industrie-software,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Relevant,68,SIM-R1,True
+synthetic,SYN-0296,Factory report: digitale konstruktion and market strategy,60,Manufacturing|Engineering Software,2,0,0,0,1,0,1,0,0,1,Irrelevant,54,SIM-R2,True
+synthetic,SYN-0297,Company announces: windkraftanlage and industrieanlage and capital spending and chatbot,80,Artificial Intelligence|Manufacturing|Energy Technology,3,1,0,0,1,1,0,1,0,1,Relevant,79,SIM-R2,True
+synthetic,SYN-0298,Company announces: cad,20,Engineering Software,1,0,0,0,0,0,1,0,0,0,Skip,,SIM-R1,False
+synthetic,SYN-0299,Company announces: capital spending,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Irrelevant,78,SIM-R2,True
+synthetic,SYN-0300,Company announces: industrial automation,50,Industrial Automation,2,0,1,0,0,0,0,0,1,0,Relevant,67,SIM-R1,True
+synthetic,SYN-0301,Technology outlook: kollaborativer roboter and elektrotechnik and elektrifizierung,70,Robotics|Energy Technology,4,0,0,1,0,1,0,0,1,0,Relevant,48,SIM-R5,True
+synthetic,SYN-0302,Investment brief: market strategy and factory expansion and autonomes system and industrieroboter,75,Robotics|Manufacturing,3,0,0,1,1,0,0,0,1,1,Relevant,61,SIM-R4,True
+synthetic,SYN-0303,Company announces: generative ai and deep learning and supply chain,30,Artificial Intelligence,3,1,0,0,0,0,0,0,0,1,Relevant,64,SIM-R1,True
+synthetic,SYN-0304,New research: industrie 4.0 and industrielle produktion,80,Industrial Automation|Manufacturing,3,0,1,0,1,0,0,0,1,0,Irrelevant,24,SIM-R2,True
+synthetic,SYN-0305,Industry update: industry forecast and industrielle software and software and industrielle produktion and market strategy,70,Manufacturing|Engineering Software,4,0,0,0,1,0,1,0,0,1,Relevant,84,SIM-R5,True
+synthetic,SYN-0306,New research: capital spending and industrielle software and market outlook and software,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Irrelevant,61,SIM-R3,True
+synthetic,SYN-0307,Factory report: artificial intelligence and investment and renewable energy,80,Artificial Intelligence|Manufacturing|Energy Technology,3,1,0,0,1,1,0,1,0,1,Relevant,51,SIM-R2,True
+synthetic,SYN-0308,Industry update: autonome roboter and capital spending,45,Robotics,2,0,0,1,0,0,0,0,1,1,Irrelevant,80,SIM-R3,True
+synthetic,SYN-0309,Industry update: market outlook and industrial plant and manufacturing,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Skip,,SIM-R5,False
+synthetic,SYN-0310,Investment brief: autonomes system and software,60,Robotics|Engineering Software,2,0,0,1,0,0,1,0,1,1,Irrelevant,73,SIM-R5,True
+synthetic,SYN-0311,Investment brief: automation,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Irrelevant,72,SIM-R3,True
+synthetic,SYN-0312,Factory report: digital twin and market strategy and industrielle software,100,Industrial Automation|Manufacturing|Engineering Software,4,0,1,0,1,0,1,0,1,1,Irrelevant,67,SIM-R3,True
+synthetic,SYN-0313,Industry update: industrie 4.0 and produktionsanlage and industrial demand and control system and autonomous system and kollaborative roboter,100,Industrial Automation|Robotics|Manufacturing,6,0,1,1,1,0,0,0,1,1,Relevant,66,SIM-R1,True
+synthetic,SYN-0314,New research: production line and industrial plant,45,Manufacturing,2,0,0,0,1,0,0,0,0,0,Irrelevant,66,SIM-R5,True
+synthetic,SYN-0315,New research: digitalisierung and factory expansion,60,Manufacturing|Engineering Software,2,0,0,0,1,0,1,0,0,1,Irrelevant,45,SIM-R2,True
+synthetic,SYN-0316,New research: robot and autonomes system,45,Robotics,2,0,0,1,0,0,0,0,1,0,Relevant,68,SIM-R5,True
+synthetic,SYN-0317,Company announces: market strategy and machine learning and deep learning and supply chain,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Irrelevant,80,SIM-R4,True
+synthetic,SYN-0318,New research: steuerungstechnik and capital spending,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Relevant,49,SIM-R1,True
+synthetic,SYN-0319,Industry update: business expansion plans,0,Unclassified,0,0,0,0,0,0,0,0,0,0,Relevant,24,SIM-R2,True
+synthetic,SYN-0320,Company announces: produktionslinie and market strategy and factory,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Relevant,54,SIM-R4,True
+synthetic,SYN-0321,Company announces: energiespeicher,20,Energy Technology,1,0,0,0,0,1,0,0,0,0,Relevant,30,SIM-R3,True
+synthetic,SYN-0322,Industry update: simulation and cad and supply chain,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Irrelevant,83,SIM-R4,True
+synthetic,SYN-0323,Technology outlook: robotik and supply chain and serviceroboter,45,Robotics,2,0,0,1,0,0,0,0,1,1,Relevant,54,SIM-R4,True
+synthetic,SYN-0324,Investment brief: market outlook and market strategy and robotik and batterietechnologie,60,Robotics|Energy Technology,2,0,0,1,0,1,0,0,1,1,Relevant,48,SIM-R4,True
+synthetic,SYN-0325,Factory report:  ai  and produktionsanlage and deep learning,70,Artificial Intelligence|Manufacturing,4,1,0,0,1,0,0,1,0,0,Relevant,84,SIM-R2,True
+synthetic,SYN-0326,Industry update: industry forecast and digitale konstruktion,20,Engineering Software,1,0,0,0,0,0,1,0,0,1,Relevant,78,SIM-R4,True
+synthetic,SYN-0327,Factory report: market outlook,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,79,SIM-R5,True
+synthetic,SYN-0328,Factory report: robot and erneuerbare energien and autonome roboter and industrial demand and stromnetz,95,Robotics|Manufacturing|Energy Technology,7,0,0,1,1,1,0,0,1,1,Irrelevant,96,SIM-R4,True
+synthetic,SYN-0329,Company announces: engineering software,25,Engineering Software,2,0,0,0,0,0,1,0,0,0,Irrelevant,73,SIM-R3,True
+synthetic,SYN-0330,Industry update: fabrik and fertigungsautomatisierung and neuronale netze and investment and deep learning and produktion,100,Artificial Intelligence|Industrial Automation|Manufacturing,5,1,1,0,1,0,0,1,1,1,Relevant,95,SIM-R3,True
+synthetic,SYN-0331,Company announces: battery technology and hydrogen,25,Energy Technology,2,0,0,0,0,1,0,0,0,0,Relevant,10,SIM-R2,True
+synthetic,SYN-0332,Factory report: industrielle fertigung and produktion and capital spending,55,Manufacturing,4,0,0,0,1,0,0,0,0,1,Relevant,56,SIM-R1,True
+synthetic,SYN-0333,Company announces: künstliche intelligenz,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,0,Relevant,56,SIM-R5,True
+synthetic,SYN-0334,New research: wind turbine,20,Energy Technology,1,0,0,0,0,1,0,0,0,0,Irrelevant,32,SIM-R4,True
+synthetic,SYN-0335,Industry update: konstruktionssoftware and digitalisierung and market outlook,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Relevant,45,SIM-R2,True
+synthetic,SYN-0336,Industry update: künstliche intelligenz,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,0,Relevant,45,SIM-R5,True
+synthetic,SYN-0337,Technology outlook: fertigungsanlage and autonomes system and industrie-software and digitalisierung and robot,95,Robotics|Manufacturing|Engineering Software,6,0,0,1,1,0,1,0,1,0,Irrelevant,85,SIM-R5,True
+synthetic,SYN-0338,Company announces: digital twin and supply chain and generative ki and industry forecast and industrie 4.0,75,Artificial Intelligence|Industrial Automation,4,1,1,0,0,0,0,1,1,1,Relevant,87,SIM-R1,True
+synthetic,SYN-0339,Technology outlook: plc and robotik and automatisierung,80,Industrial Automation|Robotics,3,0,1,1,0,0,0,0,1,0,Irrelevant,75,SIM-R5,True
+synthetic,SYN-0340,Technology outlook: supply chain and kollaborativer roboter and kollaborative roboter,50,Robotics,3,0,0,1,0,0,0,0,1,1,Irrelevant,76,SIM-R2,True
+synthetic,SYN-0341,Investment brief: fertigung and fabrik,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Relevant,49,SIM-R1,True
+synthetic,SYN-0342,Company announces: production line and industrieanlage and market strategy and batterietechnik,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,1,Irrelevant,86,SIM-R4,True
+synthetic,SYN-0343,Factory report: serviceroboter,70,Robotics|Manufacturing,2,0,0,1,1,0,0,0,1,0,Irrelevant,84,SIM-R2,True
+synthetic,SYN-0344,Industry update: factory and künstliche intelligenz and fabrik and capital spending and generative ki,70,Artificial Intelligence|Manufacturing,5,1,0,0,1,0,0,1,0,1,Relevant,94,SIM-R3,True
+synthetic,SYN-0345,Company announces: produktion and industrielle produktion,45,Manufacturing,2,0,0,0,1,0,0,0,0,0,Skip,,SIM-R2,False
+synthetic,SYN-0346,Investment brief: künstliche intelligenz and serviceroboter and generative ai,70,Artificial Intelligence|Robotics,4,1,0,1,0,0,0,1,1,1,Relevant,75,SIM-R1,True
+synthetic,SYN-0347,Investment brief: supply chain and brennstoffzelle and roboter and cad and battery technology and capital spending,85,Robotics|Energy Technology|Engineering Software,4,0,0,1,0,1,1,0,1,1,Relevant,85,SIM-R4,True
+synthetic,SYN-0348,Investment brief: industrie-software,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Irrelevant,59,SIM-R4,True
+synthetic,SYN-0349,Investment brief: digitale konstruktion and industrielle software,30,Engineering Software,3,0,0,0,0,0,1,0,0,1,Irrelevant,57,SIM-R3,True
+synthetic,SYN-0350,Factory report: capital spending and brennstoffzelle and stromnetz,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,1,Relevant,52,SIM-R4,True
+synthetic,SYN-0351,Factory report: wind turbine and machine learning and neuronales netz and battery technology,85,Artificial Intelligence|Manufacturing|Energy Technology,5,1,0,0,1,1,0,1,0,0,Relevant,67,SIM-R3,True
+synthetic,SYN-0352,New research: steuerungstechnik and industrie 4.0 and serviceroboter,80,Industrial Automation|Robotics,3,0,1,1,0,0,0,0,1,0,Relevant,66,SIM-R5,True
+synthetic,SYN-0353,Company announces: manufacturing and ki and industrielle fertigung,70,Artificial Intelligence|Manufacturing,4,1,0,0,1,0,0,1,0,0,Irrelevant,49,SIM-R1,True
+synthetic,SYN-0354,Company announces: energiespeicher and batterietechnologie and sps and investment and autonome roboter,100,Industrial Automation|Robotics|Energy Technology,5,0,1,1,0,1,0,0,1,1,Irrelevant,93,SIM-R3,True
+synthetic,SYN-0355,Company announces: automatisiert and market strategy and market outlook,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Relevant,56,SIM-R2,True
+synthetic,SYN-0356,Investment brief: digitalisation and serviceroboter and industrieroboter and market outlook and brennstoffzelle,85,Robotics|Energy Technology|Engineering Software,4,0,0,1,0,1,1,0,1,1,Relevant,84,SIM-R5,True
+synthetic,SYN-0357,Investment brief: industrielle automatisierung and prozessautomatisierung and market strategy,55,Industrial Automation,3,0,1,0,0,0,0,0,1,1,Relevant,75,SIM-R4,True
+synthetic,SYN-0358,Industry update: industrial software and engineering software,30,Engineering Software,3,0,0,0,0,0,1,0,0,0,Irrelevant,34,SIM-R3,True
+synthetic,SYN-0359,Technology outlook: konstruktionssoftware and market strategy and hydrogen and windenergie and engineering software and factory expansion,85,Manufacturing|Energy Technology|Engineering Software,6,0,0,0,1,1,1,0,0,1,Irrelevant,60,SIM-R1,True
+synthetic,SYN-0360,Company announces: industry forecast and fertigung and investment,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,52,SIM-R4,True
+synthetic,SYN-0361,New research: kollaborative roboter and robot and market outlook and industrial automation,85,Industrial Automation|Robotics,5,0,1,1,0,0,0,0,1,1,Irrelevant,55,SIM-R3,True
+synthetic,SYN-0362,Company announces: fabrik and industrielle software and industrial internet,70,Manufacturing|Engineering Software,4,0,0,0,1,0,1,0,0,0,Irrelevant,69,SIM-R2,True
+synthetic,SYN-0363,Technology outlook: konstruktionssoftware and industrie-software,30,Engineering Software,3,0,0,0,0,0,1,0,0,0,Relevant,59,SIM-R1,True
+synthetic,SYN-0364,Industry update: business expansion plans,0,Unclassified,0,0,0,0,0,0,0,0,0,0,Irrelevant,12,SIM-R1,True
+synthetic,SYN-0365,New research: solar power and deep learning,40,Artificial Intelligence|Energy Technology,2,1,0,0,0,1,0,0,0,0,Relevant,13,SIM-R4,True
+synthetic,SYN-0366,Technology outlook: industrieanlage and künstliche intelligenz and produktion and generative ai,70,Artificial Intelligence|Manufacturing,5,1,0,0,1,0,0,1,0,0,Relevant,59,SIM-R3,True
+synthetic,SYN-0367,Industry update: wind turbine and batterietechnologie and industrial demand,25,Energy Technology,2,0,0,0,0,1,0,0,0,1,Relevant,30,SIM-R2,True
+synthetic,SYN-0368,Company announces: manufacturing,40,Manufacturing,1,0,0,0,1,0,0,0,0,0,Irrelevant,28,SIM-R3,True
+synthetic,SYN-0369,Industry update: capital spending and market outlook,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Relevant,69,SIM-R3,True
+synthetic,SYN-0370,Investment brief: serviceroboter and factory expansion and cobot,75,Robotics|Manufacturing,3,0,0,1,1,0,0,0,1,1,Relevant,78,SIM-R4,True
+synthetic,SYN-0371,Investment brief: software and cad and power grid and factory expansion,85,Manufacturing|Energy Technology|Engineering Software,4,0,0,0,1,1,1,0,0,1,Irrelevant,55,SIM-R3,True
+synthetic,SYN-0372,Industry update: digitale konstruktion and simulation,25,Engineering Software,2,0,0,0,0,0,1,0,0,0,Irrelevant,48,SIM-R5,True
+synthetic,SYN-0373,Industry update: ki and market strategy and cobot,60,Artificial Intelligence|Robotics,2,1,0,1,0,0,0,1,1,1,Relevant,73,SIM-R5,True
+synthetic,SYN-0374,Factory report: industrielle automatisierung,80,Industrial Automation|Manufacturing,3,0,1,0,1,0,0,0,1,0,Irrelevant,48,SIM-R3,True
+synthetic,SYN-0375,Factory report: künstliche intelligenz,60,Artificial Intelligence|Manufacturing,2,1,0,0,1,0,0,1,0,0,Relevant,83,SIM-R5,True
+synthetic,SYN-0376,Technology outlook: generative ai and automatisiert and autonome roboter and serviceroboter,100,Artificial Intelligence|Industrial Automation|Robotics,6,1,1,1,0,0,0,1,1,0,Relevant,96,SIM-R1,True
+synthetic,SYN-0377,Company announces: robotik and kollaborative roboter,50,Robotics,3,0,0,1,0,0,0,0,1,0,Irrelevant,32,SIM-R1,True
+synthetic,SYN-0378,Investment brief: wasserstofftechnologie and smart factory and windkraftanlage,70,Manufacturing|Energy Technology,4,0,0,0,1,1,0,0,0,1,Relevant,56,SIM-R2,True
+synthetic,SYN-0379,New research: digital engineering and industrie-software and market outlook,30,Engineering Software,3,0,0,0,0,0,1,0,0,1,Relevant,69,SIM-R5,True
+synthetic,SYN-0380,Industry update: elektrifizierung and factory expansion,60,Manufacturing|Energy Technology,2,0,0,0,1,1,0,0,0,1,Irrelevant,46,SIM-R2,True
+synthetic,SYN-0381,Industry update: capital spending and roboter and robot,45,Robotics,2,0,0,1,0,0,0,0,1,1,Irrelevant,33,SIM-R2,True
+synthetic,SYN-0382,Industry update: kollaborative roboter and automatisierung and prozessautomatisierung,85,Industrial Automation|Robotics,4,0,1,1,0,0,0,0,1,0,Irrelevant,79,SIM-R2,True
+synthetic,SYN-0383,Company announces: smart factory,45,Manufacturing,2,0,0,0,1,0,0,0,0,0,Relevant,38,SIM-R2,True
+synthetic,SYN-0384,Factory report: prozessautomatisierung and industrieanlage and artificial intelligence,100,Artificial Intelligence|Industrial Automation|Manufacturing,4,1,1,0,1,0,0,1,1,0,Irrelevant,78,SIM-R1,True
+synthetic,SYN-0385,Company announces: cad,20,Engineering Software,1,0,0,0,0,0,1,0,0,0,Irrelevant,22,SIM-R2,True
+synthetic,SYN-0386,Industry update: chatbot and investment and deep learning,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Relevant,78,SIM-R3,True
+synthetic,SYN-0387,Company announces: factory expansion,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,40,SIM-R4,True
+synthetic,SYN-0388,Technology outlook: steuerungstechnik and factory expansion,75,Industrial Automation|Manufacturing,2,0,1,0,1,0,0,0,1,1,Relevant,91,SIM-R5,True
+synthetic,SYN-0389,New research: factory expansion and wasserstofftechnologie and hydrogen and konstruktionssoftware and robotics and industrial demand and robot,100,Robotics|Manufacturing|Energy Technology|Engineering Software,6,0,0,1,1,1,1,0,1,1,Relevant,97,SIM-R4,True
+synthetic,SYN-0390,Technology outlook: industrielle automatisierung and sps and capital spending,55,Industrial Automation,3,0,1,0,0,0,0,0,1,1,Irrelevant,37,SIM-R3,True
+synthetic,SYN-0391,Investment brief: market outlook and generative ai,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Irrelevant,38,SIM-R3,True
+synthetic,SYN-0392,Industry update: capital spending and industrieroboter and windkraftanlage and digital twin and fertigungsautomatisierung,100,Industrial Automation|Robotics|Energy Technology,4,0,1,1,0,1,0,0,1,1,Relevant,91,SIM-R4,True
+synthetic,SYN-0393,New research: investment and market outlook and wind turbine,20,Energy Technology,1,0,0,0,0,1,0,0,0,1,Skip,,SIM-R3,False
+synthetic,SYN-0394,Company announces: autonomous system,40,Robotics,1,0,0,1,0,0,0,0,1,0,Irrelevant,65,SIM-R3,True
+synthetic,SYN-0395,Investment brief: digitaler zwilling and digital twin and market outlook,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Relevant,86,SIM-R4,True
+synthetic,SYN-0396,Industry update: generative ai,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,0,Relevant,50,SIM-R3,True
+synthetic,SYN-0397,Factory report: maschinelles lernen,60,Artificial Intelligence|Manufacturing,2,1,0,0,1,0,0,1,0,0,Irrelevant,31,SIM-R3,True
+synthetic,SYN-0398,Company announces: digitalisierung and simulation and fertigungsanlage and industrieanlage,70,Manufacturing|Engineering Software,4,0,0,0,1,0,1,0,0,0,Irrelevant,69,SIM-R4,True
+synthetic,SYN-0399,New research: industrielle software and market outlook and industrial software,30,Engineering Software,3,0,0,0,0,0,1,0,0,1,Irrelevant,20,SIM-R1,True
+synthetic,SYN-0400,Investment brief: industrial plant and smart factory,50,Manufacturing,3,0,0,0,1,0,0,0,0,1,Relevant,74,SIM-R2,True
+synthetic,SYN-0401,Technology outlook: chatbot,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,0,Relevant,75,SIM-R5,True
+synthetic,SYN-0402,Industry update: industrieanlage and scada,75,Industrial Automation|Manufacturing,2,0,1,0,1,0,0,0,1,0,Relevant,44,SIM-R4,True
+synthetic,SYN-0403,Investment brief: automatisiert,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Irrelevant,82,SIM-R1,True
+synthetic,SYN-0404,New research: renewable energy,20,Energy Technology,1,0,0,0,0,1,0,0,0,0,Relevant,39,SIM-R3,True
+synthetic,SYN-0405,Factory report: investment and serviceroboter and wasserstoff,90,Robotics|Manufacturing|Energy Technology,3,0,0,1,1,1,0,0,1,1,Irrelevant,94,SIM-R4,True
+synthetic,SYN-0406,Industry update: industrieanlage,40,Manufacturing,1,0,0,0,1,0,0,0,0,0,Relevant,20,SIM-R2,True
+synthetic,SYN-0407,Factory report: ki and industrial software and künstliche intelligenz and digitalisierung,85,Artificial Intelligence|Manufacturing|Engineering Software,6,1,0,0,1,0,1,1,0,0,Relevant,88,SIM-R5,True
+synthetic,SYN-0408,Industry update: industry forecast and robotik and investment,40,Robotics,1,0,0,1,0,0,0,0,1,1,Irrelevant,87,SIM-R1,True
+synthetic,SYN-0409,Company announces: neuronale netze and  ai ,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,0,Irrelevant,56,SIM-R5,True
+synthetic,SYN-0410,Investment brief: market outlook and kollaborative roboter and serviceroboter,50,Robotics,3,0,0,1,0,0,0,0,1,1,Relevant,73,SIM-R2,True
+synthetic,SYN-0411,New research: produktionsanlage and capital spending and llm,60,Artificial Intelligence|Manufacturing,2,1,0,0,1,0,0,1,0,1,Relevant,93,SIM-R5,True
+synthetic,SYN-0412,Industry update: industry forecast and industrielle software and digitaler zwilling,70,Industrial Automation|Engineering Software,3,0,1,0,0,0,1,0,1,1,Relevant,68,SIM-R5,True
+synthetic,SYN-0413,Technology outlook: generative ki and engineering software and factory and künstliche intelligenz and produktionslinie and industrie-software,85,Artificial Intelligence|Manufacturing|Engineering Software,8,1,0,0,1,0,1,1,0,0,Relevant,95,SIM-R4,True
+synthetic,SYN-0414,Industry update: factory expansion and industry forecast and kollaborative roboter and industrieroboter,80,Robotics|Manufacturing,4,0,0,1,1,0,0,0,1,1,Relevant,64,SIM-R1,True
+synthetic,SYN-0415,Company announces: digitalisierung and autonome roboter and robot and investment and supply chain,70,Robotics|Engineering Software,4,0,0,1,0,0,1,0,1,1,Relevant,62,SIM-R3,True
+synthetic,SYN-0416,Company announces: neuronales netz and künstliche intelligenz and power grid,45,Artificial Intelligence|Energy Technology,3,1,0,0,0,1,0,0,0,0,Relevant,35,SIM-R2,True
+synthetic,SYN-0417,Investment brief: digitalisierung,20,Engineering Software,1,0,0,0,0,0,1,0,0,1,Irrelevant,54,SIM-R2,True
+synthetic,SYN-0418,Investment brief: chatbot and supply chain and llm,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Irrelevant,18,SIM-R1,True
+synthetic,SYN-0419,Industry update: autonome roboter and industry forecast,45,Robotics,2,0,0,1,0,0,0,0,1,1,Irrelevant,54,SIM-R1,True
+synthetic,SYN-0420,Company announces: wind turbine,20,Energy Technology,1,0,0,0,0,1,0,0,0,0,Relevant,31,SIM-R2,True
+synthetic,SYN-0421,Factory report: investment and market outlook and automatisiert,75,Industrial Automation|Manufacturing,2,0,1,0,1,0,0,0,1,1,Irrelevant,69,SIM-R1,True
+synthetic,SYN-0422,Investment brief: investment,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Irrelevant,77,SIM-R5,True
+synthetic,SYN-0423,Factory report: supply chain and digitale konstruktion,60,Manufacturing|Engineering Software,2,0,0,0,1,0,1,0,0,1,Irrelevant,64,SIM-R3,True
+synthetic,SYN-0424,Company announces: production line and fertigungsanlage,45,Manufacturing,2,0,0,0,1,0,0,0,0,0,Irrelevant,56,SIM-R4,True
+synthetic,SYN-0425,Technology outlook: market strategy and cobot,40,Robotics,1,0,0,1,0,0,0,0,1,1,Relevant,96,SIM-R3,True
+synthetic,SYN-0426,Investment brief: factory expansion and autonomous system,70,Robotics|Manufacturing,2,0,0,1,1,0,0,0,1,1,Irrelevant,78,SIM-R5,True
+synthetic,SYN-0427,Industry update: speicherprogrammierbare steuerung and control system,50,Industrial Automation,2,0,1,0,0,0,0,0,1,0,Irrelevant,62,SIM-R4,True
+synthetic,SYN-0428,Technology outlook: digitale konstruktion and prozessautomatisierung and industry forecast and roboter and engineering software,100,Industrial Automation|Robotics|Engineering Software,5,0,1,1,0,0,1,0,1,1,Relevant,95,SIM-R1,True
+synthetic,SYN-0429,Industry update: ki and robotik and roboter and neuronales netz and capital spending,70,Artificial Intelligence|Robotics,4,1,0,1,0,0,0,1,1,1,Relevant,75,SIM-R3,True
+synthetic,SYN-0430,Investment brief: digitalisierung and industry forecast and factory and battery technology and erneuerbare energien and supply chain,85,Manufacturing|Energy Technology|Engineering Software,5,0,0,0,1,1,1,0,0,1,Irrelevant,88,SIM-R4,True
+synthetic,SYN-0431,New research: künstliche intelligenz and llm and industrial demand,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Irrelevant,78,SIM-R5,True
+synthetic,SYN-0432,Technology outlook: industrial software and windkraftanlage,45,Energy Technology|Engineering Software,3,0,0,0,0,1,1,0,0,0,Irrelevant,46,SIM-R2,True
+synthetic,SYN-0433,Industry update: capital spending and windenergie and konstruktionssoftware and investment,40,Energy Technology|Engineering Software,2,0,0,0,0,1,1,0,0,1,Irrelevant,61,SIM-R3,True
+synthetic,SYN-0434,Industry update: industrielle produktion and factory and sps and steuerungstechnik and industrielle software,100,Industrial Automation|Manufacturing|Engineering Software,7,0,1,0,1,0,1,0,1,0,Relevant,73,SIM-R2,True
+synthetic,SYN-0435,New research: autonome roboter and automation and serviceroboter,85,Industrial Automation|Robotics,4,0,1,1,0,0,0,0,1,0,Relevant,81,SIM-R1,True
+synthetic,SYN-0436,Factory report: generative ai and factory expansion,65,Artificial Intelligence|Manufacturing,3,1,0,0,1,0,0,1,0,1,Irrelevant,91,SIM-R4,True
+synthetic,SYN-0437,Industry update: business expansion plans,0,Unclassified,0,0,0,0,0,0,0,0,0,0,Skip,,SIM-R2,False
+synthetic,SYN-0438,Factory report: maschinelles lernen,60,Artificial Intelligence|Manufacturing,2,1,0,0,1,0,0,1,0,0,Irrelevant,42,SIM-R1,True
+synthetic,SYN-0439,Factory report: regional production outlook,40,Manufacturing,1,0,0,0,1,0,0,0,0,0,Irrelevant,73,SIM-R4,True
+synthetic,SYN-0440,New research: scada and solarenergie and steuerungstechnik and ingenieursoftware and factory expansion,100,Industrial Automation|Manufacturing|Energy Technology|Engineering Software,5,0,1,0,1,1,1,0,1,1,Relevant,91,SIM-R3,True
+synthetic,SYN-0441,Company announces: industrial internet and engineering software,30,Engineering Software,3,0,0,0,0,0,1,0,0,0,Irrelevant,51,SIM-R4,True
+synthetic,SYN-0442,Factory report: market outlook and factory expansion and chatbot and llm,65,Artificial Intelligence|Manufacturing,3,1,0,0,1,0,0,1,0,1,Skip,,SIM-R4,False
+synthetic,SYN-0443,Industry update: leittechnik and supply chain,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Irrelevant,44,SIM-R1,True
+synthetic,SYN-0444,Factory report: business expansion plans,40,Manufacturing,1,0,0,0,1,0,0,0,0,0,Irrelevant,36,SIM-R5,True
+synthetic,SYN-0445,Technology outlook: capital spending and digital engineering and digitale konstruktion,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Relevant,89,SIM-R3,True
+synthetic,SYN-0446,Company announces: industrielle fertigung,45,Manufacturing,2,0,0,0,1,0,0,0,0,0,Irrelevant,31,SIM-R3,True
+synthetic,SYN-0447,Technology outlook: market outlook and autonomous system,40,Robotics,1,0,0,1,0,0,0,0,1,1,Relevant,85,SIM-R4,True
+synthetic,SYN-0448,Factory report: industrielle fertigung and wind turbine and stromnetz and fabrik,70,Manufacturing|Energy Technology,6,0,0,0,1,1,0,0,0,0,Relevant,62,SIM-R4,True
+synthetic,SYN-0449,Industry update: investment and konstruktionssoftware,20,Engineering Software,1,0,0,0,0,0,1,0,0,1,Irrelevant,35,SIM-R1,True
+synthetic,SYN-0450,Industry update: produktionsanlage and fabrik and artificial intelligence,65,Artificial Intelligence|Manufacturing,3,1,0,0,1,0,0,1,0,0,Irrelevant,28,SIM-R2,True
+synthetic,SYN-0451,New research: automatisiert and market strategy,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Irrelevant,73,SIM-R1,True
+synthetic,SYN-0452,Technology outlook: industrielle produktion,45,Manufacturing,2,0,0,0,1,0,0,0,0,0,Relevant,34,SIM-R1,True
+synthetic,SYN-0453,Technology outlook: market strategy,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Irrelevant,26,SIM-R3,True
+synthetic,SYN-0454,New research: autonomous system and fertigungsautomatisierung and industrielle automatisierung,85,Industrial Automation|Robotics,4,0,1,1,0,0,0,0,1,0,Irrelevant,94,SIM-R1,True
+synthetic,SYN-0455,Technology outlook: wasserstofftechnologie and energy storage,25,Energy Technology,2,0,0,0,0,1,0,0,0,0,Irrelevant,76,SIM-R5,True
+synthetic,SYN-0456,New research: kollaborativer roboter,45,Robotics,2,0,0,1,0,0,0,0,1,0,Relevant,32,SIM-R5,True
+synthetic,SYN-0457,Technology outlook: cad and market strategy and wasserstoff,40,Energy Technology|Engineering Software,2,0,0,0,0,1,1,0,0,1,Relevant,67,SIM-R5,True
+synthetic,SYN-0458,Technology outlook:  ai  and industrielle software and künstliche intelligenz and robotik,85,Artificial Intelligence|Robotics|Engineering Software,5,1,0,1,0,0,1,1,1,0,Irrelevant,64,SIM-R2,True
+synthetic,SYN-0459,Industry update: market outlook and brennstoffzelle,20,Energy Technology,1,0,0,0,0,1,0,0,0,1,Irrelevant,47,SIM-R2,True
+synthetic,SYN-0460,Industry update: market strategy and digitalisierung and serviceroboter,60,Robotics|Engineering Software,2,0,0,1,0,0,1,0,1,1,Relevant,73,SIM-R5,True
+synthetic,SYN-0461,Investment brief: industrial plant,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,60,SIM-R1,True
+synthetic,SYN-0462,Technology outlook: steuerungstechnik,45,Industrial Automation,1,0,1,0,0,0,0,0,1,0,Irrelevant,56,SIM-R2,True
+synthetic,SYN-0463,Investment brief: renewable energy and capital spending and robotik and erneuerbare energie,65,Robotics|Energy Technology,3,0,0,1,0,1,0,0,1,1,Relevant,87,SIM-R3,True
+synthetic,SYN-0464,Factory report: künstliche intelligenz and roboter and sps and supply chain and automatisiert,100,Artificial Intelligence|Industrial Automation|Robotics|Manufacturing,5,1,1,1,1,0,0,1,1,1,Relevant,98,SIM-R5,True
+synthetic,SYN-0465,Company announces: energy storage and capital spending,20,Energy Technology,1,0,0,0,0,1,0,0,0,1,Relevant,52,SIM-R3,True
+synthetic,SYN-0466,Technology outlook: industrielle fertigung and industry forecast and digital twin and produktionslinie,85,Industrial Automation|Manufacturing,4,0,1,0,1,0,0,0,1,1,Irrelevant,77,SIM-R1,True
+synthetic,SYN-0467,Company announces: factory expansion and engineering software and industrielle automatisierung and industrial automation,100,Industrial Automation|Manufacturing|Engineering Software,7,0,1,0,1,0,1,0,1,1,Relevant,90,SIM-R5,True
+synthetic,SYN-0468,Factory report: brennstoffzelle and industry forecast and generative ai and market outlook and neuronales netz,85,Artificial Intelligence|Manufacturing|Energy Technology,5,1,0,0,1,1,0,1,0,1,Irrelevant,93,SIM-R1,True
+synthetic,SYN-0469,New research: capital spending and artificial intelligence and factory expansion and autonome roboter and künstliche intelligenz,95,Artificial Intelligence|Robotics|Manufacturing,5,1,0,1,1,0,0,1,1,1,Relevant,88,SIM-R5,True
+synthetic,SYN-0470,Company announces: industrial demand and industrieanlage and wasserstofftechnologie and energiespeicher,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,1,Relevant,80,SIM-R5,True
+synthetic,SYN-0471,Company announces: solar power and industrielle automatisierung and elektrotechnik,75,Industrial Automation|Energy Technology,4,0,1,0,0,1,0,0,1,0,Relevant,58,SIM-R2,True
+synthetic,SYN-0472,Company announces: wasserstoff and elektrotechnik,25,Energy Technology,2,0,0,0,0,1,0,0,0,0,Irrelevant,30,SIM-R4,True
+synthetic,SYN-0473,Industry update: fertigungsanlage and production line and software,65,Manufacturing|Engineering Software,3,0,0,0,1,0,1,0,0,0,Relevant,29,SIM-R4,True
+synthetic,SYN-0474,Technology outlook: factory expansion and robot,70,Robotics|Manufacturing,2,0,0,1,1,0,0,0,1,1,Skip,,SIM-R2,False
+synthetic,SYN-0475,Investment brief: supply chain and industrial plant and windenergie and energy storage,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,1,Irrelevant,76,SIM-R4,True
+synthetic,SYN-0476,Technology outlook: robot,40,Robotics,1,0,0,1,0,0,0,0,1,0,Irrelevant,52,SIM-R3,True
+synthetic,SYN-0477,Technology outlook: engineering software and industry forecast and digitale konstruktion,30,Engineering Software,3,0,0,0,0,0,1,0,0,1,Relevant,62,SIM-R5,True
+synthetic,SYN-0478,Factory report: industrial demand and capital spending,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,49,SIM-R1,True
+synthetic,SYN-0479,Industry update: battery technology and windkraftanlage,25,Energy Technology,2,0,0,0,0,1,0,0,0,0,Irrelevant,57,SIM-R4,True
+synthetic,SYN-0480,Investment brief: cad and software and capital spending,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Relevant,67,SIM-R1,True
+synthetic,SYN-0481,Industry update: batterietechnik,20,Energy Technology,1,0,0,0,0,1,0,0,0,0,Irrelevant,69,SIM-R3,True
+synthetic,SYN-0482,Industry update: industry forecast and generative ki and industrielle software and industrial internet,50,Artificial Intelligence|Engineering Software,5,1,0,0,0,0,1,0,0,1,Irrelevant,76,SIM-R3,True
+synthetic,SYN-0483,Industry update: neuronale netze and industrielle fertigung and investment and manufacturing,70,Artificial Intelligence|Manufacturing,4,1,0,0,1,0,0,1,0,1,Relevant,94,SIM-R2,True
+synthetic,SYN-0484,Factory report: fertigungsautomatisierung and generative ki and capital spending and elektrifizierung and elektrotechnik and scada,100,Artificial Intelligence|Industrial Automation|Manufacturing|Energy Technology,7,1,1,0,1,1,0,1,1,1,Relevant,98,SIM-R3,True
+synthetic,SYN-0485,Investment brief: wind turbine and market strategy and wasserstofftechnologie and plc and industrielle automatisierung,75,Industrial Automation|Energy Technology,5,0,1,0,0,1,0,0,1,1,Irrelevant,87,SIM-R2,True
+synthetic,SYN-0486,New research: hydrogen and market outlook and batterietechnik and supply chain and plc,70,Industrial Automation|Energy Technology,3,0,1,0,0,1,0,0,1,1,Irrelevant,93,SIM-R4,True
+synthetic,SYN-0487,Investment brief: brennstoffzelle and wasserstoff,25,Energy Technology,2,0,0,0,0,1,0,0,0,1,Irrelevant,44,SIM-R1,True
+synthetic,SYN-0488,Factory report: manufacturing and neuronale netze and factory and  ai ,70,Artificial Intelligence|Manufacturing,4,1,0,0,1,0,0,1,0,0,Irrelevant,94,SIM-R5,True
+synthetic,SYN-0489,Factory report: deep learning and market outlook and generative ki,70,Artificial Intelligence|Manufacturing,4,1,0,0,1,0,0,1,0,1,Relevant,89,SIM-R4,True
+synthetic,SYN-0490,Industry update: industrielle produktion and market outlook and automatisiert and industrielle automatisierung,85,Industrial Automation|Manufacturing,5,0,1,0,1,0,0,0,1,1,Skip,,SIM-R1,False
+synthetic,SYN-0491,Technology outlook: kollaborative roboter and industry forecast and capital spending,45,Robotics,2,0,0,1,0,0,0,0,1,1,Relevant,51,SIM-R3,True
+synthetic,SYN-0492,Company announces: market strategy and engineering software,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Irrelevant,86,SIM-R4,True
+synthetic,SYN-0493,Company announces: supply chain and industrieroboter and roboter,45,Robotics,2,0,0,1,0,0,0,0,1,1,Irrelevant,72,SIM-R2,True
+synthetic,SYN-0494,Technology outlook: artificial intelligence,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,0,Relevant,49,SIM-R5,True
+synthetic,SYN-0495,Company announces: production line and supply chain and  ai  and industrieanlage,65,Artificial Intelligence|Manufacturing,3,1,0,0,1,0,0,1,0,1,Relevant,70,SIM-R3,True
+synthetic,SYN-0496,New research: autonome roboter and investment and chatbot and ki and robotics,70,Artificial Intelligence|Robotics,5,1,0,1,0,0,0,1,1,1,Relevant,73,SIM-R3,True
+synthetic,SYN-0497,Technology outlook: prozessautomatisierung and market outlook and factory expansion,75,Industrial Automation|Manufacturing,2,0,1,0,1,0,0,0,1,1,Relevant,55,SIM-R4,True
+synthetic,SYN-0498,Industry update: machine learning and factory expansion and digitaler zwilling and leittechnik,100,Artificial Intelligence|Industrial Automation|Manufacturing,4,1,1,0,1,0,0,1,1,1,Irrelevant,60,SIM-R3,True
+synthetic,SYN-0499,New research: smart factory and industrial demand,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Irrelevant,58,SIM-R1,True
+synthetic,SYN-0500,Company announces: machine learning and fabrik,60,Artificial Intelligence|Manufacturing,2,1,0,0,1,0,0,1,0,0,Irrelevant,79,SIM-R3,True
+synthetic,SYN-0501,Company announces: generative ai and generative ki and industrieroboter and automatisiert and autonome roboter,100,Artificial Intelligence|Industrial Automation|Robotics,8,1,1,1,0,0,0,1,1,0,Relevant,97,SIM-R5,True
+synthetic,SYN-0502,New research: digitalisation and industrial internet,25,Engineering Software,2,0,0,0,0,0,1,0,0,0,Irrelevant,21,SIM-R1,True
+synthetic,SYN-0503,Technology outlook: simulation and digitalisation and factory expansion and produktionsanlage,70,Manufacturing|Engineering Software,4,0,0,0,1,0,1,0,0,1,Irrelevant,55,SIM-R4,True
+synthetic,SYN-0504,Company announces: cobot and capital spending,40,Robotics,1,0,0,1,0,0,0,0,1,1,Irrelevant,61,SIM-R3,True
+synthetic,SYN-0505,Industry update: industry forecast and sps,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Relevant,73,SIM-R5,True
+synthetic,SYN-0506,Technology outlook: energy storage and market outlook,20,Energy Technology,1,0,0,0,0,1,0,0,0,1,Irrelevant,32,SIM-R1,True
+synthetic,SYN-0507,Factory report: windenergie and hydrogen and capital spending,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,1,Skip,,SIM-R1,False
+synthetic,SYN-0508,Company announces: industrial software and  ai  and industrielle software and chatbot,50,Artificial Intelligence|Engineering Software,5,1,0,0,0,0,1,0,0,0,Relevant,44,SIM-R5,True
+synthetic,SYN-0509,Technology outlook: industrieanlage and manufacturing and industry forecast,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Irrelevant,58,SIM-R3,True
+synthetic,SYN-0510,Company announces: energy storage and industry forecast and solarenergie,25,Energy Technology,2,0,0,0,0,1,0,0,0,1,Irrelevant,39,SIM-R1,True
+synthetic,SYN-0511,Technology outlook: industrial demand and manufacturing,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,55,SIM-R5,True
+synthetic,SYN-0512,New research:  ai  and supply chain and maschinelles lernen,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Irrelevant,88,SIM-R5,True
+synthetic,SYN-0513,Investment brief: llm and chatbot and manufacturing,65,Artificial Intelligence|Manufacturing,3,1,0,0,1,0,0,1,0,1,Relevant,95,SIM-R5,True
+synthetic,SYN-0514,New research: market strategy and market outlook and industrieanlage and digitaler zwilling,75,Industrial Automation|Manufacturing,2,0,1,0,1,0,0,0,1,1,Irrelevant,67,SIM-R2,True
+synthetic,SYN-0515,Technology outlook: industrie 4.0 and leittechnik,50,Industrial Automation,2,0,1,0,0,0,0,0,1,0,Relevant,27,SIM-R3,True
+synthetic,SYN-0516,Factory report: windkraftanlage and industrial demand,60,Manufacturing|Energy Technology,2,0,0,0,1,1,0,0,0,1,Relevant,91,SIM-R4,True
+synthetic,SYN-0517,Technology outlook: künstliche intelligenz and industrial internet and machine learning and industrielle software,50,Artificial Intelligence|Engineering Software,5,1,0,0,0,0,1,0,0,0,Relevant,43,SIM-R4,True
+synthetic,SYN-0518,Technology outlook: deep learning and roboter and ki,65,Artificial Intelligence|Robotics,3,1,0,1,0,0,0,1,1,0,Irrelevant,61,SIM-R3,True
+synthetic,SYN-0519,Technology outlook: market strategy and factory,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,57,SIM-R2,True
+synthetic,SYN-0520,Investment brief: industrial demand,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Relevant,19,SIM-R4,True
+synthetic,SYN-0521,Industry update: produktionslinie and factory and serviceroboter and industrie 4.0,100,Industrial Automation|Robotics|Manufacturing,4,0,1,1,1,0,0,0,1,0,Relevant,49,SIM-R2,True
+synthetic,SYN-0522,New research: digitalisation and autonomes system and market outlook and machine learning and autonomous system and chatbot,85,Artificial Intelligence|Robotics|Engineering Software,5,1,0,1,0,0,1,1,1,1,Relevant,95,SIM-R4,True
+synthetic,SYN-0523,Technology outlook: cad and serviceroboter and investment,60,Robotics|Engineering Software,2,0,0,1,0,0,1,0,1,1,Irrelevant,43,SIM-R1,True
+synthetic,SYN-0524,Investment brief: industrial plant and industrial demand,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,75,SIM-R2,True
+synthetic,SYN-0525,Industry update: fertigungsanlage and smart factory,50,Manufacturing,3,0,0,0,1,0,0,0,0,0,Irrelevant,30,SIM-R2,True
+synthetic,SYN-0526,Factory report: konstruktionssoftware and elektrifizierung,80,Manufacturing|Energy Technology|Engineering Software,3,0,0,0,1,1,1,0,0,0,Relevant,24,SIM-R2,True
+synthetic,SYN-0527,Investment brief: production line and factory expansion and maschinelles lernen and digitalisierung and produktionslinie and digitalisation,85,Artificial Intelligence|Manufacturing|Engineering Software,6,1,0,0,1,0,1,1,0,1,Relevant,91,SIM-R5,True
+synthetic,SYN-0528,Technology outlook: industrial demand and cad and engineering software,30,Engineering Software,3,0,0,0,0,0,1,0,0,1,Irrelevant,90,SIM-R3,True
+synthetic,SYN-0529,Company announces: industrial software and engineering software,30,Engineering Software,3,0,0,0,0,0,1,0,0,0,Irrelevant,59,SIM-R5,True
+synthetic,SYN-0530,Industry update: digital engineering and factory expansion and digitalisierung and capital spending,65,Manufacturing|Engineering Software,3,0,0,0,1,0,1,0,0,1,Irrelevant,24,SIM-R1,True
+synthetic,SYN-0531,Company announces: digitalisierung,20,Engineering Software,1,0,0,0,0,0,1,0,0,0,Irrelevant,36,SIM-R2,True
+synthetic,SYN-0532,Technology outlook: manufacturing and neuronale netze,60,Artificial Intelligence|Manufacturing,2,1,0,0,1,0,0,1,0,0,Irrelevant,29,SIM-R3,True
+synthetic,SYN-0533,New research: cobot and factory expansion,70,Robotics|Manufacturing,2,0,0,1,1,0,0,0,1,1,Irrelevant,79,SIM-R4,True
+synthetic,SYN-0534,Industry update: generative ki and machine learning and industrial demand,30,Artificial Intelligence,3,1,0,0,0,0,0,0,0,1,Irrelevant,81,SIM-R4,True
+synthetic,SYN-0535,Industry update: regional production outlook,0,Unclassified,0,0,0,0,0,0,0,0,0,0,Irrelevant,15,SIM-R2,True
+synthetic,SYN-0536,New research: engineering software and industrie-software,30,Engineering Software,3,0,0,0,0,0,1,0,0,0,Irrelevant,55,SIM-R1,True
+synthetic,SYN-0537,Investment brief: maschinelles lernen and autonome roboter and kollaborativer roboter and manufacturing,95,Artificial Intelligence|Robotics|Manufacturing,5,1,0,1,1,0,0,1,1,1,Relevant,94,SIM-R4,True
+synthetic,SYN-0538,Technology outlook: deep learning and industrial demand and supply chain,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,1,Irrelevant,70,SIM-R3,True
+synthetic,SYN-0539,New research: künstliche intelligenz,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,0,Irrelevant,64,SIM-R5,True
+synthetic,SYN-0540,Company announces: digitaler zwilling and engineering software and machine learning and künstliche intelligenz and industrie 4.0,90,Artificial Intelligence|Industrial Automation|Engineering Software,6,1,1,0,0,0,1,1,1,0,Relevant,90,SIM-R5,True
+synthetic,SYN-0541,Industry update: industrial internet and robotics and wind turbine and autonomes system,85,Robotics|Energy Technology|Engineering Software,4,0,0,1,0,1,1,0,1,0,Relevant,27,SIM-R1,True
+synthetic,SYN-0542,Company announces: steuerungstechnik and ingenieursoftware and sps and industrielle produktion and industrial demand,100,Industrial Automation|Manufacturing|Engineering Software,5,0,1,0,1,0,1,0,1,1,Relevant,92,SIM-R4,True
+synthetic,SYN-0543,Factory report: supply chain and llm,60,Artificial Intelligence|Manufacturing,2,1,0,0,1,0,0,1,0,1,Relevant,90,SIM-R3,True
+synthetic,SYN-0544,Technology outlook: künstliche intelligenz and neuronales netz,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,0,Irrelevant,58,SIM-R2,True
+synthetic,SYN-0545,Industry update: industrial demand and serviceroboter and investment,40,Robotics,1,0,0,1,0,0,0,0,1,1,Relevant,40,SIM-R2,True
+synthetic,SYN-0546,New research: factory expansion and autonomes system,70,Robotics|Manufacturing,2,0,0,1,1,0,0,0,1,1,Relevant,67,SIM-R1,True
+synthetic,SYN-0547,Industry update: ki and llm and capital spending and cobot and autonomes system,70,Artificial Intelligence|Robotics,4,1,0,1,0,0,0,1,1,1,Relevant,86,SIM-R5,True
+synthetic,SYN-0548,New research: batterietechnik and wasserstoff,25,Energy Technology,2,0,0,0,0,1,0,0,0,0,Relevant,61,SIM-R5,True
+synthetic,SYN-0549,Factory report: industrial demand and market outlook and robotik,70,Robotics|Manufacturing,2,0,0,1,1,0,0,0,1,1,Relevant,95,SIM-R4,True
+synthetic,SYN-0550,New research: manufacturing and produktion and robotics,75,Robotics|Manufacturing,3,0,0,1,1,0,0,0,1,0,Irrelevant,61,SIM-R1,True
+synthetic,SYN-0551,New research: wasserstoff,20,Energy Technology,1,0,0,0,0,1,0,0,0,0,Skip,,SIM-R4,False
+synthetic,SYN-0552,Factory report: produktionsanlage and investment and künstliche intelligenz,65,Artificial Intelligence|Manufacturing,3,1,0,0,1,0,0,1,0,1,Irrelevant,65,SIM-R1,True
+synthetic,SYN-0553,New research: künstliche intelligenz and supply chain and neuronale netze and market outlook and autonomes system,65,Artificial Intelligence|Robotics,3,1,0,1,0,0,0,1,1,1,Relevant,78,SIM-R3,True
+synthetic,SYN-0554,New research: batterietechnik,20,Energy Technology,1,0,0,0,0,1,0,0,0,0,Irrelevant,30,SIM-R2,True
+synthetic,SYN-0555,Factory report: industrial demand and industrielle software,65,Manufacturing|Engineering Software,3,0,0,0,1,0,1,0,0,1,Irrelevant,67,SIM-R2,True
+synthetic,SYN-0556,Technology outlook: digitalisation and robotik and robot,65,Robotics|Engineering Software,3,0,0,1,0,0,1,0,1,0,Irrelevant,46,SIM-R4,True
+synthetic,SYN-0557,Technology outlook: industrial demand,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Irrelevant,62,SIM-R2,True
+synthetic,SYN-0558,Investment brief: robotik and kollaborativer roboter and factory,80,Robotics|Manufacturing,4,0,0,1,1,0,0,0,1,1,Relevant,66,SIM-R2,True
+synthetic,SYN-0559,Industry update: power grid and industrial demand and elektrifizierung,25,Energy Technology,2,0,0,0,0,1,0,0,0,1,Irrelevant,72,SIM-R4,True
+synthetic,SYN-0560,Technology outlook: batterietechnologie,20,Energy Technology,1,0,0,0,0,1,0,0,0,0,Irrelevant,13,SIM-R3,True
+synthetic,SYN-0561,Investment brief: wind turbine and industrial demand and factory expansion,60,Manufacturing|Energy Technology,2,0,0,0,1,1,0,0,0,1,Relevant,75,SIM-R4,True
+synthetic,SYN-0562,Technology outlook: software and chatbot,40,Artificial Intelligence|Engineering Software,2,1,0,0,0,0,1,0,0,0,Irrelevant,72,SIM-R2,True
+synthetic,SYN-0563,Factory report: cobot and supply chain and wasserstoff,90,Robotics|Manufacturing|Energy Technology,3,0,0,1,1,1,0,0,1,1,Irrelevant,92,SIM-R5,True
+synthetic,SYN-0564,Company announces: factory expansion and konstruktionssoftware,60,Manufacturing|Engineering Software,2,0,0,0,1,0,1,0,0,1,Irrelevant,71,SIM-R3,True
+synthetic,SYN-0565,Company announces: fertigungsautomatisierung and elektrifizierung,65,Industrial Automation|Energy Technology,2,0,1,0,0,1,0,0,1,0,Irrelevant,74,SIM-R5,True
+synthetic,SYN-0566,Technology outlook: market strategy and industrial demand and fabrik and künstliche intelligenz and factory,65,Artificial Intelligence|Manufacturing,3,1,0,0,1,0,0,1,0,1,Relevant,85,SIM-R4,True
+synthetic,SYN-0567,Investment brief: digital twin and plc and market strategy and autonomes system and factory expansion,100,Industrial Automation|Robotics|Manufacturing,4,0,1,1,1,0,0,0,1,1,Irrelevant,93,SIM-R1,True
+synthetic,SYN-0568,Factory report: market strategy,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,83,SIM-R5,True
+synthetic,SYN-0569,New research: maschinelles lernen and industrial internet and digitale konstruktion,45,Artificial Intelligence|Engineering Software,3,1,0,0,0,0,1,0,0,0,Irrelevant,53,SIM-R3,True
+synthetic,SYN-0570,Technology outlook: robotik and industry forecast and industrieroboter and simulation,65,Robotics|Engineering Software,3,0,0,1,0,0,1,0,1,1,Irrelevant,63,SIM-R4,True
+synthetic,SYN-0571,New research: produktionslinie and industrial plant,45,Manufacturing,2,0,0,0,1,0,0,0,0,0,Irrelevant,20,SIM-R4,True
+synthetic,SYN-0572,Industry update: batterietechnik and produktionslinie,60,Manufacturing|Energy Technology,2,0,0,0,1,1,0,0,0,0,Irrelevant,38,SIM-R3,True
+synthetic,SYN-0573,Industry update: factory expansion and batterietechnik and cad,80,Manufacturing|Energy Technology|Engineering Software,3,0,0,0,1,1,1,0,0,1,Relevant,67,SIM-R3,True
+synthetic,SYN-0574,Industry update: autonomous system and industrial software and machine learning and generative ki and digitalisierung,85,Artificial Intelligence|Robotics|Engineering Software,7,1,0,1,0,0,1,1,1,0,Irrelevant,82,SIM-R2,True
+synthetic,SYN-0575,Industry update: sps and factory expansion and manufacturing and produktionslinie,85,Industrial Automation|Manufacturing,4,0,1,0,1,0,0,0,1,1,Relevant,78,SIM-R5,True
+synthetic,SYN-0576,Technology outlook: market strategy and fertigungsautomatisierung and kollaborative roboter and autonomous system and digitaler zwilling,85,Industrial Automation|Robotics,5,0,1,1,0,0,0,0,1,1,Irrelevant,90,SIM-R1,True
+synthetic,SYN-0577,Factory report: factory,40,Manufacturing,1,0,0,0,1,0,0,0,0,0,Irrelevant,47,SIM-R2,True
+synthetic,SYN-0578,New research: fabrik and supply chain and production line,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Irrelevant,30,SIM-R4,True
+synthetic,SYN-0579,Company announces: industrielle software and industrial internet,30,Engineering Software,3,0,0,0,0,0,1,0,0,0,Irrelevant,57,SIM-R5,True
+synthetic,SYN-0580,New research: factory expansion and automation and automatisiert and windenergie,100,Industrial Automation|Manufacturing|Energy Technology,4,0,1,0,1,1,0,0,1,1,Irrelevant,63,SIM-R1,True
+synthetic,SYN-0581,Factory report: solarenergie,60,Manufacturing|Energy Technology,2,0,0,0,1,1,0,0,0,0,Irrelevant,44,SIM-R5,True
+synthetic,SYN-0582,Factory report: market strategy and kollaborativer roboter and erneuerbare energien and industrieroboter and wasserstofftechnologie,95,Robotics|Manufacturing|Energy Technology,7,0,0,1,1,1,0,0,1,1,Relevant,91,SIM-R3,True
+synthetic,SYN-0583,Investment brief: generative ki and produktionsanlage and  ai  and industrial demand and investment,70,Artificial Intelligence|Manufacturing,4,1,0,0,1,0,0,1,0,1,Relevant,82,SIM-R2,True
+synthetic,SYN-0584,Technology outlook: production line and market outlook,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,81,SIM-R2,True
+synthetic,SYN-0585,Factory report: elektrifizierung and autonome roboter,95,Robotics|Manufacturing|Energy Technology,4,0,0,1,1,1,0,0,1,0,Relevant,57,SIM-R2,True
+synthetic,SYN-0586,Industry update: industry forecast and simulation and fertigungsanlage and supply chain,60,Manufacturing|Engineering Software,2,0,0,0,1,0,1,0,0,1,Relevant,72,SIM-R4,True
+synthetic,SYN-0587,Company announces: solar power,20,Energy Technology,1,0,0,0,0,1,0,0,0,0,Irrelevant,35,SIM-R2,True
+synthetic,SYN-0588,Technology outlook: digital engineering,20,Engineering Software,1,0,0,0,0,0,1,0,0,0,Irrelevant,61,SIM-R4,True
+synthetic,SYN-0589,Factory report: industrielle software and stromnetz and market outlook and windkraftanlage,85,Manufacturing|Energy Technology|Engineering Software,5,0,0,0,1,1,1,0,0,1,Relevant,55,SIM-R2,True
+synthetic,SYN-0590,Factory report: fertigungsautomatisierung and solarenergie and llm and speicherprogrammierbare steuerung and machine learning,100,Artificial Intelligence|Industrial Automation|Manufacturing|Energy Technology,6,1,1,0,1,1,0,1,1,0,Relevant,80,SIM-R3,True
+synthetic,SYN-0591,Company announces: industrieanlage,40,Manufacturing,1,0,0,0,1,0,0,0,0,0,Irrelevant,15,SIM-R2,True
+synthetic,SYN-0592,Technology outlook: industrial internet,20,Engineering Software,1,0,0,0,0,0,1,0,0,0,Irrelevant,73,SIM-R5,True
+synthetic,SYN-0593,Investment brief: digitalisierung and industrial internet and capital spending,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Relevant,51,SIM-R4,True
+synthetic,SYN-0594,New research: industrial demand and supply chain and steuerungstechnik,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Irrelevant,90,SIM-R4,True
+synthetic,SYN-0595,Technology outlook: llm and deep learning and capital spending and kollaborative roboter,70,Artificial Intelligence|Robotics,4,1,0,1,0,0,0,1,1,1,Relevant,93,SIM-R4,True
+synthetic,SYN-0596,Industry update: ki and industrial plant and neuronales netz and capital spending and industrielle fertigung,70,Artificial Intelligence|Manufacturing,5,1,0,0,1,0,0,1,0,1,Relevant,90,SIM-R3,True
+synthetic,SYN-0597,Industry update: brennstoffzelle and batterietechnologie and capital spending,25,Energy Technology,2,0,0,0,0,1,0,0,0,1,Irrelevant,63,SIM-R4,True
+synthetic,SYN-0598,Industry update: industrial demand and elektrotechnik and produktionslinie and elektrifizierung,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,1,Relevant,64,SIM-R5,True
+synthetic,SYN-0599,Technology outlook: industrielle software and industrial software,30,Engineering Software,3,0,0,0,0,0,1,0,0,0,Irrelevant,64,SIM-R4,True
+synthetic,SYN-0600,Factory report: market outlook and konstruktionssoftware,60,Manufacturing|Engineering Software,2,0,0,0,1,0,1,0,0,1,Irrelevant,92,SIM-R4,True
+synthetic,SYN-0601,Industry update: digitalisierung and capital spending,20,Engineering Software,1,0,0,0,0,0,1,0,0,1,Irrelevant,21,SIM-R1,True
+synthetic,SYN-0602,Company announces: regional production outlook,0,Unclassified,0,0,0,0,0,0,0,0,0,0,Irrelevant,12,SIM-R4,True
+synthetic,SYN-0603,Investment brief: industry forecast and supply chain and batterietechnik,20,Energy Technology,1,0,0,0,0,1,0,0,0,1,Relevant,66,SIM-R2,True
+synthetic,SYN-0604,Industry update: speicherprogrammierbare steuerung and digitale konstruktion and engineering software and sps,75,Industrial Automation|Engineering Software,5,0,1,0,0,0,1,0,1,0,Irrelevant,86,SIM-R5,True
+synthetic,SYN-0605,New research: produktion and plc and industrielle fertigung and market strategy and erneuerbare energie,100,Industrial Automation|Manufacturing|Energy Technology,5,0,1,0,1,1,0,0,1,1,Irrelevant,95,SIM-R4,True
+synthetic,SYN-0606,Technology outlook: industrielle produktion and neuronale netze and industrielle fertigung and industry forecast,70,Artificial Intelligence|Manufacturing,5,1,0,0,1,0,0,1,0,1,Relevant,78,SIM-R3,True
+synthetic,SYN-0607,Technology outlook: industrie-software and industrielle fertigung and industrial demand and engineering software and industry forecast and produktionsanlage,70,Manufacturing|Engineering Software,6,0,0,0,1,0,1,0,0,1,Relevant,70,SIM-R2,True
+synthetic,SYN-0608,Industry update: generative ai and maschinelles lernen and power grid,50,Artificial Intelligence|Energy Technology,4,1,0,0,0,1,0,0,0,0,Relevant,56,SIM-R3,True
+synthetic,SYN-0609,Investment brief: digitaler zwilling and kollaborative roboter and cobot,85,Industrial Automation|Robotics,4,0,1,1,0,0,0,0,1,1,Relevant,61,SIM-R1,True
+synthetic,SYN-0610,Industry update: market outlook and generative ai and energy storage,45,Artificial Intelligence|Energy Technology,3,1,0,0,0,1,0,0,0,1,Relevant,58,SIM-R1,True
+synthetic,SYN-0611,Technology outlook: batterietechnologie and industrial demand and hydrogen,25,Energy Technology,2,0,0,0,0,1,0,0,0,1,Irrelevant,27,SIM-R4,True
+synthetic,SYN-0612,Company announces: automation and factory expansion,75,Industrial Automation|Manufacturing,2,0,1,0,1,0,0,0,1,1,Irrelevant,61,SIM-R3,True
+synthetic,SYN-0613,Investment brief: fertigung,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,62,SIM-R4,True
+synthetic,SYN-0614,Factory report: industrielle fertigung,50,Manufacturing,3,0,0,0,1,0,0,0,0,0,Relevant,72,SIM-R5,True
+synthetic,SYN-0615,Company announces: neuronale netze and deep learning,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,0,Irrelevant,36,SIM-R1,True
+synthetic,SYN-0616,Company announces: wind turbine,20,Energy Technology,1,0,0,0,0,1,0,0,0,0,Relevant,17,SIM-R2,True
+synthetic,SYN-0617,Factory report: windenergie and fertigung and fertigungsanlage and wasserstoff,70,Manufacturing|Energy Technology,5,0,0,0,1,1,0,0,0,0,Irrelevant,61,SIM-R2,True
+synthetic,SYN-0618,New research: robot,40,Robotics,1,0,0,1,0,0,0,0,1,0,Relevant,67,SIM-R4,True
+synthetic,SYN-0619,Technology outlook: industrial demand and kollaborative roboter and cobot and elektrifizierung and battery technology and plc and sps,100,Industrial Automation|Robotics|Energy Technology,7,0,1,1,0,1,0,0,1,1,Irrelevant,87,SIM-R3,True
+synthetic,SYN-0620,Technology outlook: energy storage and speicherprogrammierbare steuerung and kollaborativer roboter and renewable energy and kollaborative roboter,100,Industrial Automation|Robotics|Energy Technology,6,0,1,1,0,1,0,0,1,0,Irrelevant,81,SIM-R3,True
+synthetic,SYN-0621,Factory report: industrieroboter and wind turbine and industrial internet and simulation,100,Robotics|Manufacturing|Energy Technology|Engineering Software,5,0,0,1,1,1,1,0,1,0,Relevant,93,SIM-R5,True
+synthetic,SYN-0622,Company announces: generative ai and robotics and machine learning,70,Artificial Intelligence|Robotics,4,1,0,1,0,0,0,1,1,0,Relevant,68,SIM-R4,True
+synthetic,SYN-0623,New research: sps and elektrotechnik and industrieroboter and brennstoffzelle and industry forecast,100,Industrial Automation|Robotics|Energy Technology,4,0,1,1,0,1,0,0,1,1,Irrelevant,91,SIM-R1,True
+synthetic,SYN-0624,Factory report: kollaborativer roboter and serviceroboter,80,Robotics|Manufacturing,4,0,0,1,1,0,0,0,1,0,Relevant,84,SIM-R4,True
+synthetic,SYN-0625,Company announces: elektrifizierung and produktionsanlage,60,Manufacturing|Energy Technology,2,0,0,0,1,1,0,0,0,0,Skip,,SIM-R3,False
+synthetic,SYN-0626,Technology outlook: produktionslinie and fabrik,45,Manufacturing,2,0,0,0,1,0,0,0,0,0,Irrelevant,6,SIM-R1,True
+synthetic,SYN-0627,Industry update: prozessautomatisierung and automation and supply chain and market outlook,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Irrelevant,59,SIM-R3,True
+synthetic,SYN-0628,Investment brief: generative ai and llm and batterietechnik and supply chain and factory expansion and windkraftanlage,85,Artificial Intelligence|Manufacturing|Energy Technology,6,1,0,0,1,1,0,1,0,1,Relevant,96,SIM-R1,True
+synthetic,SYN-0629,Industry update: industrie 4.0 and digitalisierung and plc,70,Industrial Automation|Engineering Software,3,0,1,0,0,0,1,0,1,0,Irrelevant,27,SIM-R1,True
+synthetic,SYN-0630,Industry update: chatbot and neuronales netz,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,0,Relevant,73,SIM-R2,True
+synthetic,SYN-0631,Company announces: industrial demand and roboter and market strategy and autonome roboter,45,Robotics,2,0,0,1,0,0,0,0,1,1,Relevant,36,SIM-R2,True
+synthetic,SYN-0632,Investment brief: industrielle fertigung and industry forecast,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Irrelevant,38,SIM-R2,True
+synthetic,SYN-0633,Industry update: fertigungsanlage and ingenieursoftware and factory expansion,65,Manufacturing|Engineering Software,3,0,0,0,1,0,1,0,0,1,Irrelevant,90,SIM-R5,True
+synthetic,SYN-0634,Industry update: investment and control system and factory expansion and digitaler zwilling,80,Industrial Automation|Manufacturing,3,0,1,0,1,0,0,0,1,1,Irrelevant,52,SIM-R1,True
+synthetic,SYN-0635,Company announces: wasserstoff and factory expansion and digital twin and stromnetz and market outlook,100,Industrial Automation|Manufacturing|Energy Technology,4,0,1,0,1,1,0,0,1,1,Relevant,85,SIM-R2,True
+synthetic,SYN-0636,Company announces: robotik and stromnetz,60,Robotics|Energy Technology,2,0,0,1,0,1,0,0,1,0,Irrelevant,48,SIM-R1,True
+synthetic,SYN-0637,Company announces: machine learning and industry forecast,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,1,Relevant,83,SIM-R4,True
+synthetic,SYN-0638,Technology outlook: elektrifizierung and windenergie,25,Energy Technology,2,0,0,0,0,1,0,0,0,0,Relevant,24,SIM-R4,True
+synthetic,SYN-0639,New research: produktionsanlage and capital spending and produktionslinie and serviceroboter and industrieroboter,80,Robotics|Manufacturing,4,0,0,1,1,0,0,0,1,1,Irrelevant,40,SIM-R3,True
+synthetic,SYN-0640,Industry update: industrial internet and cad,25,Engineering Software,2,0,0,0,0,0,1,0,0,0,Irrelevant,14,SIM-R1,True
+synthetic,SYN-0641,Factory report: llm and deep learning and capital spending and industrieroboter,95,Artificial Intelligence|Robotics|Manufacturing,4,1,0,1,1,0,0,1,1,1,Irrelevant,91,SIM-R5,True
+synthetic,SYN-0642,Technology outlook: industrielle software,25,Engineering Software,2,0,0,0,0,0,1,0,0,0,Irrelevant,38,SIM-R3,True
+synthetic,SYN-0643,Industry update: industry forecast and industrielle automatisierung and battery technology and erneuerbare energien,75,Industrial Automation|Energy Technology,5,0,1,0,0,1,0,0,1,1,Irrelevant,60,SIM-R5,True
+synthetic,SYN-0644,Company announces: cobot and robotik and market strategy,45,Robotics,2,0,0,1,0,0,0,0,1,1,Irrelevant,56,SIM-R3,True
+synthetic,SYN-0645,Technology outlook: factory expansion and industrielle produktion and serviceroboter and windenergie,95,Robotics|Manufacturing|Energy Technology,5,0,0,1,1,1,0,0,1,1,Relevant,90,SIM-R3,True
+synthetic,SYN-0646,Investment brief: robotik and autonomous system and produktionsanlage,75,Robotics|Manufacturing,3,0,0,1,1,0,0,0,1,1,Irrelevant,94,SIM-R5,True
+synthetic,SYN-0647,New research: control system and wind turbine and supply chain and konstruktionssoftware and digital engineering and energiespeicher,90,Industrial Automation|Energy Technology|Engineering Software,5,0,1,0,0,1,1,0,1,1,Relevant,84,SIM-R5,True
+synthetic,SYN-0648,Industry update: fertigungsautomatisierung and industrial demand and digitaler zwilling,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Skip,,SIM-R4,False
+synthetic,SYN-0649,Industry update: supply chain and neuronale netze and factory expansion and leittechnik and maschinelles lernen,100,Artificial Intelligence|Industrial Automation|Manufacturing,4,1,1,0,1,0,0,1,1,1,Relevant,94,SIM-R4,True
+synthetic,SYN-0650,New research: solarenergie and market outlook and capital spending,20,Energy Technology,1,0,0,0,0,1,0,0,0,1,Irrelevant,55,SIM-R3,True
+synthetic,SYN-0651,Technology outlook: cad and manufacturing,60,Manufacturing|Engineering Software,2,0,0,0,1,0,1,0,0,0,Irrelevant,14,SIM-R1,True
+synthetic,SYN-0652,Investment brief: industrie 4.0 and supply chain and digitaler zwilling,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Skip,,SIM-R3,False
+synthetic,SYN-0653,Company announces: factory expansion and industrielle produktion and produktion and ki,70,Artificial Intelligence|Manufacturing,4,1,0,0,1,0,0,1,0,1,Relevant,70,SIM-R3,True
+synthetic,SYN-0654,Factory report: robot and digitale konstruktion and market strategy and industrieroboter,95,Robotics|Manufacturing|Engineering Software,4,0,0,1,1,0,1,0,1,1,Irrelevant,93,SIM-R2,True
+synthetic,SYN-0655,Technology outlook: autonomous system,40,Robotics,1,0,0,1,0,0,0,0,1,0,Irrelevant,72,SIM-R3,True
+synthetic,SYN-0656,Technology outlook: neuronales netz and kollaborativer roboter and battery technology and llm and autonome roboter and solarenergie,85,Artificial Intelligence|Robotics|Energy Technology,7,1,0,1,0,1,0,1,1,0,Skip,,SIM-R3,False
+synthetic,SYN-0657,Technology outlook: konstruktionssoftware and market strategy and digitale konstruktion,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Irrelevant,64,SIM-R3,True
+synthetic,SYN-0658,New research: cobot,40,Robotics,1,0,0,1,0,0,0,0,1,0,Relevant,39,SIM-R1,True
+synthetic,SYN-0659,New research: ingenieursoftware and investment and industrielle software,30,Engineering Software,3,0,0,0,0,0,1,0,0,1,Relevant,46,SIM-R2,True
+synthetic,SYN-0660,Technology outlook: cobot and autonome roboter and industrial demand,50,Robotics,3,0,0,1,0,0,0,0,1,1,Irrelevant,70,SIM-R3,True
+synthetic,SYN-0661,Technology outlook: fertigungsautomatisierung,45,Industrial Automation,1,0,1,0,0,0,0,0,1,0,Relevant,89,SIM-R4,True
+synthetic,SYN-0662,Industry update: autonomous system and autonomes system,45,Robotics,2,0,0,1,0,0,0,0,1,0,Relevant,43,SIM-R5,True
+synthetic,SYN-0663,Company announces: hydrogen and energy storage and industry forecast,25,Energy Technology,2,0,0,0,0,1,0,0,0,1,Relevant,89,SIM-R4,True
+synthetic,SYN-0664,Technology outlook: supply chain and industrielle automatisierung and industrie-software and fertigungsanlage and industrial software,100,Industrial Automation|Manufacturing|Engineering Software,6,0,1,0,1,0,1,0,1,1,Relevant,97,SIM-R4,True
+synthetic,SYN-0665,New research: ingenieursoftware and künstliche intelligenz and digitale konstruktion,45,Artificial Intelligence|Engineering Software,3,1,0,0,0,0,1,0,0,0,Irrelevant,17,SIM-R2,True
+synthetic,SYN-0666,Industry update: kollaborativer roboter and generative ai and autonome roboter and capital spending,70,Artificial Intelligence|Robotics,5,1,0,1,0,0,0,1,1,1,Relevant,88,SIM-R4,True
+synthetic,SYN-0667,Investment brief: autonomes system and industrial demand and industrie-software and kollaborativer roboter,70,Robotics|Engineering Software,5,0,0,1,0,0,1,0,1,1,Relevant,91,SIM-R3,True
+synthetic,SYN-0668,Technology outlook: industrieroboter and kollaborativer roboter and artificial intelligence and künstliche intelligenz,70,Artificial Intelligence|Robotics,5,1,0,1,0,0,0,1,1,0,Relevant,89,SIM-R2,True
+synthetic,SYN-0669,New research: artificial intelligence and machine learning,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,0,Irrelevant,22,SIM-R1,True
+synthetic,SYN-0670,Technology outlook: leittechnik and scada and industrial demand,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Irrelevant,68,SIM-R4,True
+synthetic,SYN-0671,Company announces: produktionslinie and market outlook and produktion and factory expansion,50,Manufacturing,3,0,0,0,1,0,0,0,0,1,Irrelevant,68,SIM-R1,True
+synthetic,SYN-0672,Technology outlook: steuerungstechnik and industrie 4.0 and industrial demand,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Relevant,89,SIM-R4,True
+synthetic,SYN-0673,Company announces: generative ki and battery technology and market strategy,45,Artificial Intelligence|Energy Technology,3,1,0,0,0,1,0,0,0,1,Irrelevant,80,SIM-R5,True
+synthetic,SYN-0674,Technology outlook: fertigung and industry forecast,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,64,SIM-R1,True
+synthetic,SYN-0675,Industry update: market outlook and factory expansion,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,35,SIM-R1,True
+synthetic,SYN-0676,Investment brief: roboter and cobot and capital spending,45,Robotics,2,0,0,1,0,0,0,0,1,1,Relevant,76,SIM-R5,True
+synthetic,SYN-0677,New research: produktionslinie and industrieanlage,45,Manufacturing,2,0,0,0,1,0,0,0,0,0,Irrelevant,42,SIM-R2,True
+synthetic,SYN-0678,Industry update: business expansion plans,0,Unclassified,0,0,0,0,0,0,0,0,0,0,Irrelevant,18,SIM-R3,True
+synthetic,SYN-0679,Company announces: market outlook and industrieanlage,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,75,SIM-R5,True
+synthetic,SYN-0680,Industry update: industrieroboter and energiespeicher,60,Robotics|Energy Technology,2,0,0,1,0,1,0,0,1,0,Relevant,26,SIM-R2,True
+synthetic,SYN-0681,Investment brief: industrial internet and deep learning and market strategy and industry forecast and künstliche intelligenz,45,Artificial Intelligence|Engineering Software,3,1,0,0,0,0,1,0,0,1,Irrelevant,64,SIM-R4,True
+synthetic,SYN-0682,Investment brief: renewable energy and digitalisation and konstruktionssoftware,45,Energy Technology|Engineering Software,3,0,0,0,0,1,1,0,0,1,Relevant,59,SIM-R4,True
+synthetic,SYN-0683,Investment brief: brennstoffzelle and fabrik and solarenergie,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,1,Irrelevant,42,SIM-R5,True
+synthetic,SYN-0684,New research: factory expansion and elektrotechnik and industrie 4.0 and wasserstoff,100,Industrial Automation|Manufacturing|Energy Technology,4,0,1,0,1,1,0,0,1,1,Relevant,85,SIM-R3,True
+synthetic,SYN-0685,Technology outlook: digitalisierung and automation and leittechnik,70,Industrial Automation|Engineering Software,3,0,1,0,0,0,1,0,1,0,Irrelevant,50,SIM-R2,True
+synthetic,SYN-0686,Company announces: industrial demand,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Irrelevant,34,SIM-R3,True
+synthetic,SYN-0687,New research: investment and cobot and factory expansion,70,Robotics|Manufacturing,2,0,0,1,1,0,0,0,1,1,Relevant,62,SIM-R1,True
+synthetic,SYN-0688,Technology outlook: industrie 4.0 and industrial automation and capital spending,55,Industrial Automation,3,0,1,0,0,0,0,0,1,1,Irrelevant,79,SIM-R3,True
+synthetic,SYN-0689,Technology outlook: steuerungstechnik and market outlook and industrial plant,75,Industrial Automation|Manufacturing,2,0,1,0,1,0,0,0,1,1,Irrelevant,87,SIM-R1,True
+synthetic,SYN-0690,New research: factory and industrial automation,80,Industrial Automation|Manufacturing,3,0,1,0,1,0,0,0,1,0,Irrelevant,34,SIM-R2,True
+synthetic,SYN-0691,Factory report: market strategy,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,80,SIM-R5,True
+synthetic,SYN-0692,Factory report: industrielle automatisierung and market outlook and market strategy and digitalisierung and digitaler zwilling,100,Industrial Automation|Manufacturing|Engineering Software,5,0,1,0,1,0,1,0,1,1,Relevant,77,SIM-R5,True
+synthetic,SYN-0693,New research: market outlook and speicherprogrammierbare steuerung and prozessautomatisierung,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Irrelevant,67,SIM-R3,True
+synthetic,SYN-0694,Investment brief: industrieroboter,40,Robotics,1,0,0,1,0,0,0,0,1,1,Relevant,36,SIM-R2,True
+synthetic,SYN-0695,Industry update: investment and robotics and industrial demand and roboter,45,Robotics,2,0,0,1,0,0,0,0,1,1,Irrelevant,43,SIM-R5,True
+synthetic,SYN-0696,Industry update: industrial demand and market outlook,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Irrelevant,47,SIM-R5,True
+synthetic,SYN-0697,Technology outlook: industrial software and capital spending and industrielle software,30,Engineering Software,3,0,0,0,0,0,1,0,0,1,Relevant,33,SIM-R5,True
+synthetic,SYN-0698,Factory report: control system,75,Industrial Automation|Manufacturing,2,0,1,0,1,0,0,0,1,0,Irrelevant,57,SIM-R1,True
+synthetic,SYN-0699,Company announces: steuerungstechnik and industrial demand and automatisierung,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Irrelevant,33,SIM-R3,True
+synthetic,SYN-0700,Investment brief: automatisierung,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Relevant,77,SIM-R3,True
+synthetic,SYN-0701,Investment brief: industrial software and ingenieursoftware,30,Engineering Software,3,0,0,0,0,0,1,0,0,1,Relevant,58,SIM-R3,True
+synthetic,SYN-0702,Company announces: wasserstofftechnologie and elektrotechnik and speicherprogrammierbare steuerung and capital spending,70,Industrial Automation|Energy Technology,3,0,1,0,0,1,0,0,1,1,Irrelevant,77,SIM-R1,True
+synthetic,SYN-0703,New research: industry forecast and produktion and investment,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,78,SIM-R1,True
+synthetic,SYN-0704,New research: ingenieursoftware and industrie-software,30,Engineering Software,3,0,0,0,0,0,1,0,0,0,Irrelevant,29,SIM-R1,True
+synthetic,SYN-0705,Industry update: supply chain and fertigungsautomatisierung and speicherprogrammierbare steuerung and solarenergie,70,Industrial Automation|Energy Technology,3,0,1,0,0,1,0,0,1,1,Relevant,66,SIM-R2,True
+synthetic,SYN-0706,Industry update: kollaborative roboter and investment and robot,50,Robotics,3,0,0,1,0,0,0,0,1,1,Irrelevant,81,SIM-R3,True
+synthetic,SYN-0707,Company announces: wind turbine and market outlook and solar power and factory expansion,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,1,Irrelevant,90,SIM-R4,True
+synthetic,SYN-0708,Factory report: robotics and robotik,75,Robotics|Manufacturing,3,0,0,1,1,0,0,0,1,0,Irrelevant,43,SIM-R1,True
+synthetic,SYN-0709,Investment brief: kollaborative roboter and neuronale netze and ki,70,Artificial Intelligence|Robotics,4,1,0,1,0,0,0,1,1,1,Skip,,SIM-R4,False
+synthetic,SYN-0710,Industry update: factory expansion,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,38,SIM-R1,True
+synthetic,SYN-0711,Factory report: supply chain and plc and brennstoffzelle and automatisierung and energy storage,100,Industrial Automation|Manufacturing|Energy Technology,5,0,1,0,1,1,0,0,1,1,Irrelevant,56,SIM-R1,True
+synthetic,SYN-0712,Company announces: wasserstofftechnologie and wind turbine and market strategy,25,Energy Technology,2,0,0,0,0,1,0,0,0,1,Irrelevant,48,SIM-R2,True
+synthetic,SYN-0713,Factory report: erneuerbare energien and renewable energy and prozessautomatisierung,100,Industrial Automation|Manufacturing|Energy Technology,5,0,1,0,1,1,0,0,1,0,Irrelevant,67,SIM-R2,True
+synthetic,SYN-0714,Technology outlook: industrial internet and engineering software and industry forecast,30,Engineering Software,3,0,0,0,0,0,1,0,0,1,Irrelevant,31,SIM-R2,True
+synthetic,SYN-0715,Industry update: software and digitale konstruktion,25,Engineering Software,2,0,0,0,0,0,1,0,0,0,Irrelevant,25,SIM-R1,True
+synthetic,SYN-0716,New research: factory expansion,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,83,SIM-R4,True
+synthetic,SYN-0717,Company announces: generative ki and capital spending and market strategy,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Relevant,61,SIM-R1,True
+synthetic,SYN-0718,New research: supply chain and konstruktionssoftware and software,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Relevant,84,SIM-R5,True
+synthetic,SYN-0719,New research: industrial automation and industrielle software and  ai  and neuronale netze,90,Artificial Intelligence|Industrial Automation|Engineering Software,6,1,1,0,0,0,1,1,1,0,Relevant,84,SIM-R1,True
+synthetic,SYN-0720,Company announces: llm and chatbot,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,0,Irrelevant,45,SIM-R5,True
+synthetic,SYN-0721,Investment brief: market strategy and industrial software,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Skip,,SIM-R5,False
+synthetic,SYN-0722,Factory report: neuronales netz and  ai  and industrieanlage and supply chain,70,Artificial Intelligence|Manufacturing,4,1,0,0,1,0,0,1,0,1,Relevant,93,SIM-R3,True
+synthetic,SYN-0723,Investment brief: fertigungsanlage and künstliche intelligenz and factory expansion and factory,65,Artificial Intelligence|Manufacturing,3,1,0,0,1,0,0,1,0,1,Relevant,73,SIM-R2,True
+synthetic,SYN-0724,Company announces: power grid and renewable energy,25,Energy Technology,2,0,0,0,0,1,0,0,0,0,Skip,,SIM-R5,False
+synthetic,SYN-0725,Technology outlook: digitaler zwilling and sps,50,Industrial Automation,2,0,1,0,0,0,0,0,1,0,Irrelevant,23,SIM-R3,True
+synthetic,SYN-0726,Factory report: quarterly market report,40,Manufacturing,1,0,0,0,1,0,0,0,0,0,Relevant,44,SIM-R4,True
+synthetic,SYN-0727,Factory report: market strategy and generative ki and supply chain,65,Artificial Intelligence|Manufacturing,3,1,0,0,1,0,0,1,0,1,Relevant,97,SIM-R5,True
+synthetic,SYN-0728,Technology outlook: fertigung and supply chain,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,66,SIM-R4,True
+synthetic,SYN-0729,Technology outlook: leittechnik and industrieroboter and industrieanlage,100,Industrial Automation|Robotics|Manufacturing,3,0,1,1,1,0,0,0,1,0,Relevant,71,SIM-R3,True
+synthetic,SYN-0730,Technology outlook: neuronale netze and  ai ,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,0,Relevant,65,SIM-R3,True
+synthetic,SYN-0731,Factory report: industry forecast and industrielle produktion and kollaborative roboter and production line and automation,100,Industrial Automation|Robotics|Manufacturing,7,0,1,1,1,0,0,0,1,1,Relevant,96,SIM-R4,True
+synthetic,SYN-0732,Industry update: market outlook and capital spending and battery technology,20,Energy Technology,1,0,0,0,0,1,0,0,0,1,Relevant,50,SIM-R4,True
+synthetic,SYN-0733,Company announces: industry forecast and industrial plant and capital spending and fertigung,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Irrelevant,45,SIM-R3,True
+synthetic,SYN-0734,Company announces: capital spending,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Irrelevant,34,SIM-R5,True
+synthetic,SYN-0735,Investment brief: prozessautomatisierung and digitaler zwilling,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Irrelevant,93,SIM-R5,True
+synthetic,SYN-0736,Investment brief: industry forecast and leittechnik and industrielle automatisierung and erneuerbare energien,75,Industrial Automation|Energy Technology,5,0,1,0,0,1,0,0,1,1,Relevant,82,SIM-R3,True
+synthetic,SYN-0737,Company announces: energy storage and neuronales netz and battery technology,45,Artificial Intelligence|Energy Technology,3,1,0,0,0,1,0,0,0,0,Irrelevant,40,SIM-R4,True
+synthetic,SYN-0738,Factory report: supply chain and wasserstofftechnologie and wasserstoff,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,1,Relevant,56,SIM-R5,True
+synthetic,SYN-0739,Industry update: industrial software and simulation and autonomes system and energiespeicher and elektrotechnik,85,Robotics|Energy Technology|Engineering Software,6,0,0,1,0,1,1,0,1,0,Relevant,86,SIM-R3,True
+synthetic,SYN-0740,Industry update: neuronale netze and neuronales netz and industrial plant and digitalisation,85,Artificial Intelligence|Manufacturing|Engineering Software,4,1,0,0,1,0,1,1,0,0,Relevant,95,SIM-R5,True
+synthetic,SYN-0741,Factory report: factory and wind turbine and smart factory,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,0,Irrelevant,39,SIM-R3,True
+synthetic,SYN-0742,New research: generative ai and produktionslinie and industry forecast,65,Artificial Intelligence|Manufacturing,3,1,0,0,1,0,0,1,0,1,Relevant,62,SIM-R4,True
+synthetic,SYN-0743,Technology outlook: fertigung,40,Manufacturing,1,0,0,0,1,0,0,0,0,0,Relevant,49,SIM-R2,True
+synthetic,SYN-0744,Investment brief: industrial software,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Relevant,61,SIM-R4,True
+synthetic,SYN-0745,Industry update: market strategy and machine learning and neuronales netz and robotik,65,Artificial Intelligence|Robotics,3,1,0,1,0,0,0,1,1,1,Relevant,98,SIM-R4,True
+synthetic,SYN-0746,Company announces: solarenergie and erneuerbare energien and market outlook,30,Energy Technology,3,0,0,0,0,1,0,0,0,1,Relevant,78,SIM-R4,True
+synthetic,SYN-0747,Factory report: industrielle automatisierung and industrial software and factory and engineering software,100,Industrial Automation|Manufacturing|Engineering Software,6,0,1,0,1,0,1,0,1,0,Relevant,69,SIM-R2,True
+synthetic,SYN-0748,Technology outlook: automatisiert and leittechnik and industrial demand,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Irrelevant,49,SIM-R2,True
+synthetic,SYN-0749,Company announces: künstliche intelligenz and llm and market strategy,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Irrelevant,73,SIM-R3,True
+synthetic,SYN-0750,Factory report: software and wasserstoff,80,Manufacturing|Energy Technology|Engineering Software,3,0,0,0,1,1,1,0,0,0,Relevant,29,SIM-R2,True
+synthetic,SYN-0751,New research: factory and industrial internet and ingenieursoftware,65,Manufacturing|Engineering Software,3,0,0,0,1,0,1,0,0,0,Skip,,SIM-R1,False
+synthetic,SYN-0752,Technology outlook: industrielle produktion and industrial automation and supply chain and industry forecast,85,Industrial Automation|Manufacturing,4,0,1,0,1,0,0,0,1,1,Relevant,86,SIM-R3,True
+synthetic,SYN-0753,Company announces: künstliche intelligenz and capital spending and machine learning,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Skip,,SIM-R3,False
+synthetic,SYN-0754,Investment brief: digitale konstruktion and renewable energy and industrielle fertigung and capital spending,85,Manufacturing|Energy Technology|Engineering Software,4,0,0,0,1,1,1,0,0,1,Irrelevant,71,SIM-R1,True
+synthetic,SYN-0755,Industry update: industrieanlage and investment and digital engineering and industry forecast,60,Manufacturing|Engineering Software,2,0,0,0,1,0,1,0,0,1,Relevant,44,SIM-R1,True
+synthetic,SYN-0756,Factory report: sps and power grid and market strategy and steuerungstechnik and solarenergie,100,Industrial Automation|Manufacturing|Energy Technology,5,0,1,0,1,1,0,0,1,1,Irrelevant,59,SIM-R1,True
+synthetic,SYN-0757,Factory report: autonomous system and serviceroboter and ingenieursoftware and fabrik,95,Robotics|Manufacturing|Engineering Software,5,0,0,1,1,0,1,0,1,0,Relevant,91,SIM-R3,True
+synthetic,SYN-0758,Investment brief: factory and market strategy and produktionsanlage,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Relevant,71,SIM-R5,True
+synthetic,SYN-0759,Technology outlook: ingenieursoftware and deep learning and industrial internet,45,Artificial Intelligence|Engineering Software,3,1,0,0,0,0,1,0,0,0,Relevant,26,SIM-R4,True
+synthetic,SYN-0760,Industry update: renewable energy and market strategy and robotics and elektrifizierung and cobot,70,Robotics|Energy Technology,4,0,0,1,0,1,0,0,1,1,Relevant,90,SIM-R3,True
+synthetic,SYN-0761,Factory report: brennstoffzelle and elektrifizierung,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,0,Relevant,59,SIM-R2,True
+synthetic,SYN-0762,Factory report: market strategy and robotics and robotik,75,Robotics|Manufacturing,3,0,0,1,1,0,0,0,1,1,Relevant,60,SIM-R3,True
+synthetic,SYN-0763,Factory report: market strategy and digital twin,75,Industrial Automation|Manufacturing,2,0,1,0,1,0,0,0,1,1,Relevant,87,SIM-R3,True
+synthetic,SYN-0764,Industry update: kollaborative roboter and artificial intelligence and autonomes system and künstliche intelligenz,70,Artificial Intelligence|Robotics,5,1,0,1,0,0,0,1,1,0,Skip,,SIM-R2,False
+synthetic,SYN-0765,Technology outlook: energiespeicher and cobot and robotik,65,Robotics|Energy Technology,3,0,0,1,0,1,0,0,1,0,Relevant,64,SIM-R3,True
+synthetic,SYN-0766,New research: capital spending and konstruktionssoftware and supply chain,20,Engineering Software,1,0,0,0,0,0,1,0,0,1,Relevant,59,SIM-R4,True
+synthetic,SYN-0767,Factory report: ingenieursoftware and fabrik,65,Manufacturing|Engineering Software,3,0,0,0,1,0,1,0,0,0,Relevant,64,SIM-R5,True
+synthetic,SYN-0768,Company announces: ki and industrial demand and neuronales netz,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Relevant,87,SIM-R4,True
+synthetic,SYN-0769,Factory report: steuerungstechnik and windkraftanlage and plc,100,Industrial Automation|Manufacturing|Energy Technology,4,0,1,0,1,1,0,0,1,0,Relevant,47,SIM-R5,True
+synthetic,SYN-0770,Company announces: energiespeicher and batterietechnologie and industrielle software and market strategy and industrie-software and factory expansion,85,Manufacturing|Energy Technology|Engineering Software,6,0,0,0,1,1,1,0,0,1,Irrelevant,77,SIM-R1,True
+synthetic,SYN-0771,New research: erneuerbare energie,20,Energy Technology,1,0,0,0,0,1,0,0,0,0,Relevant,24,SIM-R3,True
+synthetic,SYN-0772,Technology outlook: capital spending and chatbot,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,1,Relevant,69,SIM-R5,True
+synthetic,SYN-0773,Factory report: deep learning and neuronale netze and software and capital spending and industrie-software,85,Artificial Intelligence|Manufacturing|Engineering Software,5,1,0,0,1,0,1,1,0,1,Irrelevant,88,SIM-R4,True
+synthetic,SYN-0774,Investment brief: serviceroboter,40,Robotics,1,0,0,1,0,0,0,0,1,1,Relevant,45,SIM-R5,True
+synthetic,SYN-0775,Investment brief: robotik and factory expansion and industry forecast,70,Robotics|Manufacturing,2,0,0,1,1,0,0,0,1,1,Relevant,63,SIM-R1,True
+synthetic,SYN-0776,New research: industrial internet and kollaborativer roboter and robotics,70,Robotics|Engineering Software,4,0,0,1,0,0,1,0,1,0,Irrelevant,67,SIM-R5,True
+synthetic,SYN-0777,Factory report: künstliche intelligenz and ki,65,Artificial Intelligence|Manufacturing,3,1,0,0,1,0,0,1,0,0,Relevant,44,SIM-R1,True
+synthetic,SYN-0778,Company announces: market outlook,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Irrelevant,78,SIM-R2,True
+synthetic,SYN-0779,Investment brief: market outlook and steuerungstechnik and prozessautomatisierung,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Skip,,SIM-R2,False
+synthetic,SYN-0780,Industry update: cad and steuerungstechnik and cobot and factory expansion and sps and industrie-software,100,Industrial Automation|Robotics|Manufacturing|Engineering Software,7,0,1,1,1,0,1,0,1,1,Relevant,96,SIM-R5,True
+synthetic,SYN-0781,Investment brief: windkraftanlage and energy storage and market outlook and machine learning,45,Artificial Intelligence|Energy Technology,3,1,0,0,0,1,0,0,0,1,Irrelevant,60,SIM-R1,True
+synthetic,SYN-0782,Technology outlook: deep learning and investment and machine learning,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Irrelevant,54,SIM-R1,True
+synthetic,SYN-0783,Company announces: robotik,40,Robotics,1,0,0,1,0,0,0,0,1,0,Irrelevant,56,SIM-R3,True
+synthetic,SYN-0784,Technology outlook: scada and steuerungstechnik and investment and generative ki,75,Artificial Intelligence|Industrial Automation,4,1,1,0,0,0,0,1,1,1,Relevant,96,SIM-R4,True
+synthetic,SYN-0785,New research: energiespeicher and investment and battery technology and simulation and generative ki and industrial software,65,Artificial Intelligence|Energy Technology|Engineering Software,7,1,0,0,0,1,1,0,0,1,Relevant,94,SIM-R3,True
+synthetic,SYN-0786,Investment brief: industry forecast and künstliche intelligenz and batterietechnologie and wasserstoff,45,Artificial Intelligence|Energy Technology,3,1,0,0,0,1,0,0,0,1,Irrelevant,73,SIM-R3,True
+synthetic,SYN-0787,New research: business expansion plans,0,Unclassified,0,0,0,0,0,0,0,0,0,0,Relevant,20,SIM-R5,True
+synthetic,SYN-0788,Industry update: industrielle fertigung and autonomes system and industry forecast and digitaler zwilling,100,Industrial Automation|Robotics|Manufacturing,4,0,1,1,1,0,0,0,1,1,Relevant,85,SIM-R4,True
+synthetic,SYN-0789,Company announces: generative ai and künstliche intelligenz and factory expansion,70,Artificial Intelligence|Manufacturing,4,1,0,0,1,0,0,1,0,1,Skip,,SIM-R5,False
+synthetic,SYN-0790,New research: industrial demand and fabrik and produktionslinie and investment,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Skip,,SIM-R5,False
+synthetic,SYN-0791,Factory report: industry forecast and autonomous system and kollaborative roboter,80,Robotics|Manufacturing,4,0,0,1,1,0,0,0,1,1,Irrelevant,70,SIM-R3,True
+synthetic,SYN-0792,Company announces: quarterly market report,0,Unclassified,0,0,0,0,0,0,0,0,0,0,Irrelevant,66,SIM-R4,True
+synthetic,SYN-0793,New research: autonomes system and robotics and production line and fertigungsanlage,80,Robotics|Manufacturing,4,0,0,1,1,0,0,0,1,0,Relevant,24,SIM-R3,True
+synthetic,SYN-0794,Investment brief: smart factory and automatisiert and produktion,85,Industrial Automation|Manufacturing,4,0,1,0,1,0,0,0,1,1,Relevant,95,SIM-R4,True
+synthetic,SYN-0795,Factory report: simulation and digital engineering and industry forecast,65,Manufacturing|Engineering Software,3,0,0,0,1,0,1,0,0,1,Relevant,77,SIM-R1,True
+synthetic,SYN-0796,Industry update: künstliche intelligenz,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,0,Irrelevant,26,SIM-R2,True
+synthetic,SYN-0797,Investment brief: ki and maschinelles lernen and energy storage and industry forecast,45,Artificial Intelligence|Energy Technology,3,1,0,0,0,1,0,0,0,1,Irrelevant,70,SIM-R1,True
+synthetic,SYN-0798,Industry update: industrielle produktion and produktion,45,Manufacturing,2,0,0,0,1,0,0,0,0,0,Relevant,30,SIM-R2,True
+synthetic,SYN-0799,New research: leittechnik and investment and market outlook and plc,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Relevant,80,SIM-R5,True
+synthetic,SYN-0800,Industry update: industrial internet and industrial demand and machine learning,40,Artificial Intelligence|Engineering Software,2,1,0,0,0,0,1,0,0,1,Relevant,62,SIM-R3,True
+synthetic,SYN-0801,New research: roboter and künstliche intelligenz,60,Artificial Intelligence|Robotics,2,1,0,1,0,0,0,1,1,0,Relevant,95,SIM-R5,True
+synthetic,SYN-0802,Industry update: deep learning,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,0,Relevant,29,SIM-R3,True
+synthetic,SYN-0803,Industry update: künstliche intelligenz and industry forecast and market outlook and deep learning,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Irrelevant,63,SIM-R1,True
+synthetic,SYN-0804,Technology outlook: artificial intelligence and künstliche intelligenz and batterietechnologie,45,Artificial Intelligence|Energy Technology,3,1,0,0,0,1,0,0,0,0,Relevant,28,SIM-R1,True
+synthetic,SYN-0805,Factory report: industrielle fertigung and industrielle produktion,55,Manufacturing,5,0,0,0,1,0,0,0,0,0,Irrelevant,15,SIM-R5,True
+synthetic,SYN-0806,Industry update: supply chain and smart factory,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Irrelevant,85,SIM-R4,True
+synthetic,SYN-0807,Company announces: scada and automation,50,Industrial Automation,2,0,1,0,0,0,0,0,1,0,Skip,,SIM-R3,False
+synthetic,SYN-0808,New research: batterietechnik and brennstoffzelle and market outlook,25,Energy Technology,2,0,0,0,0,1,0,0,0,1,Irrelevant,85,SIM-R5,True
+synthetic,SYN-0809,New research: fertigungsanlage and control system and simulation and market outlook and industrie 4.0,100,Industrial Automation|Manufacturing|Engineering Software,4,0,1,0,1,0,1,0,1,1,Relevant,84,SIM-R1,True
+synthetic,SYN-0810,Investment brief: industry forecast and market outlook and machine learning,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,1,Relevant,54,SIM-R2,True
+synthetic,SYN-0811,Company announces: energiespeicher and künstliche intelligenz and windenergie and llm and supply chain,50,Artificial Intelligence|Energy Technology,4,1,0,0,0,1,0,0,0,1,Relevant,93,SIM-R5,True
+synthetic,SYN-0812,New research: erneuerbare energien and robotics and industrie 4.0 and market strategy and leittechnik and renewable energy,100,Industrial Automation|Robotics|Energy Technology,6,0,1,1,0,1,0,0,1,1,Relevant,94,SIM-R5,True
+synthetic,SYN-0813,Industry update: digital twin and produktion and industrial demand,75,Industrial Automation|Manufacturing,2,0,1,0,1,0,0,0,1,1,Relevant,75,SIM-R5,True
+synthetic,SYN-0814,Investment brief: industrial automation,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Irrelevant,91,SIM-R4,True
+synthetic,SYN-0815,Company announces: künstliche intelligenz and llm,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,0,Irrelevant,26,SIM-R5,True
+synthetic,SYN-0816,Factory report: solarenergie and investment,60,Manufacturing|Energy Technology,2,0,0,0,1,1,0,0,0,1,Relevant,33,SIM-R4,True
+synthetic,SYN-0817,Investment brief: simulation and digitalisation,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Irrelevant,67,SIM-R4,True
+synthetic,SYN-0818,Industry update: kollaborative roboter and kollaborativer roboter,50,Robotics,3,0,0,1,0,0,0,0,1,0,Irrelevant,76,SIM-R3,True
+synthetic,SYN-0819,Technology outlook: industrial internet and industrial automation and supply chain,70,Industrial Automation|Engineering Software,3,0,1,0,0,0,1,0,1,1,Relevant,90,SIM-R5,True
+synthetic,SYN-0820,Technology outlook: control system and wasserstoff and industrial demand and automatisierung and market strategy,70,Industrial Automation|Energy Technology,3,0,1,0,0,1,0,0,1,1,Relevant,85,SIM-R4,True
+synthetic,SYN-0821,Company announces: industrieroboter and factory and factory expansion and autonome roboter and industry forecast,80,Robotics|Manufacturing,4,0,0,1,1,0,0,0,1,1,Relevant,86,SIM-R1,True
+synthetic,SYN-0822,Investment brief: industrieanlage and production line,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Irrelevant,59,SIM-R3,True
+synthetic,SYN-0823,Factory report: kollaborativer roboter and capital spending and serviceroboter,80,Robotics|Manufacturing,4,0,0,1,1,0,0,0,1,1,Relevant,57,SIM-R1,True
+synthetic,SYN-0824,Investment brief: autonomous system and roboter,45,Robotics,2,0,0,1,0,0,0,0,1,1,Irrelevant,48,SIM-R4,True
+synthetic,SYN-0825,Company announces: ingenieursoftware and elektrotechnik and batterietechnik,45,Energy Technology|Engineering Software,3,0,0,0,0,1,1,0,0,0,Irrelevant,46,SIM-R1,True
+synthetic,SYN-0826,Company announces: roboter and kollaborativer roboter and industry forecast,45,Robotics,2,0,0,1,0,0,0,0,1,1,Irrelevant,72,SIM-R2,True
+synthetic,SYN-0827,Technology outlook: industrie-software and industry forecast,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Irrelevant,32,SIM-R4,True
+synthetic,SYN-0828,Investment brief: industrie-software and investment,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Relevant,7,SIM-R3,True
+synthetic,SYN-0829,Technology outlook: market strategy and scada,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Irrelevant,81,SIM-R3,True
+synthetic,SYN-0830,Technology outlook: sps and market strategy and automatisierung,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Irrelevant,76,SIM-R3,True
+synthetic,SYN-0831,Investment brief: windkraftanlage and factory expansion and energy storage,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,1,Irrelevant,79,SIM-R3,True
+synthetic,SYN-0832,New research: renewable energy and automation and digital engineering and supply chain and simulation and windenergie and industrielle automatisierung and factory expansion,100,Industrial Automation|Manufacturing|Energy Technology|Engineering Software,8,0,1,0,1,1,1,0,1,1,Relevant,93,SIM-R5,True
+synthetic,SYN-0833,Technology outlook: digitale konstruktion and engineering software and market strategy,30,Engineering Software,3,0,0,0,0,0,1,0,0,1,Irrelevant,33,SIM-R1,True
+synthetic,SYN-0834,Company announces: industrial demand and wind turbine and control system and automation,70,Industrial Automation|Energy Technology,3,0,1,0,0,1,0,0,1,1,Irrelevant,83,SIM-R5,True
+synthetic,SYN-0835,Technology outlook: maschinelles lernen and factory and investment and industrielle fertigung and llm,70,Artificial Intelligence|Manufacturing,5,1,0,0,1,0,0,1,0,1,Relevant,89,SIM-R2,True
+synthetic,SYN-0836,Factory report: factory expansion,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,82,SIM-R5,True
+synthetic,SYN-0837,Factory report: produktion and industrial demand,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Irrelevant,75,SIM-R4,True
+synthetic,SYN-0838,Investment brief: digitaler zwilling and market strategy,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Irrelevant,84,SIM-R5,True
+synthetic,SYN-0839,Technology outlook: neuronale netze and solarenergie and stromnetz,45,Artificial Intelligence|Energy Technology,3,1,0,0,0,1,0,0,0,0,Relevant,46,SIM-R4,True
+synthetic,SYN-0840,Investment brief: energy storage and fertigungsautomatisierung and brennstoffzelle,70,Industrial Automation|Energy Technology,3,0,1,0,0,1,0,0,1,1,Irrelevant,79,SIM-R1,True
+synthetic,SYN-0841,Factory report: digitale konstruktion and konstruktionssoftware and industry forecast,65,Manufacturing|Engineering Software,3,0,0,0,1,0,1,0,0,1,Relevant,43,SIM-R2,True
+synthetic,SYN-0842,Factory report: software,60,Manufacturing|Engineering Software,2,0,0,0,1,0,1,0,0,0,Relevant,36,SIM-R3,True
+synthetic,SYN-0843,New research: supply chain and market strategy and robot,40,Robotics,1,0,0,1,0,0,0,0,1,1,Irrelevant,77,SIM-R5,True
+synthetic,SYN-0844,Investment brief: industrieanlage and factory expansion and supply chain and produktion,50,Manufacturing,3,0,0,0,1,0,0,0,0,1,Irrelevant,64,SIM-R3,True
+synthetic,SYN-0845,Technology outlook: engineering software and power grid and robot and robotics,85,Robotics|Energy Technology|Engineering Software,5,0,0,1,0,1,1,0,1,0,Irrelevant,96,SIM-R5,True
+synthetic,SYN-0846,Technology outlook: deep learning and maschinelles lernen and industrie 4.0 and sps and capital spending,75,Artificial Intelligence|Industrial Automation,4,1,1,0,0,0,0,1,1,1,Relevant,97,SIM-R4,True
+synthetic,SYN-0847,Factory report: fertigungsanlage and market outlook and industrielle software and autonome roboter,95,Robotics|Manufacturing|Engineering Software,6,0,0,1,1,0,1,0,1,1,Skip,,SIM-R3,False
+synthetic,SYN-0848,Technology outlook: industrial automation and control system,55,Industrial Automation,3,0,1,0,0,0,0,0,1,0,Relevant,50,SIM-R2,True
+synthetic,SYN-0849,Industry update: robotik and industrieroboter,45,Robotics,2,0,0,1,0,0,0,0,1,0,Irrelevant,50,SIM-R3,True
+synthetic,SYN-0850,New research: scada,45,Industrial Automation,1,0,1,0,0,0,0,0,1,0,Irrelevant,35,SIM-R4,True
+synthetic,SYN-0851,Technology outlook: factory,40,Manufacturing,1,0,0,0,1,0,0,0,0,0,Irrelevant,23,SIM-R1,True
+synthetic,SYN-0852,Technology outlook: digitalisation,20,Engineering Software,1,0,0,0,0,0,1,0,0,0,Relevant,34,SIM-R4,True
+synthetic,SYN-0853,New research: industrial demand and industry forecast and industrielle fertigung and factory,50,Manufacturing,3,0,0,0,1,0,0,0,0,1,Relevant,80,SIM-R2,True
+synthetic,SYN-0854,Company announces: industrieroboter and autonomous system,45,Robotics,2,0,0,1,0,0,0,0,1,0,Irrelevant,77,SIM-R5,True
+synthetic,SYN-0855,Company announces: industrielle automatisierung and industrielle produktion and industrieanlage,85,Industrial Automation|Manufacturing,5,0,1,0,1,0,0,0,1,0,Relevant,58,SIM-R1,True
+synthetic,SYN-0856,Investment brief: software and digital engineering,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Irrelevant,87,SIM-R4,True
+synthetic,SYN-0857,Investment brief: machine learning,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,1,Relevant,76,SIM-R4,True
+synthetic,SYN-0858,Technology outlook: steuerungstechnik and industry forecast and factory expansion,75,Industrial Automation|Manufacturing,2,0,1,0,1,0,0,0,1,1,Relevant,84,SIM-R5,True
+synthetic,SYN-0859,Investment brief: control system,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Relevant,69,SIM-R5,True
+synthetic,SYN-0860,Investment brief: industrielle produktion and market outlook,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Relevant,93,SIM-R4,True
+synthetic,SYN-0861,Factory report: factory expansion and künstliche intelligenz,60,Artificial Intelligence|Manufacturing,2,1,0,0,1,0,0,1,0,1,Relevant,85,SIM-R1,True
+synthetic,SYN-0862,Factory report: artificial intelligence and neuronale netze,65,Artificial Intelligence|Manufacturing,3,1,0,0,1,0,0,1,0,0,Irrelevant,89,SIM-R3,True
+synthetic,SYN-0863,Factory report: quarterly market report,40,Manufacturing,1,0,0,0,1,0,0,0,0,0,Irrelevant,43,SIM-R2,True
+synthetic,SYN-0864,Technology outlook: market strategy and solar power and capital spending and robotik,60,Robotics|Energy Technology,2,0,0,1,0,1,0,0,1,1,Relevant,67,SIM-R3,True
+synthetic,SYN-0865,Company announces: industrielle automatisierung and fertigung and produktion and leittechnik,85,Industrial Automation|Manufacturing,5,0,1,0,1,0,0,0,1,0,Relevant,77,SIM-R2,True
+synthetic,SYN-0866,Industry update: fabrik,40,Manufacturing,1,0,0,0,1,0,0,0,0,0,Relevant,26,SIM-R2,True
+synthetic,SYN-0867,Company announces: fertigungsautomatisierung and industrial demand,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Relevant,78,SIM-R4,True
+synthetic,SYN-0868,Company announces: market outlook,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Irrelevant,29,SIM-R1,True
+synthetic,SYN-0869,Company announces: cobot and industry forecast and factory and software and investment,90,Robotics|Manufacturing|Engineering Software,3,0,0,1,1,0,1,0,1,1,Relevant,80,SIM-R2,True
+synthetic,SYN-0870,Industry update: speicherprogrammierbare steuerung and leittechnik and industrieroboter and robotik,85,Industrial Automation|Robotics,4,0,1,1,0,0,0,0,1,0,Relevant,81,SIM-R5,True
+synthetic,SYN-0871,New research: factory expansion and scada and market strategy,75,Industrial Automation|Manufacturing,2,0,1,0,1,0,0,0,1,1,Irrelevant,63,SIM-R3,True
+synthetic,SYN-0872,Factory report: regional production outlook,40,Manufacturing,1,0,0,0,1,0,0,0,0,0,Skip,,SIM-R5,False
+synthetic,SYN-0873,New research: digitaler zwilling and supply chain,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Relevant,82,SIM-R5,True
+synthetic,SYN-0874,Company announces: ki and llm,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,0,Relevant,15,SIM-R3,True
+synthetic,SYN-0875,Investment brief: investment and  ai  and supply chain and neuronale netze,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Irrelevant,77,SIM-R5,True
+synthetic,SYN-0876,Industry update: speicherprogrammierbare steuerung and renewable energy and industrielle automatisierung,75,Industrial Automation|Energy Technology,4,0,1,0,0,1,0,0,1,0,Relevant,58,SIM-R2,True
+synthetic,SYN-0877,Factory report: automatisierung and scada,80,Industrial Automation|Manufacturing,3,0,1,0,1,0,0,0,1,0,Irrelevant,32,SIM-R4,True
+synthetic,SYN-0878,New research: simulation and market strategy,20,Engineering Software,1,0,0,0,0,0,1,0,0,1,Relevant,41,SIM-R3,True
+synthetic,SYN-0879,Technology outlook: cad and digitalisation,25,Engineering Software,2,0,0,0,0,0,1,0,0,0,Irrelevant,20,SIM-R2,True
+synthetic,SYN-0880,Company announces: neuronale netze and industrielle produktion and factory expansion and investment and fertigung and chatbot,70,Artificial Intelligence|Manufacturing,6,1,0,0,1,0,0,1,0,1,Relevant,93,SIM-R4,True
+synthetic,SYN-0881,New research: generative ki and automatisiert and leittechnik and supply chain,75,Artificial Intelligence|Industrial Automation,4,1,1,0,0,0,0,1,1,1,Relevant,86,SIM-R4,True
+synthetic,SYN-0882,Investment brief: leittechnik and supply chain,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Relevant,85,SIM-R5,True
+synthetic,SYN-0883,Industry update: digital twin and industrie-software and digital engineering and industrial automation and wasserstofftechnologie and brennstoffzelle,90,Industrial Automation|Energy Technology|Engineering Software,8,0,1,0,0,1,1,0,1,0,Relevant,83,SIM-R3,True
+synthetic,SYN-0884,New research: capital spending and market strategy and generative ki and battery technology and wasserstoff and ki and production line,85,Artificial Intelligence|Manufacturing|Energy Technology,5,1,0,0,1,1,0,1,0,1,Relevant,92,SIM-R4,True
+synthetic,SYN-0885,New research: factory expansion and sps and automatisierung and erneuerbare energien and brennstoffzelle,100,Industrial Automation|Manufacturing|Energy Technology,6,0,1,0,1,1,0,0,1,1,Relevant,67,SIM-R2,True
+synthetic,SYN-0886,Company announces: industrieanlage and factory expansion and fabrik and wasserstoff,70,Manufacturing|Energy Technology,4,0,0,0,1,1,0,0,0,1,Relevant,64,SIM-R1,True
+synthetic,SYN-0887,Investment brief: generative ki and kollaborative roboter and neuronales netz,70,Artificial Intelligence|Robotics,5,1,0,1,0,0,0,1,1,1,Relevant,96,SIM-R5,True
+synthetic,SYN-0888,Industry update: smart factory and capital spending and fertigung,50,Manufacturing,3,0,0,0,1,0,0,0,0,1,Irrelevant,58,SIM-R1,True
+synthetic,SYN-0889,Company announces: konstruktionssoftware,20,Engineering Software,1,0,0,0,0,0,1,0,0,0,Relevant,23,SIM-R5,True
+synthetic,SYN-0890,Factory report: leittechnik and ki and market outlook and maschinelles lernen and automation and industrial demand,100,Artificial Intelligence|Industrial Automation|Manufacturing,5,1,1,0,1,0,0,1,1,1,Relevant,92,SIM-R4,True
+synthetic,SYN-0891,Company announces: supply chain and industry forecast and produktionslinie,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,63,SIM-R3,True
+synthetic,SYN-0892,Technology outlook: serviceroboter and ingenieursoftware,60,Robotics|Engineering Software,2,0,0,1,0,0,1,0,1,0,Irrelevant,54,SIM-R4,True
+synthetic,SYN-0893,Investment brief: autonome roboter,45,Robotics,2,0,0,1,0,0,0,0,1,1,Irrelevant,40,SIM-R2,True
+synthetic,SYN-0894,Technology outlook: factory expansion and industrial demand and künstliche intelligenz,60,Artificial Intelligence|Manufacturing,2,1,0,0,1,0,0,1,0,1,Relevant,63,SIM-R2,True
+synthetic,SYN-0895,Technology outlook: market outlook and industry forecast and digitalisierung,20,Engineering Software,1,0,0,0,0,0,1,0,0,1,Irrelevant,45,SIM-R1,True
+synthetic,SYN-0896,Company announces: industrie 4.0 and chatbot,65,Artificial Intelligence|Industrial Automation,2,1,1,0,0,0,0,1,1,0,Irrelevant,75,SIM-R3,True
+synthetic,SYN-0897,Factory report: stromnetz and market strategy and windenergie,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,1,Relevant,62,SIM-R2,True
+synthetic,SYN-0898,Factory report: robotik,70,Robotics|Manufacturing,2,0,0,1,1,0,0,0,1,0,Irrelevant,30,SIM-R2,True
+synthetic,SYN-0899,Technology outlook: industrielle software and industry forecast and factory expansion,65,Manufacturing|Engineering Software,3,0,0,0,1,0,1,0,0,1,Relevant,73,SIM-R4,True
+synthetic,SYN-0900,New research: robot,40,Robotics,1,0,0,1,0,0,0,0,1,0,Relevant,50,SIM-R5,True
+synthetic,SYN-0901,New research:  ai  and machine learning and windenergie and industrial demand and batterietechnik,50,Artificial Intelligence|Energy Technology,4,1,0,0,0,1,0,0,0,1,Relevant,97,SIM-R3,True
+synthetic,SYN-0902,New research: capital spending and künstliche intelligenz and supply chain,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,1,Irrelevant,72,SIM-R1,True
+synthetic,SYN-0903,Factory report: industrie-software,65,Manufacturing|Engineering Software,3,0,0,0,1,0,1,0,0,0,Skip,,SIM-R3,False
+synthetic,SYN-0904,Investment brief: factory expansion and engineering software,65,Manufacturing|Engineering Software,3,0,0,0,1,0,1,0,0,1,Relevant,75,SIM-R3,True
+synthetic,SYN-0905,Technology outlook: digitaler zwilling,45,Industrial Automation,1,0,1,0,0,0,0,0,1,0,Irrelevant,38,SIM-R4,True
+synthetic,SYN-0906,Factory report: investment and industry forecast,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,75,SIM-R1,True
+synthetic,SYN-0907,Factory report: sps and investment and fertigungsanlage and smart factory and control system,85,Industrial Automation|Manufacturing,5,0,1,0,1,0,0,0,1,1,Irrelevant,64,SIM-R2,True
+synthetic,SYN-0908,Company announces: industrielle fertigung and market strategy,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Irrelevant,66,SIM-R5,True
+synthetic,SYN-0909,Investment brief: capital spending and fertigung and fertigungsanlage and factory expansion,50,Manufacturing,3,0,0,0,1,0,0,0,0,1,Irrelevant,87,SIM-R4,True
+synthetic,SYN-0910,Technology outlook: digital twin and automation,50,Industrial Automation,2,0,1,0,0,0,0,0,1,0,Irrelevant,78,SIM-R1,True
+synthetic,SYN-0911,Factory report: fertigungsanlage and market outlook and leittechnik,80,Industrial Automation|Manufacturing,3,0,1,0,1,0,0,0,1,1,Irrelevant,88,SIM-R4,True
+synthetic,SYN-0912,Technology outlook: factory and fertigungsanlage and capital spending,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Irrelevant,70,SIM-R3,True
+synthetic,SYN-0913,Technology outlook: market strategy and industrielle software,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Irrelevant,66,SIM-R2,True
+synthetic,SYN-0914,Factory report: autonomes system and cobot and capital spending,75,Robotics|Manufacturing,3,0,0,1,1,0,0,0,1,1,Skip,,SIM-R3,False
+synthetic,SYN-0915,Company announces: market strategy and engineering software and industrielle automatisierung and digitalisierung,75,Industrial Automation|Engineering Software,5,0,1,0,0,0,1,0,1,1,Irrelevant,47,SIM-R1,True
+synthetic,SYN-0916,Technology outlook: investment and fertigungsanlage and industrieanlage,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Relevant,60,SIM-R3,True
+synthetic,SYN-0917,Industry update: market strategy and windkraftanlage and wasserstoff and robotik and llm,85,Artificial Intelligence|Robotics|Energy Technology,4,1,0,1,0,1,0,1,1,1,Relevant,83,SIM-R3,True
+synthetic,SYN-0918,Industry update: capital spending,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Irrelevant,72,SIM-R1,True
+synthetic,SYN-0919,New research: industrielle software and ingenieursoftware and investment and market outlook,30,Engineering Software,3,0,0,0,0,0,1,0,0,1,Relevant,48,SIM-R3,True
+synthetic,SYN-0920,Company announces: energiespeicher and industrial demand and industrielle software and energy storage,50,Energy Technology|Engineering Software,4,0,0,0,0,1,1,0,0,1,Relevant,79,SIM-R5,True
+synthetic,SYN-0921,Industry update: digitalisation and industrial internet and investment,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Irrelevant,74,SIM-R3,True
+synthetic,SYN-0922,Industry update: business expansion plans,0,Unclassified,0,0,0,0,0,0,0,0,0,0,Irrelevant,41,SIM-R1,True
+synthetic,SYN-0923,New research: industrieroboter and robot and produktionsanlage,75,Robotics|Manufacturing,3,0,0,1,1,0,0,0,1,0,Irrelevant,70,SIM-R5,True
+synthetic,SYN-0924,Industry update: supply chain,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Irrelevant,58,SIM-R3,True
+synthetic,SYN-0925,Industry update: cad and fertigungsautomatisierung and automatisierung,70,Industrial Automation|Engineering Software,3,0,1,0,0,0,1,0,1,0,Relevant,90,SIM-R2,True
+synthetic,SYN-0926,Factory report: cobot,70,Robotics|Manufacturing,2,0,0,1,1,0,0,0,1,0,Irrelevant,71,SIM-R5,True
+synthetic,SYN-0927,Industry update: factory expansion and investment and autonome roboter and robot and plc,100,Industrial Automation|Robotics|Manufacturing,5,0,1,1,1,0,0,0,1,1,Relevant,92,SIM-R5,True
+synthetic,SYN-0928,Factory report: capital spending and digitaler zwilling,75,Industrial Automation|Manufacturing,2,0,1,0,1,0,0,0,1,1,Relevant,67,SIM-R3,True
+synthetic,SYN-0929,Technology outlook: produktionslinie and artificial intelligence,60,Artificial Intelligence|Manufacturing,2,1,0,0,1,0,0,1,0,0,Relevant,76,SIM-R4,True
+synthetic,SYN-0930,New research: artificial intelligence and künstliche intelligenz and supply chain,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Irrelevant,88,SIM-R2,True
+synthetic,SYN-0931,Factory report: industrial automation,80,Industrial Automation|Manufacturing,3,0,1,0,1,0,0,0,1,0,Irrelevant,77,SIM-R3,True
+synthetic,SYN-0932,Factory report: market outlook and industrielle produktion,50,Manufacturing,3,0,0,0,1,0,0,0,0,1,Skip,,SIM-R4,False
+synthetic,SYN-0933,Factory report: robotics,70,Robotics|Manufacturing,2,0,0,1,1,0,0,0,1,0,Irrelevant,67,SIM-R1,True
+synthetic,SYN-0934,Technology outlook: ki and neuronale netze,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,0,Irrelevant,53,SIM-R4,True
+synthetic,SYN-0935,Technology outlook: autonomous system and digitale konstruktion and factory expansion and kollaborative roboter and market strategy,95,Robotics|Manufacturing|Engineering Software,5,0,0,1,1,0,1,0,1,1,Relevant,93,SIM-R3,True
+synthetic,SYN-0936,Technology outlook: power grid,20,Energy Technology,1,0,0,0,0,1,0,0,0,0,Irrelevant,22,SIM-R1,True
+synthetic,SYN-0937,Factory report: investment and wind turbine and capital spending,60,Manufacturing|Energy Technology,2,0,0,0,1,1,0,0,0,1,Relevant,88,SIM-R3,True
+synthetic,SYN-0938,Factory report: industrial software and cad,70,Manufacturing|Engineering Software,4,0,0,0,1,0,1,0,0,0,Irrelevant,34,SIM-R4,True
+synthetic,SYN-0939,Factory report: supply chain,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,92,SIM-R5,True
+synthetic,SYN-0940,Factory report: kollaborativer roboter and plc and control system and autonome roboter,100,Industrial Automation|Robotics|Manufacturing,6,0,1,1,1,0,0,0,1,0,Relevant,94,SIM-R3,True
+synthetic,SYN-0941,Technology outlook: industry forecast and smart factory and energiespeicher,65,Manufacturing|Energy Technology,3,0,0,0,1,1,0,0,0,1,Irrelevant,65,SIM-R5,True
+synthetic,SYN-0942,New research: industrial demand and industrial plant,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,33,SIM-R1,True
+synthetic,SYN-0943,Industry update: business expansion plans,0,Unclassified,0,0,0,0,0,0,0,0,0,0,Irrelevant,15,SIM-R1,True
+synthetic,SYN-0944,Factory report: generative ki and artificial intelligence,70,Artificial Intelligence|Manufacturing,4,1,0,0,1,0,0,1,0,0,Relevant,88,SIM-R4,True
+synthetic,SYN-0945,Industry update: autonomes system and robotics and supply chain and market strategy,45,Robotics,2,0,0,1,0,0,0,0,1,1,Relevant,83,SIM-R5,True
+synthetic,SYN-0946,Company announces: automatisierung and industrielle software,70,Industrial Automation|Engineering Software,3,0,1,0,0,0,1,0,1,0,Irrelevant,63,SIM-R3,True
+synthetic,SYN-0947,Industry update: fertigung and neuronales netz and control system,95,Artificial Intelligence|Industrial Automation|Manufacturing,3,1,1,0,1,0,0,1,1,0,Irrelevant,77,SIM-R1,True
+synthetic,SYN-0948,Company announces: energiespeicher and stromnetz,25,Energy Technology,2,0,0,0,0,1,0,0,0,0,Irrelevant,18,SIM-R1,True
+synthetic,SYN-0949,Technology outlook: digitalisierung and cad and control system and digital twin,75,Industrial Automation|Engineering Software,4,0,1,0,0,0,1,0,1,0,Relevant,47,SIM-R1,True
+synthetic,SYN-0950,Factory report: batterietechnologie and autonomes system and battery technology,95,Robotics|Manufacturing|Energy Technology,4,0,0,1,1,1,0,0,1,0,Relevant,82,SIM-R4,True
+synthetic,SYN-0951,Factory report: ki and generative ai,70,Artificial Intelligence|Manufacturing,4,1,0,0,1,0,0,1,0,0,Relevant,91,SIM-R4,True
+synthetic,SYN-0952,Factory report: industrielle fertigung and capital spending and artificial intelligence and industrial plant,70,Artificial Intelligence|Manufacturing,5,1,0,0,1,0,0,1,0,1,Irrelevant,87,SIM-R5,True
+synthetic,SYN-0953,Company announces: wind turbine and industrial demand and prozessautomatisierung,65,Industrial Automation|Energy Technology,2,0,1,0,0,1,0,0,1,1,Irrelevant,70,SIM-R1,True
+synthetic,SYN-0954,Industry update: solar power and industry forecast and industrielle software and investment,45,Energy Technology|Engineering Software,3,0,0,0,0,1,1,0,0,1,Relevant,59,SIM-R3,True
+synthetic,SYN-0955,Industry update: roboter,40,Robotics,1,0,0,1,0,0,0,0,1,0,Irrelevant,48,SIM-R3,True
+synthetic,SYN-0956,Investment brief: industrie-software and factory expansion and serviceroboter,95,Robotics|Manufacturing|Engineering Software,4,0,0,1,1,0,1,0,1,1,Relevant,65,SIM-R3,True
+synthetic,SYN-0957,Company announces: market strategy and steuerungstechnik,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Irrelevant,71,SIM-R5,True
+synthetic,SYN-0958,Factory report: industrielle produktion and supply chain and leittechnik and industrial plant and prozessautomatisierung,85,Industrial Automation|Manufacturing,6,0,1,0,1,0,0,0,1,1,Relevant,92,SIM-R3,True
+synthetic,SYN-0959,Investment brief: capital spending and digitaler zwilling and automation,50,Industrial Automation,2,0,1,0,0,0,0,0,1,1,Relevant,89,SIM-R5,True
+synthetic,SYN-0960,Investment brief: industrielle software and wasserstofftechnologie and capital spending and solarenergie,50,Energy Technology|Engineering Software,4,0,0,0,0,1,1,0,0,1,Relevant,61,SIM-R2,True
+synthetic,SYN-0961,Company announces: windkraftanlage and factory expansion and investment and wasserstoff and chatbot,85,Artificial Intelligence|Manufacturing|Energy Technology,4,1,0,0,1,1,0,1,0,1,Relevant,88,SIM-R2,True
+synthetic,SYN-0962,Industry update: smart factory,45,Manufacturing,2,0,0,0,1,0,0,0,0,0,Skip,,SIM-R2,False
+synthetic,SYN-0963,Industry update: künstliche intelligenz and market outlook and maschinelles lernen,25,Artificial Intelligence,2,1,0,0,0,0,0,0,0,1,Relevant,88,SIM-R1,True
+synthetic,SYN-0964,Industry update: konstruktionssoftware and capital spending and supply chain,20,Engineering Software,1,0,0,0,0,0,1,0,0,1,Relevant,49,SIM-R2,True
+synthetic,SYN-0965,Technology outlook: scada and industrial demand,45,Industrial Automation,1,0,1,0,0,0,0,0,1,1,Skip,,SIM-R5,False
+synthetic,SYN-0966,Company announces: market outlook and fertigung,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Relevant,81,SIM-R3,True
+synthetic,SYN-0967,Company announces: industrie 4.0 and industry forecast and stromnetz and industrial automation and wind turbine,75,Industrial Automation|Energy Technology,5,0,1,0,0,1,0,0,1,1,Relevant,89,SIM-R3,True
+synthetic,SYN-0968,Technology outlook: digitalisierung and maschinelles lernen and industrie-software and factory expansion,85,Artificial Intelligence|Manufacturing|Engineering Software,5,1,0,0,1,0,1,1,0,1,Skip,,SIM-R4,False
+synthetic,SYN-0969,Factory report: ki and market outlook and neuronale netze,65,Artificial Intelligence|Manufacturing,3,1,0,0,1,0,0,1,0,1,Irrelevant,69,SIM-R3,True
+synthetic,SYN-0970,Technology outlook: neuronales netz,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,0,Relevant,60,SIM-R5,True
+synthetic,SYN-0971,Factory report: konstruktionssoftware and industrial internet and industry forecast and llm,85,Artificial Intelligence|Manufacturing|Engineering Software,4,1,0,0,1,0,1,1,0,1,Irrelevant,81,SIM-R3,True
+synthetic,SYN-0972,New research: industrial internet and automation and elektrotechnik and automatisierung and market strategy,90,Industrial Automation|Energy Technology|Engineering Software,4,0,1,0,0,1,1,0,1,1,Relevant,83,SIM-R3,True
+synthetic,SYN-0973,Company announces: digitalisation,20,Engineering Software,1,0,0,0,0,0,1,0,0,0,Irrelevant,33,SIM-R4,True
+synthetic,SYN-0974,Technology outlook: neuronale netze and roboter and cobot,65,Artificial Intelligence|Robotics,3,1,0,1,0,0,0,1,1,0,Relevant,53,SIM-R1,True
+synthetic,SYN-0975,Industry update: software,20,Engineering Software,1,0,0,0,0,0,1,0,0,0,Irrelevant,28,SIM-R3,True
+synthetic,SYN-0976,New research: production line and kollaborative roboter and fabrik and factory expansion,80,Robotics|Manufacturing,5,0,0,1,1,0,0,0,1,1,Relevant,88,SIM-R4,True
+synthetic,SYN-0977,Industry update: energy storage and batterietechnologie,25,Energy Technology,2,0,0,0,0,1,0,0,0,0,Irrelevant,76,SIM-R4,True
+synthetic,SYN-0978,New research: industrie-software and market strategy and industrielle software,30,Engineering Software,3,0,0,0,0,0,1,0,0,1,Relevant,32,SIM-R4,True
+synthetic,SYN-0979,Factory report: leittechnik and manufacturing and factory expansion and industrieanlage and scada,85,Industrial Automation|Manufacturing,5,0,1,0,1,0,0,0,1,1,Relevant,91,SIM-R4,True
+synthetic,SYN-0980,Industry update: digitale konstruktion and market strategy and cad,25,Engineering Software,2,0,0,0,0,0,1,0,0,1,Relevant,37,SIM-R2,True
+synthetic,SYN-0981,New research: serviceroboter and produktionsanlage and fertigung and scada and supply chain and kollaborativer roboter,100,Industrial Automation|Robotics|Manufacturing,6,0,1,1,1,0,0,0,1,1,Relevant,98,SIM-R4,True
+synthetic,SYN-0982,Company announces: industrial demand and capital spending,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Irrelevant,85,SIM-R1,True
+synthetic,SYN-0983,Industry update: capital spending,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Irrelevant,76,SIM-R5,True
+synthetic,SYN-0984,Technology outlook: industrieanlage,40,Manufacturing,1,0,0,0,1,0,0,0,0,0,Irrelevant,41,SIM-R5,True
+synthetic,SYN-0985,Factory report: factory expansion and produktionslinie,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Irrelevant,59,SIM-R4,True
+synthetic,SYN-0986,Technology outlook: industrial demand and stromnetz and scada and brennstoffzelle,70,Industrial Automation|Energy Technology,3,0,1,0,0,1,0,0,1,1,Relevant,83,SIM-R5,True
+synthetic,SYN-0987,Factory report: kollaborativer roboter and manufacturing,80,Robotics|Manufacturing,4,0,0,1,1,0,0,0,1,0,Relevant,68,SIM-R2,True
+synthetic,SYN-0988,New research: deep learning,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,0,Irrelevant,49,SIM-R5,True
+synthetic,SYN-0989,Industry update: investment and capital spending,0,Unclassified,0,0,0,0,0,0,0,0,0,1,Irrelevant,42,SIM-R4,True
+synthetic,SYN-0990,Investment brief: industrieroboter and supply chain and robotics,45,Robotics,2,0,0,1,0,0,0,0,1,1,Irrelevant,82,SIM-R4,True
+synthetic,SYN-0991,Factory report: digitale konstruktion and simulation and autonomous system,95,Robotics|Manufacturing|Engineering Software,4,0,0,1,1,0,1,0,1,0,Irrelevant,42,SIM-R3,True
+synthetic,SYN-0992,Investment brief: capital spending and fertigung and prozessautomatisierung,75,Industrial Automation|Manufacturing,2,0,1,0,1,0,0,0,1,1,Relevant,93,SIM-R2,True
+synthetic,SYN-0993,Investment brief: industry forecast and produktionsanlage and factory expansion,45,Manufacturing,2,0,0,0,1,0,0,0,0,1,Irrelevant,59,SIM-R3,True
+synthetic,SYN-0994,Factory report: capital spending,40,Manufacturing,1,0,0,0,1,0,0,0,0,1,Irrelevant,50,SIM-R3,True
+synthetic,SYN-0995,New research: industry forecast and brennstoffzelle,20,Energy Technology,1,0,0,0,0,1,0,0,0,1,Irrelevant,47,SIM-R1,True
+synthetic,SYN-0996,Company announces: fertigung and market strategy and market outlook and smart factory and machine learning and roboter,95,Artificial Intelligence|Robotics|Manufacturing,5,1,0,1,1,0,0,1,1,1,Relevant,98,SIM-R4,True
+synthetic,SYN-0997,Factory report: digitalisation and digital engineering and künstliche intelligenz and factory expansion and neuronales netz,85,Artificial Intelligence|Manufacturing|Engineering Software,5,1,0,0,1,0,1,1,0,1,Relevant,67,SIM-R3,True
+synthetic,SYN-0998,Technology outlook: neuronales netz and capital spending,20,Artificial Intelligence,1,1,0,0,0,0,0,0,0,1,Relevant,84,SIM-R3,True
+synthetic,SYN-0999,New research: industrielle automatisierung and leittechnik and market outlook and windenergie and industrial internet,90,Industrial Automation|Energy Technology|Engineering Software,5,0,1,0,0,1,1,0,1,1,Irrelevant,94,SIM-R4,True
+synthetic,SYN-1000,Industry update: market outlook and energiespeicher and energy storage,25,Energy Technology,2,0,0,0,0,1,0,0,0,1,Relevant,58,SIM-R5,True

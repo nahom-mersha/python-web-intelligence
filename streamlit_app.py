@@ -6,6 +6,7 @@ import web_intelligence.config
 import sqlite3
 import logging
 import threading
+from html import escape
 
 import streamlit as st
 from web_intelligence.classification import CATEGORY_NAMES
@@ -14,6 +15,7 @@ from web_intelligence.analytics import (
     articles_by_source,
     article_categorization_coverage,
     daily_ingestion,
+    feedback_assessment_analytics,
     feedback_summary,
     score_distribution,
     summary_coverage,
@@ -320,7 +322,7 @@ def render_article_explorer() -> None:
         with feedback_column:
             selected_feedback_status = st.selectbox(
                 "Feedback status",
-                ["All", "Pending", "Relevant", "Irrelevant"],
+                ["All", "Pending", "Relevant", "Irrelevant", "Skip"],
                 key="article-feedback-filter",
             )
     score_range = None if tuple(selected_score_range) == (0, 100) else tuple(selected_score_range)
@@ -356,7 +358,7 @@ def render_article_explorer() -> None:
         st.button("Next", key="article-explorer-next", disabled=current_page == total_pages,
                   on_click=lambda: st.session_state.__setitem__("article-explorer-page", min(total_pages, current_page + 1)))
 
-    feedback_colors = {"Relevant": "green", "Irrelevant": "red", "Pending": "gray"}
+    feedback_colors = {"Relevant": "green", "Irrelevant": "red", "Skip": "blue", "Pending": "gray"}
     start = (current_page - 1) * page_size
     for article in articles[start:start + page_size]:
         article_categories = article["categories"] or []
@@ -407,30 +409,137 @@ def render_article_explorer() -> None:
                 if article["summary_error"]:
                     st.warning(f"Summary detail: {article['summary_error']}")
 
+                st.markdown("**Human Relevance Assessment**")
+                notice_key = f"human-assessment-notice-{article['article_id']}"
+                notice = st.session_state.pop(notice_key, None)
+                if notice:
+                    st.success(notice)
+                if article["feedback_status"] == "Pending":
+                    result = _render_human_assessment_form(article["article_id"], "human-assessment")
+                    if result:
+                        st.session_state[notice_key] = result
+                        st.rerun()
+                else:
+                    st.caption(f"Categorical assessment: {article['feedback_status'].capitalize()}")
+                    score = article.get("human_relevance_score")
+                    st.caption(f"Human relevance score: {score if score is not None else 'Not provided'}")
+
                 st.markdown("**Score explanation**")
                 st.write(article["score_explanation"] or "No score explanation is available.")
                 st.link_button("Open original article", article["url"])
-
-
-def _record_selected_feedback(label: str) -> None:
-    article_id = st.session_state["human-feedback-article"]
-    try:
-        record_feedback(article_id, label)
-    except sqlite3.IntegrityError:
-        st.session_state["human-feedback-notice"] = "This article already has feedback. The existing decision was kept."
-    else:
-        st.session_state["human-feedback-notice"] = f"{label.capitalize()} feedback recorded."
-        st.session_state["human-feedback-skipped"].discard(article_id)
 
 
 def _skip_selected_article() -> None:
     st.session_state["human-feedback-skipped"].add(st.session_state["human-feedback-article"])
 
 
+def _human_score_interpretation(score: int) -> str:
+    if score <= 20:
+        return "Not relevant"
+    if score <= 40:
+        return "Low relevance"
+    if score <= 60:
+        return "Moderately relevant"
+    if score <= 80:
+        return "Highly relevant"
+    return "Extremely relevant"
+
+
+def _save_human_assessment(article_id: int, assessment: str, score: int | None) -> str:
+    try:
+        record_feedback(article_id, assessment.lower(), relevance_score=score)
+    except sqlite3.IntegrityError as exc:
+        if "article_feedback.article_id" in str(exc):
+            return "This article already has an assessment. The existing response was kept."
+        LOGGER.exception("human_assessment_persistence_failed article_id=%s", article_id)
+        return f"Assessment could not be saved: {exc}"
+    except (sqlite3.Error, ValueError) as exc:
+        LOGGER.exception("human_assessment_save_failed article_id=%s", article_id)
+        return f"Assessment could not be saved: {exc}"
+    return "Human relevance assessment saved."
+
+
+def _render_human_assessment_form(article_id: int, namespace: str) -> str | None:
+    assessment = st.radio(
+        "Categorical assessment",
+        ["Relevant", "Irrelevant", "Skip"],
+        horizontal=True,
+        key=f"{namespace}-label-{article_id}",
+    )
+    include_score = st.checkbox(
+        "Add numerical relevance score (optional)",
+        key=f"{namespace}-score-enabled-{article_id}",
+    )
+    selected_score = st.slider(
+        "Human relevance score",
+        min_value=0,
+        max_value=100,
+        value=50,
+        disabled=not include_score,
+        key=f"{namespace}-score-{article_id}",
+    )
+    score = selected_score if include_score else None
+    st.caption(
+        f"Selected numerical score: {selected_score} — {_human_score_interpretation(selected_score)}"
+        if include_score else "Enable the optional score to include it with this assessment."
+    )
+    submitted = st.button("Save assessment", key=f"{namespace}-save-{article_id}", type="primary")
+    return _save_human_assessment(article_id, assessment, score) if submitted else None
+
+
+def _render_feedback_distribution(rows: list[dict[str, object]], label_key: str, aria_label: str) -> None:
+    maximum = max((int(row["count"]) for row in rows), default=0) or 1
+    bars = []
+    for row in rows:
+        label = escape(str(row[label_key]))
+        count = int(row["count"])
+        width = count * 100 / maximum
+        bars.append(
+            f'<div style="display:grid;grid-template-columns:5.2rem 1fr 2rem;gap:.45rem;align-items:center;margin:.45rem 0">'
+            f'<span style="font-size:.82rem">{label}</span>'
+            f'<span style="height:.65rem;background:#253247;border-radius:.4rem;overflow:hidden">'
+            f'<span style="display:block;width:{width:.1f}%;height:100%;background:#79a8ff;border-radius:.4rem"></span></span>'
+            f'<span style="text-align:right;font-size:.82rem">{count}</span></div>'
+        )
+    st.markdown(f'<div role="img" aria-label="{escape(aria_label)}">' + "".join(bars) + "</div>", unsafe_allow_html=True)
+
+
+def _render_feedback_comparison(rows: list[dict[str, int]]) -> None:
+    width, height = 220, 170
+    left, top, plot_width, plot_height = 30, 10, 175, 125
+    grid = []
+    for tick in (0, 25, 50, 75, 100):
+        x = left + plot_width * tick / 100
+        y = top + plot_height * (100 - tick) / 100
+        grid.append(f'<line x1="{x:.1f}" y1="{top}" x2="{x:.1f}" y2="{top + plot_height}" stroke="#344256"/>')
+        grid.append(f'<line x1="{left}" y1="{y:.1f}" x2="{left + plot_width}" y2="{y:.1f}" stroke="#344256"/>')
+        grid.append(f'<text x="{x:.1f}" y="148" fill="#b9c3d0" text-anchor="middle" font-size="8">{tick}</text>')
+        grid.append(f'<text x="25" y="{y + 3:.1f}" fill="#b9c3d0" text-anchor="end" font-size="8">{tick}</text>')
+    grid.append(
+        f'<line x1="{left}" y1="{top + plot_height}" x2="{left + plot_width}" y2="{top}" '
+        'stroke="#d4dbe5" stroke-width="1.5" stroke-dasharray="5 4" aria-label="Perfect agreement reference line"/>'
+    )
+    points = []
+    for row in rows:
+        x = left + plot_width * row["automated_score"] / 100
+        y = top + plot_height * (100 - row["human_score"]) / 100
+        points.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="#79a8ff"/>')
+    svg = (
+        f'<svg role="img" aria-label="Human versus automated relevance scores" viewBox="0 0 {width} {height}" '
+        'style="width:100%;height:auto">'
+        + "".join(grid) + "".join(points)
+        + f'<text x="{left + plot_width / 2}" y="162" fill="#b9c3d0" text-anchor="middle" font-size="10">Automated relevance score</text>'
+        + f'<text x="10" y="{top + plot_height / 2}" fill="#b9c3d0" text-anchor="middle" font-size="10" transform="rotate(-90 10 {top + plot_height / 2})">Human score</text>'
+        + '</svg>'
+    )
+    st.markdown(svg, unsafe_allow_html=True)
+
+
 def render_human_feedback() -> None:
     """Render the eligible review queue and record explicit user decisions."""
     articles = pending_feedback()
     feedback = feedback_summary()
+    assessment_analytics = feedback_assessment_analytics()
     metrics = st.columns(5)
     for column, label, value in zip(
         metrics,
@@ -446,6 +555,25 @@ def render_human_feedback() -> None:
         with column:
             with st.container(border=True):
                 st.metric(label, value)
+
+    st.markdown("#### Human feedback insights")
+    categorical_column, score_column, comparison_column = st.columns(3)
+    with categorical_column:
+        st.caption("Categorical assessments")
+        _render_feedback_distribution(
+            assessment_analytics["categorical_distribution"], "assessment", "Categorical assessment distribution"
+        )
+    with score_column:
+        st.caption("Numerical relevance scores (scores provided only)")
+        _render_feedback_distribution(
+            assessment_analytics["score_distribution"], "score_range", "Numerical human relevance score distribution"
+        )
+    with comparison_column:
+        st.caption("Human score vs automated relevance score")
+        if assessment_analytics["human_vs_automated"]:
+            _render_feedback_comparison(assessment_analytics["human_vs_automated"])
+        else:
+            st.info("No assessments have both a human score and an automated score yet.")
 
     notice = st.session_state.pop("human-feedback-notice", None)
     if notice:
@@ -491,13 +619,12 @@ def render_human_feedback() -> None:
             st.warning(f"Summary detail: {details['summary_error']}")
         st.link_button("Open original article", article["url"])
 
-    relevant_column, irrelevant_column, skip_column = st.columns(3)
-    with relevant_column:
-        st.button("Relevant", key="human-feedback-relevant", on_click=_record_selected_feedback, args=("relevant",), type="primary")
-    with irrelevant_column:
-        st.button("Irrelevant", key="human-feedback-irrelevant", on_click=_record_selected_feedback, args=("irrelevant",))
-    with skip_column:
-        st.button("Skip", key="human-feedback-skip", on_click=_skip_selected_article)
+    result = _render_human_assessment_form(selected_id, "human-feedback-assessment")
+    if result:
+        st.session_state["human-feedback-notice"] = result
+        skipped.discard(selected_id)
+        st.rerun()
+    st.button("Skip this article for now", key="human-feedback-skip", on_click=_skip_selected_article)
 
 st.set_page_config(page_title="Python News Intelligence", page_icon="🧭", layout="wide")
 st.title("Python News Intelligence")

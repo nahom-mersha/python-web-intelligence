@@ -52,3 +52,6 @@ exports/*.csv
 
 # Generated daily reports
 reports/*.txt
+
+# Generated synthetic-feedback experiment outputs
+artifacts/synthetic-feedback-demo/

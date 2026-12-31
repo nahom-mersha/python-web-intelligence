@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from web_intelligence.database import connect, initialize
-from web_intelligence.analytics import articles_by_source, articles_by_category, article_categorization_coverage, top_relevant_articles, summary_coverage, daily_ingestion, feedback_summary, feedback_by_source, feedback_by_category, score_distribution, reports
+from web_intelligence.analytics import articles_by_source, articles_by_category, article_categorization_coverage, top_relevant_articles, summary_coverage, daily_ingestion, feedback_summary, feedback_assessment_analytics, feedback_by_source, feedback_by_category, score_distribution, reports
 from web_intelligence import cli
 
 class AnalyticsTests(unittest.TestCase):
@@ -40,6 +40,21 @@ class AnalyticsTests(unittest.TestCase):
         self.assertEqual(summary_coverage(empty)['categorized_total'], 0)
         self.assertEqual(article_categorization_coverage(empty), {"categorized": 0, "uncategorized": 0})
         self.assertEqual(feedback_summary(empty), {'total': 0, 'relevant': 0, 'irrelevant': 0, 'relevance_percentage': 0.0})
+        self.assertEqual(feedback_assessment_analytics(empty), {
+            'categorical_distribution': [
+                {'assessment': 'Relevant', 'count': 0},
+                {'assessment': 'Irrelevant', 'count': 0},
+                {'assessment': 'Skip', 'count': 0},
+            ],
+            'score_distribution': [
+                {'score_range': '0–20', 'count': 0},
+                {'score_range': '21–40', 'count': 0},
+                {'score_range': '41–60', 'count': 0},
+                {'score_range': '61–80', 'count': 0},
+                {'score_range': '81–100', 'count': 0},
+            ],
+            'human_vs_automated': [],
+        })
         self.assertEqual(feedback_by_source(empty), [])
         self.assertEqual(feedback_by_category(empty), [])
         self.assertEqual(score_distribution(empty), [])
@@ -135,6 +150,45 @@ class AnalyticsTests(unittest.TestCase):
         self.assertEqual(feedback_rows[0], {'group_type': 'overall', 'group': 'All feedback', **feedback_summary(self.path)})
         self.assertEqual(sum(row['group_type'] == 'source' for row in feedback_rows), len(feedback_by_source(self.path)))
         self.assertEqual(sum(row['group_type'] == 'category' for row in feedback_rows), len(feedback_by_category(self.path)))
+
+    def test_feedback_assessment_analytics_excludes_missing_scores_and_uses_latest_automated_score(self):
+        path = Path(self.tmp.name) / 'assessment-analytics.db'
+        with connect(path) as db:
+            initialize(db)
+            ids = {}
+            for name in ('relevant', 'irrelevant', 'skip', 'unscored', 'no-automated-score'):
+                db.execute('INSERT INTO articles(source,url,title,first_seen_at,last_seen_at) VALUES(?,?,?,?,?)', ('test', name, name, 'now', 'now'))
+                ids[name] = db.execute('SELECT last_insert_rowid()').fetchone()[0]
+            for name, label, human_score in (
+                ('relevant', 'relevant', 85),
+                ('irrelevant', 'irrelevant', 10),
+                ('skip', 'skip', None),
+                ('unscored', 'relevant', None),
+                ('no-automated-score', 'skip', 50),
+            ):
+                db.execute('INSERT INTO article_feedback(article_id,label,created_at,relevance_score) VALUES(?,?,?,?)', (ids[name], label, 'now', human_score))
+            db.execute('INSERT INTO article_scores(article_id,score,explanation,scored_at) VALUES(?,?,?,?)', (ids['relevant'], 40, 'old', '2026-01-01'))
+            db.execute('INSERT INTO article_scores(article_id,score,explanation,scored_at) VALUES(?,?,?,?)', (ids['relevant'], 90, 'latest', '2026-01-02'))
+            db.execute('INSERT INTO article_scores(article_id,score,explanation,scored_at) VALUES(?,?,?,?)', (ids['irrelevant'], 20, 'latest', '2026-01-02'))
+
+        analytics = feedback_assessment_analytics(path)
+        self.assertEqual(feedback_summary(path)['relevance_percentage'], 200.0 / 3.0)
+        self.assertEqual(analytics['categorical_distribution'], [
+            {'assessment': 'Relevant', 'count': 2},
+            {'assessment': 'Irrelevant', 'count': 1},
+            {'assessment': 'Skip', 'count': 2},
+        ])
+        self.assertEqual(analytics['score_distribution'], [
+            {'score_range': '0–20', 'count': 1},
+            {'score_range': '21–40', 'count': 0},
+            {'score_range': '41–60', 'count': 1},
+            {'score_range': '61–80', 'count': 0},
+            {'score_range': '81–100', 'count': 1},
+        ])
+        self.assertEqual(analytics['human_vs_automated'], [
+            {'human_score': 85, 'automated_score': 90},
+            {'human_score': 10, 'automated_score': 20},
+        ])
 
     def test_analytics_cli_displays_feedback_through_existing_report_path(self):
         with connect(self.path) as db:

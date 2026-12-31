@@ -502,6 +502,67 @@ def test_article_explorer_feedback_status_filter(tmp_path, monkeypatch):
         assert explorer_titles(app) & article_titles == expected
 
 
+def test_article_explorer_human_assessment_saves_once_and_displays_confirmation(tmp_path, monkeypatch):
+    app, article_ids = explorer_app(tmp_path, monkeypatch)
+    article_id = article_ids["ai"]
+    radio_key = f"human-assessment-label-{article_id}"
+    score_enabled_key = f"human-assessment-score-enabled-{article_id}"
+    score_key = f"human-assessment-score-{article_id}"
+    save_key = f"human-assessment-save-{article_id}"
+
+    app.radio(key=radio_key).set_value("Relevant")
+    app.checkbox(key=score_enabled_key).check().run(timeout=30)
+    with connect(tmp_path / "explorer-test.db") as db:
+        assert db.execute("SELECT COUNT(*) FROM article_feedback WHERE article_id=?", (article_id,)).fetchone()[0] == 0
+    app.slider(key=score_key).set_value(85).run(timeout=30)
+    assert any("Selected numerical score: 85 — Extremely relevant" in item.value for item in app.tabs[1].caption)
+    app.button(key=save_key).click().run(timeout=30)
+    assert not app.exception
+    with connect(tmp_path / "explorer-test.db") as db:
+        rows = db.execute("SELECT label,relevance_score FROM article_feedback WHERE article_id=?", (article_id,)).fetchall()
+    assert [(row["label"], row["relevance_score"]) for row in rows] == [("relevant", 85)]
+    assert any("Human relevance assessment saved" in item.value for item in app.tabs[1].success)
+
+    app.run(timeout=30)
+    with connect(tmp_path / "explorer-test.db") as db:
+        assert db.execute("SELECT COUNT(*) FROM article_feedback WHERE article_id=?", (article_id,)).fetchone()[0] == 1
+    assert all(button.key != save_key for button in app.button)
+
+
+def test_human_feedback_dashboard_shows_assessment_visualizations(tmp_path, monkeypatch):
+    app, article_ids, database_path = feedback_app(tmp_path, monkeypatch)
+    with connect(database_path) as db:
+        db.execute(
+            "INSERT INTO article_feedback(article_id,label,created_at,relevance_score) VALUES(?,?,?,?)",
+            (article_ids["eligible-one"], "relevant", "2026-12-30", 82),
+        )
+    app.run(timeout=30)
+    assert not app.exception
+    dashboard_captions = [item.value for item in app.tabs[2].caption]
+    dashboard_markdown = [item.value for item in app.tabs[2].markdown]
+    assert "Categorical assessments" in dashboard_captions
+    assert "Numerical relevance scores (scores provided only)" in dashboard_captions
+    assert "Human score vs automated relevance score" in dashboard_captions
+    assert any("Human versus automated relevance scores" in item for item in dashboard_markdown)
+    assert any("Perfect agreement reference line" in item for item in dashboard_markdown)
+
+
+def test_human_feedback_page_saves_skip_without_score_and_does_not_duplicate_on_rerun(tmp_path, monkeypatch):
+    app, article_ids, database_path = feedback_app(tmp_path, monkeypatch)
+    article_id = article_ids["eligible-one"]
+    namespace = "human-feedback-assessment"
+    app.radio(key=f"{namespace}-label-{article_id}").set_value("Skip")
+    app.button(key=f"{namespace}-save-{article_id}").click().run(timeout=30)
+    assert not app.exception
+    with connect(database_path) as db:
+        rows = db.execute("SELECT label,relevance_score FROM article_feedback WHERE article_id=?", (article_id,)).fetchall()
+    assert [(row["label"], row["relevance_score"]) for row in rows] == [("skip", None)]
+
+    app.run(timeout=30)
+    with connect(database_path) as db:
+        assert db.execute("SELECT COUNT(*) FROM article_feedback WHERE article_id=?", (article_id,)).fetchone()[0] == 1
+
+
 def test_human_feedback_records_decisions_and_updates_other_tabs(tmp_path, monkeypatch):
     app, article_ids, database_path = feedback_app(tmp_path, monkeypatch)
     assert not app.exception
@@ -519,11 +580,13 @@ def test_human_feedback_records_decisions_and_updates_other_tabs(tmp_path, monke
     assert review_metrics["Pending review"] == "2"
     assert review_metrics["Submitted"] == "0"
 
-    app.button(key="human-feedback-relevant").click().run(timeout=30)
+    form_prefix = f"human-feedback-assessment"
+    app.radio(key=f"{form_prefix}-label-{selected_id}").set_value("Relevant")
+    app.button(key=f"{form_prefix}-save-{selected_id}").click().run(timeout=30)
     assert not app.exception
     with connect(database_path) as db:
-        feedback = db.execute("SELECT article_id,label FROM article_feedback").fetchall()
-    assert [(row["article_id"], row["label"]) for row in feedback] == [(selected_id, "relevant")]
+        feedback = db.execute("SELECT article_id,label,relevance_score FROM article_feedback").fetchall()
+    assert [(row["article_id"], row["label"], row["relevance_score"]) for row in feedback] == [(selected_id, "relevant", None)]
     review_metrics = {metric.label: metric.value for metric in app.tabs[2].metric}
     overview_metrics = {metric.label: metric.value for metric in app.tabs[0].metric}
     assert review_metrics["Submitted"] == "1"
@@ -532,13 +595,18 @@ def test_human_feedback_records_decisions_and_updates_other_tabs(tmp_path, monke
     assert overview_metrics["Pending feedback"] == "1"
     assert any("Feedback status: Relevant" in item.value for item in app.tabs[1].caption)
 
-    app.button(key="human-feedback-irrelevant").click().run(timeout=30)
+    second_id = next(article_id for article_id in (article_ids["eligible-one"], article_ids["eligible-two"]) if article_id != selected_id)
+    second_prefix = f"human-feedback-assessment"
+    app.radio(key=f"{second_prefix}-label-{second_id}").set_value("Irrelevant")
+    app.checkbox(key=f"{second_prefix}-score-enabled-{second_id}").check().run(timeout=30)
+    app.slider(key=f"{second_prefix}-score-{second_id}").set_value(10)
+    app.button(key=f"{second_prefix}-save-{second_id}").click().run(timeout=30)
     assert not app.exception
     with connect(database_path) as db:
-        feedback = db.execute("SELECT article_id,label FROM article_feedback ORDER BY article_id").fetchall()
-    assert {row["article_id"]: row["label"] for row in feedback} == {
-        selected_id: "relevant",
-        next(article_id for article_id in (article_ids["eligible-one"], article_ids["eligible-two"]) if article_id != selected_id): "irrelevant",
+        feedback = db.execute("SELECT article_id,label,relevance_score FROM article_feedback ORDER BY article_id").fetchall()
+    assert {row["article_id"]: (row["label"], row["relevance_score"]) for row in feedback} == {
+        selected_id: ("relevant", None),
+        second_id: ("irrelevant", 10),
     }
     review_metrics = {metric.label: metric.value for metric in app.tabs[2].metric}
     overview_metrics = {metric.label: metric.value for metric in app.tabs[0].metric}

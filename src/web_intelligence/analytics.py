@@ -95,11 +95,12 @@ def score_distribution(path=None):
     return [{"score_range": score_range, "article_count": counts[score_range]} for score_range in score_ranges if score_range in counts]
 
 def _feedback_stats(total, relevant, irrelevant):
+    decisions = relevant + irrelevant
     return {
         "total": total,
         "relevant": relevant,
         "irrelevant": irrelevant,
-        "relevance_percentage": relevant * 100.0 / total if total else 0.0,
+        "relevance_percentage": relevant * 100.0 / decisions if decisions else 0.0,
     }
 
 def feedback_summary(path=None):
@@ -111,6 +112,55 @@ def feedback_summary(path=None):
             FROM article_feedback
         """).fetchone()
     return _feedback_stats(row["total"], row["relevant"] or 0, row["irrelevant"] or 0)
+
+
+def feedback_assessment_analytics(path=None):
+    """Return categorical, numeric-score, and human/automated comparisons."""
+    categorical_labels = (("relevant", "Relevant"), ("irrelevant", "Irrelevant"), ("skip", "Skip"))
+    score_ranges = ("0–20", "21–40", "41–60", "61–80", "81–100")
+    with connect(path) as db:
+        initialize(db)
+        label_counts = {
+            row["label"]: row["count"]
+            for row in db.execute("SELECT label, COUNT(*) AS count FROM article_feedback GROUP BY label")
+        }
+        score_counts = {
+            row["bucket"]: row["count"]
+            for row in db.execute("""
+                SELECT CASE
+                         WHEN relevance_score <= 20 THEN '0–20'
+                         WHEN relevance_score <= 40 THEN '21–40'
+                         WHEN relevance_score <= 60 THEN '41–60'
+                         WHEN relevance_score <= 80 THEN '61–80'
+                         ELSE '81–100'
+                       END AS bucket,
+                       COUNT(*) AS count
+                FROM article_feedback
+                WHERE relevance_score IS NOT NULL
+                GROUP BY bucket
+            """)
+        }
+        comparisons = db.execute("""
+            SELECT f.relevance_score AS human_score,
+                   (SELECT score FROM article_scores AS s
+                    WHERE s.article_id = f.article_id
+                    ORDER BY s.scored_at DESC, s.score_id DESC LIMIT 1) AS automated_score
+            FROM article_feedback AS f
+            WHERE f.relevance_score IS NOT NULL
+              AND EXISTS (SELECT 1 FROM article_scores AS s WHERE s.article_id = f.article_id)
+            ORDER BY f.article_id
+        """).fetchall()
+    return {
+        "categorical_distribution": [
+            {"assessment": display, "count": label_counts.get(label, 0)}
+            for label, display in categorical_labels
+        ],
+        "score_distribution": [
+            {"score_range": label, "count": score_counts.get(label, 0)}
+            for label in score_ranges
+        ],
+        "human_vs_automated": [dict(row) for row in comparisons],
+    }
 
 def feedback_by_source(path=None):
     with connect(path) as db:

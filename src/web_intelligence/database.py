@@ -41,8 +41,9 @@ CREATE TABLE IF NOT EXISTS article_summaries (
 );
 CREATE TABLE IF NOT EXISTS article_feedback (
  article_id INTEGER PRIMARY KEY REFERENCES articles(article_id) ON DELETE CASCADE,
- label TEXT NOT NULL CHECK(label IN ('relevant','irrelevant')),
- created_at TEXT NOT NULL
+ label TEXT NOT NULL CHECK(label IN ('relevant','irrelevant','skip')),
+ created_at TEXT NOT NULL,
+ relevance_score INTEGER CHECK(relevance_score IS NULL OR relevance_score BETWEEN 0 AND 100)
 );
 CREATE TABLE IF NOT EXISTS data_quality_issues (
  issue_id INTEGER PRIMARY KEY, article_id INTEGER REFERENCES articles(article_id) ON DELETE SET NULL,
@@ -85,7 +86,42 @@ def connect(path: str | Path | None = None) -> sqlite3.Connection:
 
 def initialize(connection: sqlite3.Connection) -> None:
     connection.executescript(SCHEMA)
+    _migrate_feedback_schema(connection)
     connection.commit()
+
+
+def _migrate_feedback_schema(connection: sqlite3.Connection) -> None:
+    """Add optional scores and Skip support while preserving existing feedback."""
+    table = connection.execute(
+        "SELECT sql FROM sqlite_master WHERE type='table' AND name='article_feedback'"
+    ).fetchone()
+    columns = {row["name"] for row in connection.execute("PRAGMA table_info(article_feedback)")}
+    if table is None or "relevance_score" in columns and "'skip'" in table["sql"].lower():
+        return
+
+    connection.execute("SAVEPOINT feedback_schema_migration")
+    try:
+        connection.execute("""
+            CREATE TABLE article_feedback_migration (
+                article_id INTEGER PRIMARY KEY REFERENCES articles(article_id) ON DELETE CASCADE,
+                label TEXT NOT NULL CHECK(label IN ('relevant','irrelevant','skip')),
+                created_at TEXT NOT NULL,
+                relevance_score INTEGER CHECK(relevance_score IS NULL OR relevance_score BETWEEN 0 AND 100)
+            )
+        """)
+        score_expression = "relevance_score" if "relevance_score" in columns else "NULL"
+        connection.execute(f"""
+            INSERT INTO article_feedback_migration(article_id,label,created_at,relevance_score)
+            SELECT article_id,label,created_at,{score_expression} FROM article_feedback
+        """)
+        connection.execute("DROP TABLE article_feedback")
+        connection.execute("ALTER TABLE article_feedback_migration RENAME TO article_feedback")
+    except Exception:
+        connection.execute("ROLLBACK TO feedback_schema_migration")
+        connection.execute("RELEASE feedback_schema_migration")
+        raise
+    else:
+        connection.execute("RELEASE feedback_schema_migration")
 
 def integrity_ok(connection: sqlite3.Connection) -> bool:
     return connection.execute("PRAGMA integrity_check").fetchone()[0] == "ok" and not connection.execute("PRAGMA foreign_key_check").fetchall()
@@ -112,14 +148,26 @@ def pending_feedback(path: str | Path | None = None) -> list[sqlite3.Row]:
             ORDER BY a.last_seen_at DESC, a.article_id
         """).fetchall()
 
-def record_feedback(article_id: int, label: str, path: str | Path | None = None) -> None:
-    """Record one feedback label. Duplicate labels raise sqlite3.IntegrityError."""
-    if label not in {"relevant", "irrelevant"}:
-        raise ValueError("Feedback label must be 'relevant' or 'irrelevant'.")
+def record_feedback(
+    article_id: int,
+    label: str,
+    path: str | Path | None = None,
+    relevance_score: int | None = None,
+) -> None:
+    """Record one categorical assessment and optional independent score."""
+    if label not in {"relevant", "irrelevant", "skip"}:
+        raise ValueError("Feedback label must be 'relevant', 'irrelevant', or 'skip'.")
+    if relevance_score is not None and (
+        isinstance(relevance_score, bool) or not isinstance(relevance_score, int) or not 0 <= relevance_score <= 100
+    ):
+        raise ValueError("Relevance score must be an integer between 0 and 100 or None.")
     now = datetime.now(timezone.utc).isoformat()
     with connect(path) as db:
         initialize(db)
-        db.execute("INSERT INTO article_feedback(article_id,label,created_at) VALUES(?,?,?)", (article_id, label, now))
+        db.execute(
+            "INSERT INTO article_feedback(article_id,label,created_at,relevance_score) VALUES(?,?,?,?)",
+            (article_id, label, now, relevance_score),
+        )
 
 def feedback_article_details(article_id: int, path: str | Path | None = None) -> dict[str, Any] | None:
     """Return Explorer-style details for one article, or None if it does not exist."""
@@ -193,8 +241,8 @@ def explore_articles(
     for name, value in (("source", source), ("category", category)):
         if value is not None and not isinstance(value, str):
             raise TypeError(f"{name} must be a string or None.")
-    if not isinstance(feedback_status, str) or feedback_status not in {"All", "Pending", "Relevant", "Irrelevant"}:
-        raise ValueError("feedback_status must be All, Pending, Relevant, or Irrelevant.")
+    if not isinstance(feedback_status, str) or feedback_status not in {"All", "Pending", "Relevant", "Irrelevant", "Skip"}:
+        raise ValueError("feedback_status must be All, Pending, Relevant, Irrelevant, or Skip.")
     if not isinstance(summary_status, str) or summary_status not in {"All articles", "Successful", "Failed — needs retry", "Not tried"}:
         raise ValueError("summary_status must be All articles, Successful, Failed — needs retry, or Not tried.")
     if score_range is not None:
@@ -223,7 +271,7 @@ def explore_articles(
         parameters.extend(score_range)
     if feedback_status == "Pending":
         conditions.append("f.article_id IS NULL")
-    elif feedback_status in {"Relevant", "Irrelevant"}:
+    elif feedback_status in {"Relevant", "Irrelevant", "Skip"}:
         conditions.append("f.label = ?")
         parameters.append(feedback_status.lower())
     if summary_status == "Successful":
@@ -264,6 +312,7 @@ def explore_articles(
                categories.categories,
                latest_scores.score, latest_scores.explanation AS score_explanation,
                CASE WHEN f.article_id IS NULL THEN 'Pending' ELSE f.label END AS feedback_status,
+               f.relevance_score AS human_relevance_score,
                latest_summaries.summary,
                latest_summaries.status AS summary_status,
                latest_summaries.model AS summary_model,

@@ -1,6 +1,7 @@
 import pytest
 
-from web_intelligence.database import connect, explore_articles, initialize
+from web_intelligence.database import connect, explore_articles, feedback_article_details, initialize, retry_failed_summary
+from web_intelligence.summarization import SummaryResult
 
 
 def create_database(path):
@@ -118,7 +119,7 @@ def test_feedback_status_filters_all_pending_relevant_and_irrelevant(tmp_path):
     assert all(row["feedback_status"] == "Pending" for row in pending_rows)
 
 
-def test_summary_filter_requires_success_and_nonempty_content_and_combines_with_filters(tmp_path):
+def test_summary_status_filter_uses_latest_attempt_and_combines_with_filters(tmp_path):
     path = tmp_path / "summary-filter.db"
     with connect(path) as db:
         initialize(db)
@@ -136,20 +137,40 @@ def test_summary_filter_requires_success_and_nonempty_content_and_combines_with_
         add_score(db, success_id, 85, "2026-01-03")
 
     assert {row["article_id"] for row in explore_articles(path=path)} == {success_id, failed_id, skipped_id, empty_id, missing_id}
-    assert {row["article_id"] for row in explore_articles(has_summary=True, path=path)} == {success_id}
-    assert {row["article_id"] for row in explore_articles(has_summary=True, source="source-a", category="Robotics", score_range=(80, 90), feedback_status="Pending", search_text="included", path=path)} == {success_id}
-    assert explore_articles(has_summary=True, search_text="no match", path=path) == []
+    assert {row["article_id"] for row in explore_articles(summary_status="All articles", path=path)} == {success_id, failed_id, skipped_id, empty_id, missing_id}
+    assert {row["article_id"] for row in explore_articles(summary_status="Successful", path=path)} == {success_id, empty_id, missing_id}
+    assert {row["article_id"] for row in explore_articles(summary_status="Failed — needs retry", path=path)} == {failed_id}
+    assert {row["article_id"] for row in explore_articles(summary_status="Not tried", path=path)} == set()
+    combined = explore_articles(summary_status="Successful", source="source-a", category="Robotics", score_range=(80, 90), feedback_status="Pending", search_text="included", path=path)
+    assert {row["article_id"] for row in combined} == {success_id}
+    assert explore_articles(summary_status="Failed — needs retry", search_text="no match", path=path) == []
 
 
-def test_summary_filter_does_not_require_latest_summary_to_be_successful(tmp_path):
+def test_summary_status_filter_uses_latest_attempt_not_historical_attempts(tmp_path):
     path = tmp_path / "summary-history.db"
     with connect(path) as db:
         initialize(db)
-        article_id = add_article(db, "Successful history")
-        add_summary(db, article_id, "Available earlier summary", "2026-01-02", status="success")
-        add_summary(db, article_id, None, "2026-01-03", status="failed")
+        failed_then_success = add_article(db, "Failed then successful")
+        success_then_failed = add_article(db, "Successful then failed")
+        add_summary(db, failed_then_success, None, "2026-01-02", status="failed")
+        add_summary(db, failed_then_success, "Recovered summary", "2026-01-03", status="success")
+        add_summary(db, success_then_failed, "Earlier summary", "2026-01-02", status="success")
+        add_summary(db, success_then_failed, None, "2026-01-03", status="failed")
 
-    assert [row["article_id"] for row in explore_articles(has_summary=True, path=path)] == [article_id]
+    assert [row["article_id"] for row in explore_articles(summary_status="Successful", path=path)] == [failed_then_success]
+    assert [row["article_id"] for row in explore_articles(summary_status="Failed — needs retry", path=path)] == [success_then_failed]
+    assert explore_articles(summary_status="Not tried", path=path) == []
+
+
+def test_summary_status_not_tried_includes_only_articles_without_attempts(tmp_path):
+    path = tmp_path / "not-tried.db"
+    with connect(path) as db:
+        initialize(db)
+        tried_id = add_article(db, "Tried")
+        untried_id = add_article(db, "Not tried")
+        add_summary(db, tried_id, None, "2026-01-03", status="skipped")
+
+    assert [row["article_id"] for row in explore_articles(summary_status="Not tried", path=path)] == [untried_id]
 
 
 def test_latest_score_and_summary_ties_use_larger_record_id_and_return_one_article(tmp_path):
@@ -201,6 +222,55 @@ def test_articles_without_related_records_remain_visible(tmp_path):
         "summary_model": None,
         "summary_error": None,
     }
+
+
+def test_retry_failed_summary_appends_history_and_refreshes_latest_status(tmp_path):
+    path = tmp_path / "retry-summary.db"
+    with connect(path) as db:
+        initialize(db)
+        article_id = add_article(db, "Retry me")
+        add_category(db, article_id, "Robotics")
+        add_score(db, article_id, 77, "2026-01-03")
+        add_summary(db, article_id, None, "2026-01-02", status="failed", error="original failure")
+
+    result = SummaryResult("https://example.test/Retry-me", "Fresh summary", "test-model", True)
+    from unittest.mock import patch
+    with patch("web_intelligence.database.summarize_article", return_value=result) as summarize:
+        retry = retry_failed_summary(article_id, path)
+    summarize.assert_called_once()
+    assert retry.success
+    details = feedback_article_details(article_id, path)
+    assert details["summary_status"] == "success"
+    assert details["summary"] == "Fresh summary"
+    with connect(path) as db:
+        attempts = db.execute("SELECT status,error FROM article_summaries WHERE article_id=? ORDER BY summary_id", (article_id,)).fetchall()
+        assert [(row["status"], row["error"]) for row in attempts] == [("failed", "original failure"), ("success", None)]
+        assert db.execute("SELECT COUNT(*) FROM article_scores WHERE article_id=?", (article_id,)).fetchone()[0] == 1
+        assert db.execute("SELECT COUNT(*) FROM article_classifications WHERE article_id=?", (article_id,)).fetchone()[0] == 1
+
+
+@pytest.mark.parametrize("latest_status", ["success", "skipped"])
+def test_retry_rejects_non_failed_latest_summary(tmp_path, latest_status):
+    path = tmp_path / f"retry-{latest_status}.db"
+    with connect(path) as db:
+        initialize(db)
+        article_id = add_article(db, "Not retryable")
+        add_summary(db, article_id, "text" if latest_status == "success" else None, "2026-01-01", status=latest_status)
+    with pytest.raises(ValueError, match="latest failed"):
+        retry_failed_summary(article_id, path)
+
+
+def test_retry_database_failure_does_not_report_persisted_success(tmp_path):
+    path = tmp_path / "retry-persist-failure.db"
+    with connect(path) as db:
+        initialize(db)
+        article_id = add_article(db, "Persistence failure")
+        add_summary(db, article_id, None, "2026-01-01", status="failed")
+    from unittest.mock import patch
+    result = SummaryResult("https://example.test/Persistence-failure", "summary", "test-model", True)
+    with patch("web_intelligence.database.summarize_article", return_value=result), patch("web_intelligence.database.connect", side_effect=[connect(path), OSError("database unavailable")]):
+        with pytest.raises(OSError, match="database unavailable"):
+            retry_failed_summary(article_id, path)
 
 
 @pytest.mark.parametrize("feedback_status", ["unknown", "pending", "relevant", "irrelevant", ""])

@@ -367,6 +367,10 @@ def test_article_explorer_summary_filter_paginates_counts_and_resets_page(tmp_pa
             article_id = db.execute("SELECT last_insert_rowid()").fetchone()[0]
             if index < 21:
                 db.execute("INSERT INTO article_summaries(article_id,summary,model,processed_at,status) VALUES(?,?,?,?,?)", (article_id, f"Summary content {index}", "test", "2026-12-29", "success"))
+            elif index < 23:
+                db.execute("INSERT INTO article_summaries(article_id,summary,model,processed_at,status) VALUES(?,?,?,?,?)", (article_id, None, "test", "2026-12-29", "failed"))
+            elif index == 23:
+                db.execute("INSERT INTO article_summaries(article_id,summary,model,processed_at,status) VALUES(?,?,?,?,?)", (article_id, None, "test", "2026-12-29", "skipped"))
     monkeypatch.setenv("WEB_INTELLIGENCE_DB_PATH", str(database_path))
     app_path = Path(__file__).resolve().parents[1] / "streamlit_app.py"
     app = AppTest.from_file(str(app_path)).run(timeout=30)
@@ -374,15 +378,25 @@ def test_article_explorer_summary_filter_paginates_counts_and_resets_page(tmp_pa
     assert "25 matching articles" in {item.value for item in app.tabs[1].caption}
     app.button(key="article-explorer-next").click().run(timeout=30)
     assert "Page 2 of 2" in {item.value for item in app.tabs[1].caption}
-    app.checkbox(key="article-summary-filter").check().run(timeout=30)
+    assert app.selectbox(key="article-summary-filter").value == "All articles"
+    app.selectbox(key="article-summary-filter").set_value("Successful").run(timeout=30)
     assert "21 matching articles" in {item.value for item in app.tabs[1].caption}
     assert "Page 1 of 2" in {item.value for item in app.tabs[1].caption}
     seen = set(explorer_titles(app))
     app.button(key="article-explorer-next").click().run(timeout=30)
     seen.update(explorer_titles(app))
     assert len(seen) == 21
+    app.selectbox(key="article-summary-filter").set_value("Failed — needs retry").run(timeout=30)
+    assert "2 matching articles" in {item.value for item in app.tabs[1].caption}
+    assert "Page 1 of 1" in {item.value for item in app.tabs[1].caption}
+    assert len(explorer_titles(app)) == 2
+    assert sum(button.label == "Retry AI summary" for button in app.tabs[1].button) == 2
+    app.selectbox(key="article-summary-filter").set_value("Not tried").run(timeout=30)
+    assert "1 matching article" in {item.value for item in app.tabs[1].caption}
+    app.selectbox(key="article-summary-filter").set_value("All articles").run(timeout=30)
+    assert "25 matching articles" in {item.value for item in app.tabs[1].caption}
     empty_app, _ = explorer_app(tmp_path, monkeypatch, populated=False)
-    empty_app.checkbox(key="article-summary-filter").check().run(timeout=30)
+    empty_app.selectbox(key="article-summary-filter").set_value("Successful").run(timeout=30)
     assert "0 matching articles" in {item.value for item in empty_app.tabs[1].caption}
 
 

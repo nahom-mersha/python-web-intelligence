@@ -7,6 +7,8 @@ import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from .models import ArticleRecord
+from .summarization import SummaryResult, summarize_article
 
 DEFAULT_DB_PATH = Path("data") / "web_intelligence.db"
 
@@ -154,13 +156,35 @@ def feedback_article_details(article_id: int, path: str | Path | None = None) ->
     article["categories"] = article.pop("categories").split(", ") if article["categories"] else []
     return article
 
+
+def retry_failed_summary(article_id: int, path: str | Path | None = None) -> SummaryResult:
+    """Retry one article's latest failed summary and append an attempt record."""
+    with connect(path) as db:
+        article_row = db.execute("SELECT source,url,title,first_seen_at,last_seen_at FROM articles WHERE article_id=?", (article_id,)).fetchone()
+        if article_row is None:
+            raise LookupError(f"Article {article_id} was not found.")
+        latest = db.execute("SELECT status FROM article_summaries WHERE article_id=? ORDER BY processed_at DESC, summary_id DESC LIMIT 1", (article_id,)).fetchone()
+        if latest is None or latest["status"] != "failed":
+            raise ValueError("Only articles with a latest failed summary can be retried.")
+        article = ArticleRecord(article_row["source"], article_row["url"], article_row["title"], article_row["first_seen_at"], article_row["last_seen_at"])
+
+    result = summarize_article(article)
+    with connect(path) as db:
+        db.execute(
+            "INSERT INTO article_summaries(article_id,summary,model,processed_at,status,error) VALUES(?,?,?,?,?,?)",
+            (article_id, result.summary if result.success else None, result.model or "unknown",
+             datetime.now(timezone.utc).isoformat(), "success" if result.success else "failed",
+             None if result.success else (result.error or "summarization failed")[:500]),
+        )
+    return result
+
 def explore_articles(
     search_text: str = "",
     source: str | None = None,
     category: str | None = None,
     score_range: tuple[int, int] | list[int] | None = None,
     feedback_status: str = "All",
-    has_summary: bool = False,
+    summary_status: str = "All articles",
     path: str | Path | None = None,
 ) -> list[dict[str, Any]]:
     """Return one read-only Explorer row per article, with optional filters."""
@@ -171,6 +195,8 @@ def explore_articles(
             raise TypeError(f"{name} must be a string or None.")
     if not isinstance(feedback_status, str) or feedback_status not in {"All", "Pending", "Relevant", "Irrelevant"}:
         raise ValueError("feedback_status must be All, Pending, Relevant, or Irrelevant.")
+    if not isinstance(summary_status, str) or summary_status not in {"All articles", "Successful", "Failed — needs retry", "Not tried"}:
+        raise ValueError("summary_status must be All articles, Successful, Failed — needs retry, or Not tried.")
     if score_range is not None:
         if not isinstance(score_range, (tuple, list)) or len(score_range) != 2:
             raise ValueError("score_range must contain a minimum and maximum score.")
@@ -200,8 +226,14 @@ def explore_articles(
     elif feedback_status in {"Relevant", "Irrelevant"}:
         conditions.append("f.label = ?")
         parameters.append(feedback_status.lower())
-    if has_summary:
-        conditions.append("EXISTS (SELECT 1 FROM article_summaries AS available_summary WHERE available_summary.article_id = a.article_id AND available_summary.status = 'success' AND available_summary.summary IS NOT NULL AND length(trim(available_summary.summary)) > 0)")
+    if summary_status == "Successful":
+        conditions.append("latest_summaries.status = ?")
+        parameters.append("success")
+    elif summary_status == "Failed — needs retry":
+        conditions.append("latest_summaries.status = ?")
+        parameters.append("failed")
+    elif summary_status == "Not tried":
+        conditions.append("latest_summaries.article_id IS NULL")
 
     where_clause = " WHERE " + " AND ".join(conditions) if conditions else ""
     query = f"""

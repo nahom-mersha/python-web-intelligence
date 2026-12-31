@@ -18,7 +18,7 @@ from web_intelligence.analytics import (
     score_distribution,
     summary_coverage,
 )
-from web_intelligence.database import explore_articles, feedback_article_details, pending_feedback, record_feedback
+from web_intelligence.database import explore_articles, feedback_article_details, pending_feedback, record_feedback, retry_failed_summary
 from web_intelligence.filtering import DEFAULT_TOPIC_KEYWORDS
 from web_intelligence.scoring import scoring_methodology
 from web_intelligence.cli import run_dashboard_pipeline
@@ -296,7 +296,11 @@ def render_article_explorer() -> None:
             methodology = scoring_methodology()
         summary_filter_column, methodology_column = st.columns([8, 1])
         with summary_filter_column:
-            only_with_summaries = st.checkbox("Only show articles with summaries", key="article-summary-filter")
+            selected_summary_status = st.selectbox(
+                "Summary status",
+                ["All articles", "Successful", "Failed — needs retry", "Not tried"],
+                key="article-summary-filter",
+            )
         with methodology_column:
             with st.popover("ⓘ", help="Scoring methodology", use_container_width=False):
                 st.markdown("**Overview**")
@@ -320,7 +324,7 @@ def render_article_explorer() -> None:
                 key="article-feedback-filter",
             )
     score_range = None if tuple(selected_score_range) == (0, 100) else tuple(selected_score_range)
-    filter_values = (search_text, selected_source, selected_category, tuple(selected_score_range), selected_feedback_status, only_with_summaries)
+    filter_values = (search_text, selected_source, selected_category, tuple(selected_score_range), selected_feedback_status, selected_summary_status)
     previous_filter_values = st.session_state.get("article-explorer-filter-values")
     if previous_filter_values is not None and previous_filter_values != filter_values:
         st.session_state["article-explorer-page"] = 1
@@ -332,7 +336,7 @@ def render_article_explorer() -> None:
         category=None if selected_category == "All" else selected_category,
         score_range=score_range,
         feedback_status=selected_feedback_status,
-        has_summary=only_with_summaries,
+        summary_status=selected_summary_status,
     )
     st.caption(f"{len(articles)} matching article{'s' if len(articles) != 1 else ''}")
     total_pages = max(1, (len(articles) + page_size - 1) // page_size)
@@ -379,6 +383,25 @@ def render_article_explorer() -> None:
                     st.caption("No stored summary text.")
                 if article["summary_status"]:
                     st.caption(f"Summary status: {article['summary_status'].capitalize()}")
+                if article["summary_status"] == "failed":
+                    retry_key = f"retry-summary-{article['article_id']}"
+                    if st.button("Retry AI summary", key=retry_key, disabled=st.session_state.get("summary_retry_running", False)):
+                        st.session_state["summary_retry_running"] = True
+                        try:
+                            with st.spinner("Retrying AI summary..."):
+                                retry_failed_summary(article["article_id"])
+                        except (LookupError, ValueError, sqlite3.Error) as exc:
+                            LOGGER.exception("article_summary_retry_failed article_id=%s", article["article_id"])
+                            st.session_state["summary_retry_error"] = str(exc)
+                        except Exception as exc:
+                            LOGGER.exception("article_summary_retry_failed article_id=%s", article["article_id"])
+                            st.session_state["summary_retry_error"] = str(exc)
+                        finally:
+                            st.session_state["summary_retry_running"] = False
+                        st.rerun()
+                retry_error = st.session_state.pop("summary_retry_error", None)
+                if retry_error:
+                    st.error(f"Summary retry failed: {retry_error}")
                 if article["summary_model"]:
                     st.caption(f"Model: {article['summary_model']}")
                 if article["summary_error"]:

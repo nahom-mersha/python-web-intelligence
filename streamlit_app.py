@@ -4,6 +4,8 @@
 import web_intelligence.config
 
 import sqlite3
+import logging
+import threading
 
 import streamlit as st
 from web_intelligence.classification import CATEGORY_NAMES
@@ -19,6 +21,11 @@ from web_intelligence.analytics import (
 from web_intelligence.database import explore_articles, feedback_article_details, pending_feedback, record_feedback
 from web_intelligence.filtering import DEFAULT_TOPIC_KEYWORDS
 from web_intelligence.scoring import scoring_methodology
+from web_intelligence.cli import run_dashboard_pipeline
+from web_intelligence.pipeline_presentation import collection_message, status_label, status_style
+
+LOGGER = logging.getLogger(__name__)
+_PIPELINE_LOCK = threading.Lock()
 
 
 SECTIONS = (
@@ -97,6 +104,40 @@ def _bar_chart_spec(axis_name: str, labels: list[str], values: list[int]) -> dic
     }
 
 
+@st.dialog("Run pipeline", width="small")
+def _show_pipeline_dialog() -> None:
+    limit = st.number_input("Maximum summaries", min_value=0, step=1, value=5)
+    st.caption("Maximum number of newly collected articles selected for AI summarization, ranked by relevance score.")
+    send_email = st.radio("Send execution report email", ["Yes", "No"], index=0)
+    st.caption("When enabled, a consolidated report containing the results of this pipeline execution will be sent to the configured email recipient.")
+    cancel, start = st.columns(2)
+    if cancel.button("Cancel", key="pipeline-cancel"):
+        st.rerun()
+    if start.button("Start pipeline", key="pipeline-start"):
+        st.session_state["pipeline_running"] = True
+        try:
+            with st.status("Pipeline running", expanded=True) as status:
+                if not _PIPELINE_LOCK.acquire(blocking=False):
+                    status.update(label="Another pipeline is already running", state="error")
+                    st.error("A pipeline execution is already active in this application process.")
+                    return
+                def report_stage(name: str, outcome: str) -> None:
+                    status.write(f"{name.replace('_', ' ').capitalize()}: {outcome}")
+                try:
+                    result = run_dashboard_pipeline(int(limit), send_email == "Yes", progress=report_stage)
+                finally:
+                    _PIPELINE_LOCK.release()
+                status.update(label="Pipeline finished", state="complete" if result.status == 0 else "error")
+            st.session_state["pipeline_last_result"] = result
+            st.session_state["pipeline_running"] = False
+        except Exception as exc:
+            LOGGER.exception("dashboard_pipeline_execution_failed")
+            st.session_state["pipeline_running"] = False
+            st.error(f"Pipeline execution failed: {exc}")
+            return
+        st.rerun()
+
+
 def render_overview() -> None:
     """Render read-only article, summary, and score analytics."""
     pending_articles = pending_feedback()
@@ -120,6 +161,31 @@ def render_overview() -> None:
         with column:
             with st.container(border=True):
                 st.metric(label, value, help=help_text)
+
+    st.subheader("Pipeline Execution")
+    st.caption("Collect and process the latest news articles.")
+    if st.session_state.get("pipeline_running"):
+        st.info("Pipeline execution is in progress.")
+    result = st.session_state.get("pipeline_last_result")
+    if result is not None:
+        status_text = status_label(result.status)
+        getattr(st, status_style(result.status))(f"Pipeline status: {status_text}")
+        message = collection_message(result.status, result.source_failures)
+        if message:
+            st.warning(message)
+        st.write({"Discovered": result.discovered, "New articles": result.new_articles,
+                  "Duplicates": result.duplicates, "Selected for summaries": result.selected_for_summary,
+                  "Successful summaries": result.successful_summaries, "Failed summaries": result.failed_summaries,
+                  "Skipped summaries": result.skipped_summaries, "Email": result.email_status,
+                  "Stages": result.stages})
+        diagnostics = [f"{source}: {detail}" for source, detail in result.source_failures]
+        if result.error:
+            diagnostics.append(result.error)
+        if diagnostics:
+            with st.expander("Execution diagnostics"):
+                st.code("\n".join(diagnostics))
+    if st.button("Run pipeline", key="run-pipeline", disabled=st.session_state.get("pipeline_running", False)):
+        _show_pipeline_dialog()
 
     st.subheader("Collection activity")
     if activity:

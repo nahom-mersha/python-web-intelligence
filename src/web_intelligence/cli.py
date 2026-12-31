@@ -5,7 +5,9 @@ import logging
 import sqlite3
 import sys
 import textwrap
+from dataclasses import dataclass
 from collections.abc import Iterable
+from collections.abc import Callable
 from . import crawler, storage
 from .classification import classify_articles
 from .config import SOURCE_URLS, get_state_path
@@ -20,6 +22,30 @@ from .export import export_all
 from .reporting import generate_daily_report
 from .email_delivery import EmailDeliveryError, send_report_email
 LOGGER = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True)
+class PipelineRunResult:
+    status: int
+    discovered: int
+    new_articles: int
+    duplicates: int
+    selected_for_summary: int
+    successful_summaries: int
+    failed_summaries: int
+    skipped_summaries: int
+    stages: tuple[tuple[str, str], ...] = ()
+    email_status: str = "not requested"
+    error: str | None = None
+    source_failures: tuple[tuple[str, str], ...] = ()
+    failed_stage: str | None = None
+
+
+class PipelineStageError(RuntimeError):
+    def __init__(self, stage: str, cause: Exception) -> None:
+        self.stage = stage
+        self.cause = cause
+        super().__init__(f"{stage}: {cause}")
 
 _WIDTH = 110
 
@@ -99,20 +125,32 @@ def configure_unicode_output() -> None:
 def configure_logging() -> None:
     configure_unicode_output()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
-def process_records(records: Iterable[object], summary_limit: int | None = None) -> tuple[dict[str, list[str]], list[ScoringResult], list[SummaryResult]]:
+def process_records(records: Iterable[object], summary_limit: int | None = None, new_article_summary_limit: int | None = None, progress: Callable[[str, str], None] | None = None) -> tuple[dict[str, list[str]], list[ScoringResult], list[SummaryResult]]:
     records_by_source: dict[str, list[object]] = {}
     for record in records: records_by_source.setdefault(getattr(record, "source", "unknown"), []).append(record)
     filtered: dict[str, list[str]] = {}
     scored: list[ScoringResult] = []
     classifications = []
+    if progress:
+        progress("classification", "running")
     for source, source_records in records_by_source.items():
         filter_results = filter_articles(source_records)
         relevant = [result.article for result in filter_results if result.relevant]
         filtered[source] = [article.title for article in relevant]
-        source_classifications = classify_articles(relevant)
+        try:
+            source_classifications = classify_articles(relevant)
+        except Exception as exc:
+            raise PipelineStageError("classification", exc) from exc
         classifications.extend(source_classifications)
-        scored.extend(score_articles(source_classifications))
         LOGGER.info("content_filter source=%s total=%d accepted=%d rejected=%d", source, len(filter_results), len(relevant), len(filter_results) - len(relevant))
+    if progress:
+        progress("classification", "completed")
+        progress("scoring_and_ranking", "running")
+    # Classification results are scored together, then ranked by the existing score order.
+    try:
+        scored = score_articles(classifications)
+    except Exception as exc:
+        raise PipelineStageError("scoring_and_ranking", exc) from exc
     _section("FILTERING")
     filter_rows = [[source, len(source_records), len(filtered[source]), len(source_records) - len(filtered[source])] for source, source_records in records_by_source.items()]
     _table(["Source", "Total", "Accepted", "Rejected"], filter_rows, [18, 10, 10, 10])
@@ -121,10 +159,20 @@ def process_records(records: Iterable[object], summary_limit: int | None = None)
     for result in scored: LOGGER.info("article=%s score=%s explanation=%s", result.article.url, result.score, result.explanation)
     _section("RELEVANCE SCORING")
     _table(["Article title", "Score", "Classification / category"], [[result.article.title, result.score, _category(result)] for result in scored], [58, 8, 32])
-    selected = scored if summary_limit is None else scored[:max(0, summary_limit)]
+    if progress:
+        progress("scoring_and_ranking", "completed")
+    selected_limit = new_article_summary_limit if new_article_summary_limit is not None else summary_limit
+    selected = scored if selected_limit is None else scored[:max(0, selected_limit)]
     _section("AI SUMMARISATION")
     print(f"Selected for summarisation: {len(selected)}")
-    summaries = summarize_scored_articles(selected)
+    if progress:
+        progress("summarization", "running" if selected else "skipped")
+    try:
+        summaries = summarize_scored_articles(selected)
+    except Exception as exc:
+        raise PipelineStageError("summarization", exc) from exc
+    if progress:
+        progress("summarization", "completed" if selected else "skipped")
     for summary in summaries:
         if summary.success: LOGGER.info("article=%s summary_model=%s summary=%s", summary.article_url, summary.model, summary.summary)
     summary_rows = []
@@ -134,20 +182,45 @@ def process_records(records: Iterable[object], summary_limit: int | None = None)
     _table(["Article title", "Status", "Model", "Summary / detail"], summary_rows, [38, 12, 24, 28])
     counts = {status: sum(_summary_status(summary) == status for summary in summaries) for status in ("SUCCESS", "FAILED", "SKIPPED")}
     print(f"Successful: {counts['SUCCESS']}  Failed: {counts['FAILED']}  Skipped (content validation): {counts['SKIPPED']}")
-    persist_intelligence(classifications, scored, summaries, articles=list(records))
+    if progress:
+        progress("database_update", "running")
+    try:
+        persist_intelligence(classifications, scored, summaries, articles=list(records))
+    except Exception as exc:
+        raise PipelineStageError("database_update", exc) from exc
+    if progress:
+        progress("database_update", "completed")
     print(f"Database processing: persisted {len(records)} articles, {len(classifications)} classifications, {len(scored)} scores, {len(summaries)} summaries.")
     return filtered, scored, summaries
-def _run_pipeline(reprocess_existing: bool = False, summary_limit: int = 5, failure_output: dict[str, str] | None = None) -> int:
-    """Run one crawl/processing cycle and optionally return source failures to a caller."""
+def run_pipeline(reprocess_existing: bool = False, summary_limit: int = 5,
+                 new_article_summary_limit: int | None = None,
+                 send_execution_email: bool = False,
+                 progress: Callable[[str, str], None] | None = None) -> PipelineRunResult:
+    """Shared CLI/dashboard orchestration with optional stage progress callback."""
+    stages: list[tuple[str, str]] = []
+    def stage(name: str, outcome: str = "completed") -> None:
+        stages.append((name, outcome))
+        if progress:
+            progress(name, outcome)
+
     state_path = get_state_path()
+    discovered = new_count = duplicates = selected_count = 0
+    summaries: list[SummaryResult] = []
+    email_status = "not requested"
     try: state = storage.load_storage(state_path, SOURCE_URLS.keys())
     except storage.StorageError as exc:
-        LOGGER.error("storage_load_failed error=%s", exc); return 1
+        LOGGER.exception("storage_load_failed")
+        return PipelineRunResult(1, 0, 0, 0, 0, 0, 0, 0, (("storage", "failed"),), error=str(exc))
+    stage("storage_loaded")
     try:
+        stage("collection", "running")
         batch = crawler.get_data(storage.ready_sources(state, SOURCE_URLS))
     except Exception:
         LOGGER.exception("pipeline_crawl_failed_unexpectedly")
-        return 1
+        stage("collection", "failed")
+        return PipelineRunResult(1, 0, 0, 0, 0, 0, 0, 0, tuple(stages), error="Article collection failed.")
+    discovered = sum(len(records) for records in batch.articles.values())
+    stage("collection", "partial" if batch.failures else "completed")
     _section("CRAWLING")
     crawl_rows = []
     for source in SOURCE_URLS:
@@ -160,37 +233,103 @@ def _run_pipeline(reprocess_existing: bool = False, summary_limit: int = 5, fail
         crawl_rows.append([source, len(batch.articles.get(source, [])), status, detail])
     _table(["Source", "Extracted", "Status", "Details"], crawl_rows, [18, 12, 16, 54])
     if not batch.articles and not batch.rate_limits and not reprocess_existing:
-        LOGGER.warning("no_sources_crawled failures=%s", batch.failures); return 1 if batch.failures else 0
+        LOGGER.warning("no_sources_crawled failures=%s", batch.failures)
+        status = 1 if batch.failures else 0
+        return PipelineRunResult(status, discovered, 0, 0, 0, 0, 0, 0, tuple(stages), "not requested", "; ".join(batch.failures.values()) or None)
     new_records: dict[str, list[object]] = {}
     try:
+        stage("new_article_identification", "running")
         if batch.articles: new_records = storage.update_history(state, batch.articles)
+        new_count = sum(len(records) for records in new_records.values())
+        duplicates = discovered - new_count
         storage.apply_rate_limits(state, batch.rate_limits, batch.articles)
+        stage("new_article_identification")
     except Exception:
         LOGGER.exception("pipeline_storage_update_failed")
-        return 1
+        stage("deduplication", "failed")
+        return PipelineRunResult(1, discovered, 0, discovered, 0, 0, 0, 0, tuple(stages), error="New-article identification failed.")
     if batch.articles or batch.rate_limits:
         try: storage.save_storage(state_path, state)
-        except storage.StorageError as exc: LOGGER.error("storage_write_failed error=%s", exc); return 1
+        except storage.StorageError as exc:
+            LOGGER.exception("storage_write_failed")
+            stage("database_update", "failed")
+            return PipelineRunResult(1, discovered, new_count, duplicates, 0, 0, 0, 0, tuple(stages), error=str(exc))
+    stage("storage_update")
     records_to_process = ([record for records in state.articles.values() for record in records] if reprocess_existing else [record for records in new_records.values() for record in records])
     try:
-        filtered, _, _ = process_records(records_to_process, summary_limit if reprocess_existing else None)
+        filtered, scored, summaries = process_records(
+            records_to_process,
+            summary_limit if reprocess_existing else None,
+            None if reprocess_existing else new_article_summary_limit,
+            progress=stage,
+        )
+        selected_count = len(scored) if (summary_limit if reprocess_existing else new_article_summary_limit) is None else min(len(scored), summary_limit if reprocess_existing else new_article_summary_limit or 0)
+    except PipelineStageError as exc:
+        LOGGER.exception("pipeline_stage_failed stage=%s", exc.stage)
+        stage(exc.stage, "failed")
+        return PipelineRunResult(1, discovered, new_count, duplicates, selected_count, 0, 0, 0,
+                                 tuple(stages), error=str(exc), failed_stage=exc.stage)
     except sqlite3.Error as exc:
         LOGGER.error("sqlite_persistence_failed records=%d error=%s", len(records_to_process), exc)
-        return 1
+        stage("processing", "failed")
+        return PipelineRunResult(1, discovered, new_count, duplicates, selected_count, 0, 0, 0, tuple(stages), error=str(exc), failed_stage="processing")
     except Exception:
         LOGGER.exception("pipeline_processing_failed_unexpectedly records=%d", len(records_to_process))
-        return 1
+        stage("processing", "failed")
+        return PipelineRunResult(1, discovered, new_count, duplicates, selected_count, 0, 0, 0, tuple(stages), error="Unexpected pipeline processing failure.", failed_stage="processing")
     if not reprocess_existing:
         _section("NEW HEADLINE NOTIFICATIONS")
         notify_user(filtered)
+    status = 0
     if batch.failures:
-        if failure_output is not None:
-            failure_output.update(batch.failures)
         LOGGER.warning("partial_crawl_failure failures=%s", batch.failures)
         _section("WARNINGS")
         for source, failure in batch.failures.items(): print(f"{source}: {failure}")
-        return 2 if any(batch.articles.get(source) for source in batch.articles) else 1
-    return 0
+        status = 2 if any(batch.articles.get(source) for source in batch.articles) else 1
+    if send_execution_email:
+        stage("execution_report_email", "running")
+        try:
+            from .email_delivery import send_execution_report_email
+            email_status = send_execution_report_email({
+                "status": status, "discovered": discovered, "new_articles": new_count,
+                "duplicates": duplicates, "summary_limit": new_article_summary_limit,
+                "selected_for_summary": selected_count,
+                "successful_summaries": sum(item.success for item in summaries),
+                "failed_summaries": sum(not item.success and _summary_status(item) == "FAILED" for item in summaries),
+                "skipped_summaries": sum(_summary_status(item) == "SKIPPED" for item in summaries),
+                "errors": "; ".join(batch.failures.values()) or "None",
+            })
+            stage("execution_report_email")
+        except EmailDeliveryError as exc:
+            LOGGER.exception("dashboard_execution_email_failed")
+            email_status = f"failed: {exc}"
+            stage("execution_report_email", "failed")
+    count = lambda result_status: sum(not item.success and _summary_status(item) == result_status for item in summaries)
+    return PipelineRunResult(status, discovered, new_count, duplicates, selected_count,
+                             sum(item.success for item in summaries), count("FAILED"), count("SKIPPED"),
+                             tuple(stages), email_status,
+                             "; ".join(batch.failures.values()) or None,
+                             tuple(batch.failures.items()))
+
+
+def _run_pipeline(reprocess_existing: bool = False, summary_limit: int = 5,
+                  failure_output: dict[str, str] | None = None,
+                  new_article_summary_limit: int | None = None) -> int:
+    result = run_pipeline(reprocess_existing, summary_limit, new_article_summary_limit)
+    if failure_output is not None:
+        failure_output.update(dict(result.source_failures))
+        if result.error and not result.source_failures:
+            failure_output["pipeline"] = result.error
+    return result.status
+
+
+def run_dashboard_pipeline(summary_limit: int, send_execution_email: bool = False,
+                           progress: Callable[[str, str], None] | None = None) -> PipelineRunResult:
+    """Run the shared pipeline orchestration for a dashboard request."""
+    if isinstance(summary_limit, bool) or not isinstance(summary_limit, int) or summary_limit < 0:
+        raise ValueError("Maximum summaries must be a non-negative integer.")
+    return run_pipeline(new_article_summary_limit=summary_limit,
+                        send_execution_email=send_execution_email, progress=progress)
 
 def run(reprocess_existing: bool = False, summary_limit: int = 5, analytics: bool = False, quality: bool = False, export: bool = False, daily_report: bool = False, send_email: bool = False, run_daily_report: bool = False) -> int:
     if run_daily_report:
@@ -207,7 +346,7 @@ def run(reprocess_existing: bool = False, summary_limit: int = 5, analytics: boo
             return pipeline_status
         except (EmailDeliveryError, OSError, sqlite3.Error) as exc:
             LOGGER.error("daily_report_failed error=%s", exc)
-            return 1
+        return PipelineRunResult(1, discovered, new_count, duplicates, 0, 0, 0, 0, tuple(stages), error="Pipeline state update failed.")
     if daily_report:
         try:
             report_path = generate_daily_report()
